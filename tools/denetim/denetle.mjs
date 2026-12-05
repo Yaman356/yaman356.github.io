@@ -68,8 +68,15 @@ async function layoutAudit(page) {
       if (!vis(el)) continue; const fs = parseFloat(getComputedStyle(el).fontSize);
       if (fs < 11) tiny.push(el.textContent.trim().slice(0, 24) + ` (${fs}px)`);
     }
+    // Örtüşme: sabit konumlu bildirim/panel bir düğmenin üstüne biniyor mu
+    const covered = [];
+    for (const el of document.querySelectorAll('button')) {
+      if (!vis(el)) continue; const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) continue;
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2; const top = document.elementFromPoint(cx, cy);
+      if (top && top !== el && !el.contains(top) && !top.contains(el) && top.closest('#toast, .toast, [role=status]')) covered.push(el.textContent.trim().slice(0, 24));
+    }
     const unlabeled = [...document.querySelectorAll('button')].filter(b => vis(b) && !b.textContent.trim() && !b.getAttribute('aria-label') && !b.title).length;
-    return { yatayTasma: document.documentElement.scrollWidth > W + 1, kucukHedef: [...new Set(small)].slice(0, 15), kucukHedefSayi: small.length, ekranDisi: [...new Set(over)].slice(0, 10), kucukYazi: [...new Set(tiny)].slice(0, 10), kucukYaziSayi: tiny.length, etiketsizDugme: unlabeled, gorunurDugme: document.querySelectorAll('button').length };
+    return { yatayTasma: document.documentElement.scrollWidth > W + 1, kucukHedef: [...new Set(small)].slice(0, 15), kucukHedefSayi: small.length, ekranDisi: [...new Set(over)].slice(0, 10), kucukYazi: [...new Set(tiny)].slice(0, 10), kucukYaziSayi: tiny.length, etiketsizDugme: unlabeled, ortulenDugme: covered, gorunurDugme: document.querySelectorAll('button').length };
   });
 }
 
@@ -110,6 +117,7 @@ async function perf(page) {
   log('Üretime başla', basla, basla ? '' : 'düğme yok (eski sürümde üretim kendiliğinden başlıyor olabilir)');
   await page.evaluate(() => window.__tezgah.advance(180)); await page.waitForTimeout(300);
   await shot(page, '04-uretim-3saat.png', '3 oyun saati sonra');
+  R.duzen.uretimSonrasi = await layoutAudit(page);
   const tut = await page.evaluate(() => ({ adim: window.__tezgah.state.tut, kapali: window.__tezgah.state.tutOff }));
   R.olcum.rehber = tut;
 
@@ -172,26 +180,32 @@ const tek = {
   konsol: Math.max(0, 10 - R.konsol.length - 2 * R.ag.length),
   yukleme: R.olcum.yuklemeMs < 1500 ? 10 : R.olcum.yuklemeMs < 3000 ? 8 : R.olcum.yuklemeMs < 5000 ? 6 : 3,
   karehizi: (p.fps >= 55 ? 10 : p.fps >= 45 ? 8 : p.fps >= 30 ? 6 : 3) - (p.uzunGorev > 5 ? 2 : p.uzunGorev > 0 ? 1 : 0),
+  ortusme: Math.max(0, 10 - 3 * D.reduce((a, d) => a + (d.ortulenDugme || []).length, 0)),
   duzen: Math.max(0, 10 - (D.some(d => d.yatayTasma) ? 3 : 0) - Math.min(3, D.reduce((a, d) => a + d.ekranDisi.length, 0)) - Math.min(2, Math.floor(D.reduce((a, d) => a + d.kucukYaziSayi, 0) / 10)) - Math.min(2, Math.floor(D.reduce((a, d) => a + d.kucukHedefSayi, 0) / 15))),
   erisilebilirlik: Math.max(0, 10 - Math.min(5, D.reduce((a, d) => a + d.etiketsizDugme, 0))),
   kayit: R.olcum.kayit?.korundu ? 10 : 2,
   akis: Math.round(10 * R.akis.filter(a => a.ok).length / Math.max(1, R.akis.length)),
 };
-const w = { hata: 3, konsol: 1, yukleme: 1, karehizi: 2, duzen: 1.5, erisilebilirlik: 0.5, kayit: 0.5, akis: 0.5 };
+const w = { hata: 3, konsol: 1, yukleme: 1, karehizi: 2, kayit: 1, akis: 1 };
+const wg = { duzen: 2, ortusme: 1.5, erisilebilirlik: 1 };
+const avg = (o, w) => Math.round(10 * Object.keys(w).reduce((a, k) => a + Math.max(0, o[k]) * w[k], 0) / Object.values(w).reduce((a, b) => a + b, 0)) / 10;
+R.teknikGorselOtomatik = avg(tek, wg);
 R.teknikAlt = tek;
-R.teknikPuan = Math.round(10 * Object.keys(w).reduce((a, k) => a + Math.max(0, tek[k]) * w[k], 0) / Object.values(w).reduce((a, b) => a + b, 0)) / 10;
+R.teknikPuan = avg(tek, w);
 
 fs.writeFileSync(path.join(OUT, 'rapor.json'), JSON.stringify(R, null, 2));
 const md = [
   `# Denetim raporu · ${R.tarih.slice(0, 16).replace('T', ' ')}`, '',
   `Hedef: \`${target}\``, '',
-  `## Teknik (otomatik): **${R.teknikPuan} / 10**`, '',
+  `## Teknik (performans/kararlılık, otomatik): **${R.teknikPuan} / 10**`, '',
+  `## Teknik görsel (otomatik kısım): **${R.teknikGorselOtomatik} / 10**. Hakem ekran görüntüleriyle son puanı verir.`, '',
   '| Ölçüt | Puan | Ayrıntı |', '|---|---|---|',
   `| JS hataları | ${tek.hata} | ${R.hatalar.length} hata |`,
   `| Konsol/ağ | ${tek.konsol} | ${R.konsol.length} uyarı/hata, ${R.ag.length} başarısız istek |`,
   `| Yükleme | ${tek.yukleme} | ${R.olcum.yuklemeMs} ms (telefon) |`,
   `| Kare hızı | ${tek.karehizi} | ${p.fps} fps, en uzun kare ${p.enUzunKareMs} ms, ${p.uzunGorev} uzun görev, heap ${p.heapMB} MB, ${p.domDugum} DOM düğümü |`,
   `| Düzen | ${tek.duzen} | taşma: ${D.some(d => d.yatayTasma) ? 'var' : 'yok'}, küçük yazı ${D.reduce((a, d) => a + d.kucukYaziSayi, 0)}, küçük hedef ${D.reduce((a, d) => a + d.kucukHedefSayi, 0)} |`,
+  `| Örtüşen düğme | ${tek.ortusme} | ${D.flatMap(d => d.ortulenDugme || []).join(', ') || 'yok'} |`,
   `| Erişilebilirlik | ${tek.erisilebilirlik} | ${D.reduce((a, d) => a + d.etiketsizDugme, 0)} etiketsiz düğme |`,
   `| Kayıt | ${tek.kayit} | ${JSON.stringify(R.olcum.kayit)} |`,
   `| Yeni oyuncu akışı | ${tek.akis} | ${R.akis.filter(a => a.ok).length}/${R.akis.length} adım |`, '',
@@ -202,4 +216,4 @@ const md = [
   '## Görsel ve oynanış', '', 'Hakem `RUBRIK.md`e göre ekran görüntülerinden ve akıştan puanlar; sonuç `puan.md` dosyasına yazılır.',
 ].join('\n');
 fs.writeFileSync(path.join(OUT, 'rapor.md'), md);
-console.log(`\nTeknik puan: ${R.teknikPuan}/10 → ${path.relative(ROOT, OUT)}/rapor.md`);
+console.log(`\nTeknik: ${R.teknikPuan}/10 · Teknik görsel (otomatik): ${R.teknikGorselOtomatik}/10 → ${path.relative(ROOT, OUT)}/rapor.md`);

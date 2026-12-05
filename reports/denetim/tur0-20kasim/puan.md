@@ -4,7 +4,9 @@ Not: 28 Kasım demo sürümü (otomatik satış, ara hedefler, zincirler, Günde
 
 | Başlık | Puan | Gerekçe |
 |---|---|---|
-| Görsel | 7,5 | Boyalı başlıklar ve harita güçlü ve tutarlı. Ama bildirimler "Sat" düğmesini örtüyor, arsa paneli haritanın üstüne biniyor, 16 yazı 11 px altında, Şirket/Finans kartları yoğun metin. |
-| Teknik | 9,6 | 0 JS hatası, 60 fps, 0,75 sn yükleme, kayıt korunuyor. Eksi: küçük yazılar, "Üretime başla" adımı yok. |
+| Estetik görsel | 7,5 | Boyalı başlıklar ve harita güçlü, üslup tutarlı. Ama Şirket/Finans/Rekabet kartları düz metin listesi, para ve üretimde canlı geri bildirim yok. |
+| Teknik görsel | 5,5 | Bildirim 6 düğmeyi örtüyor ("Sat", "Ayrıntılar"), 20 yazı 11 px altında, arsa paneli haritanın yarısını kapatıyor. Telefon ve masaüstü düzeni sağlam. |
+| Teknik | 9,8 | 0 JS hatası, 60 fps, ~1 sn yükleme, kayıt korunuyor. |
 | Oynanış | 6,0 | Yeni oyuncu 3 günde ₺2,5 mn → ₺1,07 mn'ye düştü: depo doluyor, üretim duruyor, günlük kâr eksi. Sıradaki hedef belirsiz, satış elle. |
-| **Ortalama** | **7,7** | Hedef 9 |
+
+Hedef: her başlık ≥ 9.

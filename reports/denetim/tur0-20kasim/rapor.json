@@ -1,6 +1,6 @@
 {
   "hedef": "demo/index.html",
-  "tarih": "2026-12-05T22:26:13.946Z",
+  "tarih": "2026-12-05T22:31:54.635Z",
   "akis": [
     {
       "adim": "Bina kur düğmesi",
@@ -37,7 +37,7 @@
   "konsol": [],
   "ag": [],
   "olcum": {
-    "yuklemeMs": 409,
+    "yuklemeMs": 1027,
     "ilkEkran": {
       "metinUzunlugu": 1321,
       "gorunurDugme": 18
@@ -59,7 +59,7 @@
       "heapMB": 10,
       "domDugum": 187
     },
-    "masaustuYuklemeMs": 317,
+    "masaustuYuklemeMs": 380,
     "kayit": {
       "once": 2500000,
       "sonra": 2500000,
@@ -82,22 +82,51 @@
       ],
       "kucukYaziSayi": 4,
       "etiketsizDugme": 0,
+      "ortulenDugme": [],
       "gorunurDugme": 18
     },
-    "sekme_plots": {
+    "uretimSonrasi": {
       "yatayTasma": false,
       "kucukHedef": [],
       "kucukHedefSayi": 0,
-      "ekranDisi": [],
+      "ekranDisi": [
+        "Satışta"
+      ],
       "kucukYazi": [
-        "İlkbahar · 12:00 (10px)",
+        "İlkbahar · 11:00 (10px)",
         "Esnaf olunca (10px)",
         "Tüccar olunca (10px)",
         "Sanayici olunca (10px)"
       ],
       "kucukYaziSayi": 4,
       "etiketsizDugme": 0,
-      "gorunurDugme": 15
+      "ortulenDugme": [
+        "Sat · Buğday",
+        "Ayrıntılar"
+      ],
+      "gorunurDugme": 25
+    },
+    "sekme_plots": {
+      "yatayTasma": false,
+      "kucukHedef": [],
+      "kucukHedefSayi": 0,
+      "ekranDisi": [
+        "Satışta"
+      ],
+      "kucukYazi": [
+        "İlkbahar · 11:00 (10px)",
+        "Esnaf olunca (10px)",
+        "Tüccar olunca (10px)",
+        "Sanayici olunca (10px)"
+      ],
+      "kucukYaziSayi": 4,
+      "etiketsizDugme": 0,
+      "ortulenDugme": [
+        "Sat",
+        "Sat · Buğday",
+        "Ayrıntılar"
+      ],
+      "gorunurDugme": 16
     },
     "sekme_market": {
       "yatayTasma": false,
@@ -109,6 +138,9 @@
       ],
       "kucukYaziSayi": 1,
       "etiketsizDugme": 0,
+      "ortulenDugme": [
+        "Süt100 L · 1 ilan · en u"
+      ],
       "gorunurDugme": 24
     },
     "sekme_company": {
@@ -121,6 +153,7 @@
       ],
       "kucukYaziSayi": 1,
       "etiketsizDugme": 0,
+      "ortulenDugme": [],
       "gorunurDugme": 29
     },
     "sekme_finance": {
@@ -133,6 +166,7 @@
       ],
       "kucukYaziSayi": 1,
       "etiketsizDugme": 0,
+      "ortulenDugme": [],
       "gorunurDugme": 22
     },
     "sekme_compete": {
@@ -145,6 +179,7 @@
       ],
       "kucukYaziSayi": 1,
       "etiketsizDugme": 0,
+      "ortulenDugme": [],
       "gorunurDugme": 18
     },
     "masaustu": {
@@ -160,6 +195,7 @@
       ],
       "kucukYaziSayi": 4,
       "etiketsizDugme": 0,
+      "ortulenDugme": [],
       "gorunurDugme": 22
     }
   },
@@ -233,15 +269,17 @@
       "not": "Masaüstü 1366×900"
     }
   ],
+  "teknikGorselOtomatik": 4.4,
   "teknikAlt": {
     "hata": 10,
     "konsol": 10,
     "yukleme": 10,
     "karehizi": 10,
-    "duzen": 8,
+    "ortusme": 0,
+    "duzen": 5,
     "erisilebilirlik": 10,
     "kayit": 10,
     "akis": 8
   },
-  "teknikPuan": 9.6
+  "teknikPuan": 9.8
 }

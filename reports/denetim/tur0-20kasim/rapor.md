@@ -1,16 +1,19 @@
-# Denetim raporu · 2026-12-05 22:26
+# Denetim raporu · 2026-12-05 22:31
 
 Hedef: `demo/index.html`
 
-## Teknik (otomatik): **9.6 / 10**
+## Teknik (performans/kararlılık, otomatik): **9.8 / 10**
+
+## Teknik görsel (otomatik kısım): **4.4 / 10**. Hakem ekran görüntüleriyle son puanı verir.
 
 | Ölçüt | Puan | Ayrıntı |
 |---|---|---|
 | JS hataları | 10 | 0 hata |
 | Konsol/ağ | 10 | 0 uyarı/hata, 0 başarısız istek |
-| Yükleme | 10 | 409 ms (telefon) |
+| Yükleme | 10 | 1027 ms (telefon) |
 | Kare hızı | 10 | 60 fps, en uzun kare 17 ms, 0 uzun görev, heap 10 MB, 187 DOM düğümü |
-| Düzen | 8 | taşma: yok, küçük yazı 16, küçük hedef 0 |
+| Düzen | 5 | taşma: yok, küçük yazı 20, küçük hedef 0 |
+| Örtüşen düğme | 0 | Sat · Buğday, Ayrıntılar, Sat, Sat · Buğday, Ayrıntılar, Süt100 L · 1 ilan · en u |
 | Erişilebilirlik | 10 | 0 etiketsiz düğme |
 | Kayıt | 10 | {"once":2500000,"sonra":2500000,"korundu":true} |
 | Yeni oyuncu akışı | 8 | 5/6 adım |
