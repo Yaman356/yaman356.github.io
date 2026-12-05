@@ -1,0 +1,247 @@
+{
+  "hedef": "demo/index.html",
+  "tarih": "2026-12-05T22:26:13.946Z",
+  "akis": [
+    {
+      "adim": "Bina kur düğmesi",
+      "ok": true,
+      "not": ""
+    },
+    {
+      "adim": "Tarla seç",
+      "ok": true,
+      "not": ""
+    },
+    {
+      "adim": "Ürün seç (Buğday/Süt/Pamuk)",
+      "ok": true,
+      "not": "açılır listeden"
+    },
+    {
+      "adim": "Üretime başla",
+      "ok": false,
+      "not": "düğme yok (eski sürümde üretim kendiliğinden başlıyor olabilir)"
+    },
+    {
+      "adim": "3 oyun günü ilerlet",
+      "ok": true,
+      "not": "para ₺1.071.440, 1 bina"
+    },
+    {
+      "adim": "Kayıt yenilemeden sonra korunuyor",
+      "ok": true,
+      "not": "₺2500000 → ₺2500000"
+    }
+  ],
+  "hatalar": [],
+  "konsol": [],
+  "ag": [],
+  "olcum": {
+    "yuklemeMs": 409,
+    "ilkEkran": {
+      "metinUzunlugu": 1321,
+      "gorunurDugme": 18
+    },
+    "rehber": {
+      "adim": 3
+    },
+    "oyunDurumu": {
+      "para": 1071440,
+      "gun": 4,
+      "bina": 1,
+      "toplamGelir": 0
+    },
+    "performans": {
+      "fps": 60,
+      "enUzunKareMs": 17,
+      "uzunGorev": 0,
+      "uzunGorevToplamMs": 0,
+      "heapMB": 10,
+      "domDugum": 187
+    },
+    "masaustuYuklemeMs": 317,
+    "kayit": {
+      "once": 2500000,
+      "sonra": 2500000,
+      "korundu": true
+    }
+  },
+  "duzen": {
+    "ilkEkran": {
+      "yatayTasma": false,
+      "kucukHedef": [],
+      "kucukHedefSayi": 0,
+      "ekranDisi": [
+        "Satışta"
+      ],
+      "kucukYazi": [
+        "İlkbahar · 08:00 (10px)",
+        "Esnaf olunca (10px)",
+        "Tüccar olunca (10px)",
+        "Sanayici olunca (10px)"
+      ],
+      "kucukYaziSayi": 4,
+      "etiketsizDugme": 0,
+      "gorunurDugme": 18
+    },
+    "sekme_plots": {
+      "yatayTasma": false,
+      "kucukHedef": [],
+      "kucukHedefSayi": 0,
+      "ekranDisi": [],
+      "kucukYazi": [
+        "İlkbahar · 12:00 (10px)",
+        "Esnaf olunca (10px)",
+        "Tüccar olunca (10px)",
+        "Sanayici olunca (10px)"
+      ],
+      "kucukYaziSayi": 4,
+      "etiketsizDugme": 0,
+      "gorunurDugme": 15
+    },
+    "sekme_market": {
+      "yatayTasma": false,
+      "kucukHedef": [],
+      "kucukHedefSayi": 0,
+      "ekranDisi": [],
+      "kucukYazi": [
+        "İlkbahar · 12:00 (10px)"
+      ],
+      "kucukYaziSayi": 1,
+      "etiketsizDugme": 0,
+      "gorunurDugme": 24
+    },
+    "sekme_company": {
+      "yatayTasma": false,
+      "kucukHedef": [],
+      "kucukHedefSayi": 0,
+      "ekranDisi": [],
+      "kucukYazi": [
+        "İlkbahar · 12:00 (10px)"
+      ],
+      "kucukYaziSayi": 1,
+      "etiketsizDugme": 0,
+      "gorunurDugme": 29
+    },
+    "sekme_finance": {
+      "yatayTasma": false,
+      "kucukHedef": [],
+      "kucukHedefSayi": 0,
+      "ekranDisi": [],
+      "kucukYazi": [
+        "İlkbahar · 12:00 (10px)"
+      ],
+      "kucukYaziSayi": 1,
+      "etiketsizDugme": 0,
+      "gorunurDugme": 22
+    },
+    "sekme_compete": {
+      "yatayTasma": false,
+      "kucukHedef": [],
+      "kucukHedefSayi": 0,
+      "ekranDisi": [],
+      "kucukYazi": [
+        "İlkbahar · 12:00 (10px)"
+      ],
+      "kucukYaziSayi": 1,
+      "etiketsizDugme": 0,
+      "gorunurDugme": 18
+    },
+    "masaustu": {
+      "yatayTasma": false,
+      "kucukHedef": [],
+      "kucukHedefSayi": 0,
+      "ekranDisi": [],
+      "kucukYazi": [
+        "İlkbahar · 08:00 (10px)",
+        "Esnaf olunca (10px)",
+        "Tüccar olunca (10px)",
+        "Sanayici olunca (10px)"
+      ],
+      "kucukYaziSayi": 4,
+      "etiketsizDugme": 0,
+      "gorunurDugme": 22
+    }
+  },
+  "ekran": [
+    {
+      "dosya": "ekran/01-ilk-ekran.png",
+      "not": "Yeni oyunun ilk ekranı"
+    },
+    {
+      "dosya": "ekran/02-bina-sec.png",
+      "not": "Bina seçimi"
+    },
+    {
+      "dosya": "ekran/03-tarla-kuruldu.png",
+      "not": "Tarla kurulduktan sonra"
+    },
+    {
+      "dosya": "ekran/04-uretim-3saat.png",
+      "not": "3 oyun saati sonra"
+    },
+    {
+      "dosya": "ekran/05-gun-sonu.png",
+      "not": "3. gün sonunda ana ekran"
+    },
+    {
+      "dosya": "ekran/06-sekme-plots.png",
+      "not": "Sekme: plots"
+    },
+    {
+      "dosya": "ekran/07-sekme-plots-alt.png",
+      "not": "Sekme: plots (aşağı kaydırılmış)"
+    },
+    {
+      "dosya": "ekran/08-sekme-market.png",
+      "not": "Sekme: market"
+    },
+    {
+      "dosya": "ekran/09-sekme-market-alt.png",
+      "not": "Sekme: market (aşağı kaydırılmış)"
+    },
+    {
+      "dosya": "ekran/10-sekme-company.png",
+      "not": "Sekme: company"
+    },
+    {
+      "dosya": "ekran/11-sekme-company-alt.png",
+      "not": "Sekme: company (aşağı kaydırılmış)"
+    },
+    {
+      "dosya": "ekran/12-sekme-finance.png",
+      "not": "Sekme: finance"
+    },
+    {
+      "dosya": "ekran/13-sekme-finance-alt.png",
+      "not": "Sekme: finance (aşağı kaydırılmış)"
+    },
+    {
+      "dosya": "ekran/14-sekme-compete.png",
+      "not": "Sekme: compete"
+    },
+    {
+      "dosya": "ekran/15-sekme-compete-alt.png",
+      "not": "Sekme: compete (aşağı kaydırılmış)"
+    },
+    {
+      "dosya": "ekran/20-karanlik-tema.png",
+      "not": "Karanlık tema"
+    },
+    {
+      "dosya": "ekran/21-masaustu.png",
+      "not": "Masaüstü 1366×900"
+    }
+  ],
+  "teknikAlt": {
+    "hata": 10,
+    "konsol": 10,
+    "yukleme": 10,
+    "karehizi": 10,
+    "duzen": 8,
+    "erisilebilirlik": 10,
+    "kayit": 10,
+    "akis": 8
+  },
+  "teknikPuan": 9.6
+}
