@@ -118,7 +118,7 @@ input:disabled { opacity: .6; }
 @keyframes smoke { from { transform: translateY(0) scale(.7); opacity: .8; } to { transform: translateY(-16px) scale(1.6); opacity: 0; } }
 .maphint { margin-top: -4px; }
 section.flash .card { box-shadow: 0 0 0 2px var(--accent); transition: box-shadow .3s; }
-#toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 8px; font-size: 14px; z-index: 20; max-width: calc(100% - 32px); }
+#toast { pointer-events: none; position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 8px; font-size: 14px; z-index: 20; max-width: calc(100% - 32px); }
 @media (prefers-reduced-motion: reduce) { .smoke circle { animation: none; opacity: .5; } .bar i { transition: none; } .btn:active { transform: none; } }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 select.cur { font: inherit; font-size: 13px; padding: 2px 4px; border-radius: 6px; }
@@ -240,6 +240,15 @@ body::before { background: var(--navy); }
 .wpin.warn { background: #d9822b; }
 .wpin.ok { background: var(--accent); }
 .wpin.busy { background: #3b7fc4; }
+/* Taşıma yolu: kesikli altın çizgi ve üstünde giden kamyon, yanında ürün ve miktar */
+.wroutes { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.wroutes > i { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #fff6dccc; box-shadow: 0 0 0 1.5px #1f2d3d99; }
+.wroutes > i.done { background: var(--gold); }
+.wtruck { position: absolute; transform: translate(-50%, -78%); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.wtruck > img { width: 46px; height: auto; filter: drop-shadow(0 3px 3px #0008); transform: scaleX(-1); }
+.wtruck.left > img { transform: none; }
+.wtruck em { order: -1; display: flex; align-items: center; gap: 4px; font: 700 11px/1 var(--body); font-style: normal; color: #1f2d3d; background: var(--gold); padding: 2px 7px 2px 3px; border-radius: 999px; white-space: nowrap; box-shadow: 0 2px 4px #0006; }
+.wtruck em img { width: 16px; height: 16px; object-fit: contain; }
 .wname { position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%); font: 600 11px var(--body); color: #fff; background: #1f2d3dcc; padding: 1px 7px; border-radius: 6px; white-space: nowrap; }
 .wtag { position: absolute; bottom: 30%; left: 50%; transform: translateX(-50%); background: var(--gold); color: #1f2d3d; font: 700 11px var(--display); padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
 .maphint { display: none; }
@@ -368,7 +377,7 @@ h2, h3 { font-weight: 700; }
 .ribbon .wheat { flex: none; color: var(--gold2); }
 .ribbon .wheat:last-child { transform: scaleX(-1); }
 .hero.noimg .ribbon { margin-top: 0; }
-#main[data-tab="plots"] > section[data-k="hero"]:has(.noimg) { position: relative; z-index: 3; margin-bottom: -38px; }
+#main[data-tab="plots"] > section[data-k="hero"]:has(.noimg) { position: relative; z-index: 3; margin-bottom: 4px; }  /* eskiden -38px: şerit Arsalar/Depo sekmelerinin üstüne biniyordu (inceleme, 22 Kasım) */
 
 /* Alt sekmeler */
 .subtabs { gap: 6px; padding: 2px 0; }
@@ -487,3 +496,35 @@ body { background: var(--bg); color: var(--fg); }
 .bfs-head { color: var(--fg); }
 .demo-open { border-top-color: var(--line); }
 @media (min-width: 900px) { #nav { background: var(--navy); } #nav button { background: none; border-color: transparent; box-shadow: none; } }
+/* Depo sekmesi: ürün satırı simgesi */
+.prod { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.prod img { width: 28px; height: 28px; object-fit: contain; flex: none; }
+.item .row > .num { white-space: nowrap; text-align: right; }
+/* Kolay başlangıç: ürün seçimi büyük düğmeler, yeni açılan sekme parlar */
+.pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; grid-column: 1 / -1; }
+.pick .choice { align-items: center; text-align: center; }
+#nav button.newnav { box-shadow: 0 0 0 3px var(--gold), 0 0 14px 2px var(--gold); }
+@media (prefers-reduced-motion: no-preference) { #nav button.newnav { animation: newnav 1.2s ease-in-out infinite alternate; } }
+@keyframes newnav { from { box-shadow: 0 0 0 2px var(--gold); } to { box-shadow: 0 0 0 3px var(--gold), 0 0 16px 4px var(--gold); } }
+/* Yeni başlayan incelemesi: alınamayan seçenek soluk, bildirim üstte, yapılacaklar telefonda alt alta */
+.choice.cant { opacity: .55; }
+.choice.cant::after { content: "Para yetmiyor"; font-size: 12px; color: var(--bad); }
+@media (max-width: 899px) {
+  #toast { top: calc(150px + env(safe-area-inset-top, 0px)); bottom: auto; }
+  .todo { flex-direction: column; overflow: visible; }
+  .tdi { min-width: 0; max-width: none; }
+}
+.qbuild button.cant { opacity: .5; }
+.tutmini { border-left: 3px solid var(--accent); padding: 4px 8px; margin: 4px 0 8px; }
+/* Başarımlar */
+.achs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.ach { border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; opacity: .55; display: flex; flex-direction: column; gap: 2px; }
+.ach.on { opacity: 1; border-color: var(--accent); }
+.ach small { color: var(--muted); }
+.goal .bar { margin-top: 6px; }
+/* Üretim zincirleri */
+.chain { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 8px; }
+.cstep { display: flex; flex-direction: column; align-items: center; border: 1px solid var(--line); border-radius: 10px; padding: 4px 6px; min-width: 64px; opacity: .6; }
+.cstep.on { opacity: 1; border-color: var(--accent); }
+.cstep small { color: var(--muted); font-size: 11px; }
+.chain .arrow { color: var(--muted); }

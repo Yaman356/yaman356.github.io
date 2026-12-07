@@ -23,7 +23,7 @@ Bu belge, sohbette alınan tasarım kararlarını tek yerde toplar. Bütün oran
 | Sermaye | ₺2,5 mn |
 | Başlangıç arsası | Kırsal'da 10 dönüm **kiralık** arsa; satılamaz, vergi çarpanına girmez |
 | Kurulabilen binalar | Dört bina da seçenekte görünür; sermaye yalnızca **dükkân (₺1,2 mn) ya da tarlaya (₺1,6 mn)** yeter. Maden ₺4,5 mn, fabrika binası ₺12 mn + ürüne göre makineler (₺6–250 mn, bölüm 8) |
-| İlk bina değişikliği | İlk yıkımda harcamanın **tamamı** iade edilir, sonrakilerde yarısı |
+| İlk bina değişikliği | İlk 2 oyun günü içindeki ilk yıkımda harcamanın **tamamı** iade edilir; sonrakilerde ve 2. günden sonra yarısı. Düğme hangisinin geçerli olduğunu yazar |
 
 ### Arsa, kira, vergi ve harçlar
 | Kalem | Değer |
@@ -47,6 +47,7 @@ Bu belge, sohbette alınan tasarım kararlarını tek yerde toplar. Bütün oran
 | Sistem toptancısından alış | Piyasa fiyatı × 1,12 (+ bölge içi sabit taşıma). Alım kooperatifi tam güçte ×0,92 → **×1,03** |
 | Sistem toptancısına satış | Piyasa fiyatı × 0,85 (Liman'da 0,92) |
 | Dükkân perakende referansı | Piyasa fiyatı × 1,35 |
+| Dükkân fiyat kuralı | Yeni rafta varsayılan "En kârlı fiyat": piyasa fiyatının %70–150'si arasında kira ve KDV sonrası saatlik kârı en yüksek fiyat, her saat yeniden hesaplanır. Diğer kurallar: elle, en ucuz rakibin %1 altı, bölge ortalaması |
 | Taşıma | Ton başına ₺150 + bölge adımı başına ₺600 |
 | Fiyat dalgalanması | Piyasa çarpanı 0,6–1,5 arası; her saat mevsim seviyesine %3 çekilir |
 | Pazar derinliği | √(şirket sayısı / 12) × (1 + %0,6 × sezon günü) |
@@ -241,6 +242,7 @@ Dayanak: `reports/Mobil ticaret oyunu arayüz tasarımı.md`. Raporun altı yük
 - **Pazar:** önce 12 ürünün en ucuz teslim fiyatıyla listesi ve süzgeç (girdilerim, ürettiklerim, bina türüne göre); ürüne dokununca satıcılar ve pazarlık açılır.
 - Para birimi seçimi üst çubuktan Finans > Rapor > Ayarlar'a taşındı.
 - **Pazar > Sat (elle satış):** mal dört adımda pazara konur: depo, ürün, miktar (¼, ½, tümü ya da elle), fiyat. Fiyat için üç hazır seçenek var: hızlı sat (%10 altı), piyasa fiyatı, kârlı sat (%10 üstü); her birinin yanında tahmini satış süresi yazar. Altta satış tutarı, %3 komisyon, eline geçecek tutar ve toptancının hemen ödeyeceği tutar karşılaştırılır. Arsa kartındaki "Pazarda sat" bu formu o ürünle açar. "İlanlarım" listesi buradadır; geri çekilen mal geldiği depoya döner. Eski "Pazara ilan ver" (tek dokunuşla, sabit fiyat çarpanıyla ilan) kaldırıldı.
+- **Otomatik al-sat şimdilik kapalı (Kasım 2026):** dükkânda "Stok azalınca" otomatik alım, fabrikada "Girdi bitince" otomatik girdi alımı, üretim binasında "Üretim çıkınca" pazara koyma ve depolar arası otomatik taşıma kapatıldı; ayarları görünmez, eski kayıtlardaki ayarlar yüklenirken temizlenir. Oyuncu ne aldığını, ne sattığını kendisi bilsin diye her alım, satış ve taşıma elle yapılır. Dükkân fiyat kuralları (en kârlı fiyat dahil) açık kalır; müşteriler raftan almaya devam eder. Kod `game.js` içindeki `AUTO` bayrağıyla geri açılır. Denge testi botları `dbg.autoOn()` ile açar (düzenli elle alan oyuncuyu temsil eder). Aşağıdaki iki madde bayrak açıkken geçerlidir.
 - **Otomatik satışın fiyatı:** üretim binalarında çıkan mal kendiliğinden pazara konurken fiyatı oyuncu seçer. Sat formunda fiyatı seçtikten sonra "Üretim çıktıkça bu fiyatla koy" denir; depodaki mal ve sonra üretilen bu fiyatla ilana eklenir (basit görünümde de çalışır). Hazır seçenekler (piyasanın %10 altı … %20 üstü) piyasayla birlikte güncellenir; "kendi sabit fiyatım" (gelişmişte elle yazılan fiyat) piyasa değişse de sabit kalır. Arsa kartında otomatik ilanın fiyatı görünür, "Fiyatı değiştir" ve "Otomatiği kapat" düğmeleri vardır; otomatik kapatılınca var olan ilan elle yönetilen ilana döner.
 - **Basit ve gelişmiş görünüm** (Finans > Rapor > Ayarlar; yeni oyunda basit):
   - Basit görünümde otomatik satış ("Üretim çıkınca"), otomatik girdi alımı ("Girdi bitince"), dükkân fiyat kuralları, pazarlık ve elle fiyat girme gizlenir; yerlerinde tek satırlık özet ve "Gelişmiş görünümü aç" düğmesi durur.
@@ -402,10 +404,11 @@ Bu bölümdeki her şey demoda çalışır (yeni **Şirket** sekmesi ve ilgili e
 
 ### Sözleşmeler ve siparişler
 - Sanal şirketler her gün 3 sabit fiyatlı sipariş teklif eder: ürün, miktar, 3/5/7 günlük süre, teslim bölgesi. Alıcı genelde o ürünü girdi olarak kullanan şirkettir (un için Akıncı Un gibi).
-- Sipariş tutarı net değerin ~%5–12'si kadardır (en az ₺300 bin). Birim fiyat piyasanın %4–24 üstündedir; kalite primi de eklenir.
+- Sipariş tutarı net değerin ~%5–12'si kadardır (en az ₺300 bin). Birim fiyat piyasanın yaklaşık %4–13 üstündedir (güvenilirlik 50'de ≈%6, 100'de ≈%10, ±%2–3 rastgele); kalite primi de eklenir. Aynı ürün için aynı anda yalnızca bir teklif ya da sözleşme bulunur; tekliflerin yaklaşık yarısı oyuncunun ürettiği mallar içindir (eskiden %4–24 ve %70; inceleme, 22 Kasım).
 - **Güvenilirlik** 50'den başlar. Tamamlanan sözleşme +5, cezalı sözleşme −15 puan getirir. Puan arttıkça teklif fiyatları yükselir (her puan +%0,2).
 - Teslim edilmeyen kısım için bedelin %25'i ceza ödenir. Aynı anda en fazla 3 sözleşme yürütülür.
-- Teslimat depolardan yapılır; taşıma ücreti oyuncuya aittir. İstenirse ürün depoya girdikçe saatlik olarak otomatik teslim edilir.
+- Her teklif ve yürüyen sözleşme ön hesabı gösterir: depodaki stok + bugünkü üretim hızıyla süresinde yetişir mi, eksik kalırsa ceza, taşıma, toptancıya satmaya (ya da pazardan alıp teslim etmeye) göre kazanç. Yetişmeyecek teklif onayla kabul edilir.
+- Teslimat depolardan yapılır; taşıma ücreti oyuncuya aittir. Teslimat **elle**: mal depoya gelince sözleşme kartındaki ya da Depo sekmesindeki “Ürünü yolla” düğmesiyle gönderilir (eldeki miktar, kalan ihtiyaca kadar). Otomatik teslim kaldırıldı. **Sözleşme rezervi:** yürüyen sözleşmelerin kalan ihtiyacı kadar mal dükkânda satılmaz ve pazara otomatik konmaz; fazlası normal satılır. Depo sekmesi ayrılan miktarı "Sözleşmeye ayrıldı" diye gösterir. Malı depoda olan sözleşme Şirket sekmesinde rozet gösterir.
 
 ### Banka kredisi
 - Limit: ₺1 mn teminatsız + (arsa değeri + bina harcamasının yarısı) × %60 − mevcut kredi borcu.
@@ -535,6 +538,65 @@ Yapılan:
 - Sat formunda birim maliyet ve kâr/zarar satırı; toptancıya satışta "+₺X · kâr ₺Y" bildirimi; arsa panelinde tahmini günlük kâr.
 - Pazar ürün kartında al-sat uyarısı: toptancıdan alıp satmanın zararı ve kârın nereden geldiği.
 - Denge testleri (bot simülasyonu) bu ayardan sonra yeniden koşulmalı.
+
+### Rakip incelemesi: Ticarium'dan alınan dersler (Kasım 2026)
+Ticarium bir gün boyunca telefonda otomatik ve elle oynandı (notlar: `tasarim/rakip/ticarium/gece-notlari.md`, sistem rehberi: `oyun-rehberi.md`). Orada oyuncuyu zarara sokan ya da hesap yapanı kayıran sorunlar Tezgâh'ta şöyle karşılandı:
+
+| Ticarium'daki sorun | Tezgâh'taki durum |
+|---|---|
+| İhale alındıktan sonra yetişmeyeceği anlaşılıyor; süre bütün teslimatı kapsıyor ama kartta yazmıyor. İki ihalede $80 bin ceza ödendi. | **Yapıldı:** her sözleşme teklifinde ve yürüyen sözleşmede ön hesap var: depodaki stok + bugünkü üretim hızıyla süresinde yetişir mi, ne kadar eksik kalır, cezası ne olur, taşıma ne tutar, toptancıya satmaya göre ne kazandırır. Yetişmeyecek bir teklif kabul edilirken onay istenir. |
+| En kârlı satış fiyatı ancak önizlemedeki "stok bitiş süresi" elle taranarak bulunuyor; varsayılan fiyat en kârlısı değil. | **Yapıldı:** dükkân fiyat kurallarına "En kârlı fiyat" eklendi ve yeni raflarda varsayılan oldu. Piyasa fiyatının %70–150'si taranır; kira ve KDV düşülmüş saatlik kârı en yüksek fiyat seçilir. Başka kural seçiliyse kartta "en kârlı fiyat ₺X, saatte +₺Y" yazar. Bot testinde dükkân zinciri sezon sonu medyanı ₺17,2 mn'den **₺34,0 mn**'ye çıktı (tek tarla ₺28 mn); diğer botlar ve bütün denge sınırları değişmedi. Tüccar yolu artık tarlayla yarışabiliyor (risk 7). |
+| Görev puanı bir dokunuşla kasılıyor (ek iş oluştur, $1.000 yatır). | **Yapıldı:** "Bir işçi işe al" görevi artık işçinin en az 1 oyun günü çalışmasını istiyor; işe alıp hemen çıkarmak görevi tamamlamıyor. Diğer görevler (satış, gelir, net değer, yükseltme, artırma) zaten gerçek karar istiyor. |
+| Android geri tuşu tutarsız: kimi pencerede çalışmıyor, kimi ekranda oyunu kapatıyor. | **Yapıldı:** geri tuşu önce açık onay penceresini kapatır, sonra önceki sekmeye döner, Arsam'da "çıkmak için bir kez daha geri bas" der. Ek eklenti gerekmeden tarayıcı geçmişiyle çalışır; Capacitor'da da aynı davranır. |
+| Hangi malın nerede olduğu, satışta olup olmadığı tek yerde görünmüyor (Ticarium'da depo, mağaza rafı ve lojistik ayrı ekranlar). | **Yapıldı:** Arsam › **Depo** sekmesi: bütün depolardaki mallar ürün başına; her arsadaki miktar, durumu (dükkân rafında satışta ve fiyatı, pazar ilanında, taşınacak, üretim girdisi, bekliyor), bekleyen sözleşme ve “Ürünü yolla”; üstte depo doluluk çubukları. |
+| Ödüller sessizce birikiyor (postada açılmamış sandıklar). | Zaten yok: görev ve zincir ödülleri tamamlanınca kendiliğinden ödenir. |
+| Mevduatta 3 günlük vade 7 günlükten iyi; risksiz getiri mağazayla yarışıyor. | Zaten yok: mevduat tek oranlı (yıllık %36 brüt) ve bot testi mevduatın endeksin altında kaldığını denetliyor. |
+| Reklam ya da ağ isteği başarısız olunca oyun görünmez bir katmanda kilitleniyor. | Henüz reklam yok. **Kural:** ödüllü reklam eklenince her katmanın zaman aşımı ve kapatma yolu olacak; reklam yüklenmezse ödül teklifi sessizce kaybolur, oyun asla beklemez. |
+| Mağaza yeri seçilirken nakliye mesafesi gösterilmiyor; "boş şehir" avantajı nakliyeyle siliniyor. | Kısmen: bina kurma ekranı üretim binaları için taşıma dahil günlük kâr tahmini gösteriyor; dükkân için tahmin yok. **Sonraki adım:** dükkân için bölge talebi, rakip fiyatı ve tedarik taşımasıyla tahmini günlük kâr. |
+
+**Görsel dersler (Kasım 2026, yapıldı):**
+- **Taşıma haritada görünür:** sözleşme teslimatı, pazardan ya da toptancıdan alım ve depolar arası taşımada boyalı haritada kaynak ile hedef arasında noktalı bir yol çizilir; üstünde kamyon, yanında ürün simgesi ve miktar gider (≈5 sn, kayda girmez; "hareketi azalt" ayarında kamyon doğrudan hedefte görünür). Ticarium mesafeyi Google Haritası'nda gösteriyordu; Tezgâh bunu kendi haritasının üslubunda yapar.
+- **Bölge etiketinde beklenen kâr:** her açık bölgenin etiketinde kasanın yettiği binalar arasında en kârlısı ve tahmini günlük kârı yazar (ör. "Kırsal · Tarla ≈₺738 bin/gün"); hiçbiri yetmiyorsa en hızlı geri dönen gösterilir. Dükkân tahmini bölgenin talebi, rakip fiyatları ve en kârlı fiyatla 3 raf üzerinden hesaplanır. Oyun saatinde bir yenilenir. Şırnak dersi: yer seçerken kârı göster.
+- **Fiyat kutusunda canlı önizleme:** raf fiyatı yazılırken altındaki satır anında değişir: piyasaya göre fark, satış hızı, saatlik kâr (zararda kırmızı) ve en kârlı fiyat.
+- **Geri tuşu bowling maçını da kapatır** (bahisli maçta önce sorar).
+- Denetlendi, değişiklik gerekmedi: sayı biçimi tek sistem (bin/mn/mlr); her katmanın kapatma yolu var (onay penceresi: dışına dokun, Esc, geri tuşu); geri alınamaz işlemler onay istiyor.
+
+### Oyuncu incelemesi düzeltmeleri (22 Kasım 2026)
+Oyun inceleyicisi rolü demoyu 12 oyun günü oynadı (rapor: `tasarim/inceleme/2026-11-22-tezgah-inceleme.md`, atamalar: `2026-11-22-atamalar.md`). Uygulananlar:
+- **Elle satış yükü:** depo dolunca gazete ve bildirim uyarısı (depo %80'in altına inene kadar bir kez). Arsam ekranındaki yapılacaklar şeridinde "Hazır mal ≈ ₺X · Hepsini sat": bütün üretim depolarındaki hazır malı onayla toptancıya satar; girdiler ve sözleşmeye ayrılan mal hariç. Otomatik satış kapalı kalır.
+- **Sözleşmeler:** prim düşürüldü ve aynı ürüne tek teklif/sözleşme (bölüm 11).
+- **Rakipler:** NPC net değeri günde `yetenek × (%4 × doygunluk + %10 × ln(oyuncu / NPC))` (eskiden yalnızca %6 × doygunluk). Önceden hesaplanan etki: 12. günde en güçlü rakip iyi oyuncunun %51'i yerine %71'i kadar; sezon sonunda en güçlü rakip yine ≈ ₺230 mn büyür; oyuncunun gerisinde kaldıkça hızlanır, önündeyse yalnızca temel hızla büyür. Amaç yarışın sezon ortasında bitmemesi.
+- **Doğru sayılar:** sözleşme ön hesabı eksik malı ilanların gerçek miktarına göre, kalanını toptancıdan sayar. "bugün" göstergesi bina ve makine yatırımını zarar saymaz, yanında "yatırım ₺X" yazar. "Sen yokken" kartı depoda biriken malı (toptancı fiyatıyla) ve toplam kazancı gösterir; kart haritanın üstünde açılır.
+- **Hedef 3** "Bir ürüne otomatik fiyat kuralı koy" yerine "Bir sözleşmeyi tamamla" oldu (Basit görünümde yapılabilir).
+- **Küçük düzeltmeler:** Türkçe ekler tek yardımcıdan (Merkez’e, Dağ’a, Kırsal’daki, Arsa 3’teki); rehber ve hedefler duraklatılmışken de ilerler; onay penceresi sekme değişince kapanır; tek seferlik tam iadeli yıkım yalnızca ilk 2 oyun gününde; toptancı fiyatı açıklamada da taşıma dahil; telefonda başlık şeridi sekmelerin üstüne binmez; bildirim dokunmayı engellemez; boş yıldızlar ☆ ile ayrılır.
+- **Bekleyenler:** haritadaki bölge kâr önerisinin oynaması ve abartması; artırmada vekil teklif.
+
+### Kolay başlangıç (22 Kasım 2026)
+Hedef: yeni başlayan için kolay, sade arayüz. Rehber sürerken bölümler adım adım açılır; yeni açılan sekme alt çubukta parlar ve bildirim çıkar.
+
+| Rehber adımı tamamlanınca | Açılan |
+|---|---|
+| Başta | Yalnızca Arsam (harita ve arsalar) |
+| 3 (ilk parti çıktı) | Depo, Piyasa (Al, Sat); dükkân kurulduysa Piyasa hemen |
+| 5 | Şirket (sözleşmeler) |
+| 6 | Arsa artırması |
+| Rehber bitti ya da kapatıldı | İşçiler, Rekabet (sezon, gazete, kulüp) |
+| Rehberden sonra 4. gün ya da net değer ₺5 mn | Finans (yatırım, kredi ve vergi, rapor). Rehberi hiç başlamadan kapatan her şeyi hemen görür |
+
+Diğer kurallar: rehber kartı her sekmenin en üstünde durur. Rehber sürerken bina seçiminde yalnızca parasının yettiği binalar görünür (diğerleri sonra soluk ve "Para yetmiyor" yazılı görünür). Arsa kartında işçi, kapasite, yıkım ve genişleme düğmeleri rehber bitene kadar gizlidir. Tarla ve madende ürün seçimi açılır liste yerine büyük düğmelerle yapılır. Rehberin son adımı artırmayı kazanmak değil, artırma ekranına bakmaktır (şansa bağlı değil). Oyuncu incelemesi: `tasarim/inceleme/2026-11-22-yeni-baslayan.md`.
+
+Ek (24 Kasım): Ürün seçmek üretimi başlatmaz; hatta "Üretime başla / Üretimi durdur" düğmesi var (durdurunca süren parti bekler). Üretim binalarında "depo dolunca toptancıya sat" varsayılan açık, arsa kartında kapatılabilir; toptancı fiyatı pazardan düşük olduğu için elle pazarda satmak hâlâ daha kârlı. Şirket sekmesinde Ar-Ge tablosu yalnız oyuncunun ürünlerini gösterir (istenirse tümü), reklamlar katlanır; rehber sürerken oyuncunun ürettiği ham maddeye bir teklif garanti edilir.
+
+### Ara hedefler, başarımlar, üretim zincirleri (29 Kasım 2026)
+- **Ara hedefler:** 17 adımlık sıralı merdiven (bina → ilk satış → pazarda 3 satış → sözleşme → iki ürün → işçi → ₺5 mn kasa → artırma → kalite 2 → dükkân → Esnaf → 3 arsa → bir günde ₺2 mn kâr → fabrika → kendi ham maddenle fabrika → Tüccar → ₺100 mn). Sayısal hedeflerde ilerleme çubuğu. Hedefler anahtarla saklanır; eski kayıtta tutmuş hedefler ödülsüz sayılır.
+- **Başarımlar:** 12 rozet, para ödülü yok, Rekabet › Sezon'un en üstünde.
+- **Üretim zincirleri:** Depo sekmesinde 4 zincir (ekmek, peynir, giysi, alet) adım adım, her adımın piyasa fiyatı ve sıradaki adım. Fabrika girdilerinden birini kendin üretiyorsan fabrika %10 fazla çıkarır. Depo dolunca ham madde önce onu kullanan kendi fabrikana taşınır (taşıma ücreti ödenir), kalanı toptancıya satılır.
+- Bot testi (3 tohum): tarla 28,8 mn, dükkân 39,6 mn (önce 32,8), akıllı 313 mn (önce 341); fabrika yolu kontrolü önceden de kalıyordu (10 sezonda 3).
+
+- **Sadeleştirme:** Rekabet'te Başarımlar yalnız kazanılanları gösterir; Sektör hakimiyeti, Holdingler ve Kooperatif (üye değilsen) katlı başlar. İşçiler'de binan olmayan bölgeler gizli, yalnız işe alınabilir adaylar listelenir.
+- **Gündem kartı (ana ekran, rehberden sonra):** mevsim ve tarla verimine etkisi, süren/yaklaşan olaylar, sıradaki bölge ve açılma şartı, kredi önerisi (Finans açık, kredi yok, kasa < fabrika bedeli), sezon sırası ve öndeki rakiple fark.
+
+**Açık konu: sözleşmede al-teslim et kârı.** Ön hesap şunu görünür kıldı: bazı teklifler hiç üretmeden, pazardan ucuz ilanı alıp teslim ederek kâr bırakıyor (ör. buğday: pazardan ₺1.699, teklif ₺1.944, 21 ton için taşıma sonrası ≈ +₺48 bin). Ticarium'da ana gelir tam olarak budur ve tüccar yolunu besler. Tezgâh'ta bunun bilinçli bir tüccar yolu mu, yoksa sınırlanacak bir açık mı olduğuna karar verilmeli; sınırlanacaksa teklif primi ilanların değil toptancının fiyatına göre ayarlanabilir ya da sözleşmeyi yalnızca o ürünü üreten ya da satan oyuncu alabilir.
 
 ### Test planı
 1. **Çekirdek ekonomi:** görev, hedef, holding, yatırım ve kooperatif kapalı. Yalnızca üretim–ticaret. Dört yol aynı koşullarda ayrı bot olarak oynar: üretici (tarla, maden), tüccar (yalnızca al-sat ve dükkân), sanayici (fabrika), kooperatifçi (zinciri paylaşan 3 bot).

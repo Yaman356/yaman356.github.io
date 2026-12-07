@@ -79,16 +79,34 @@
   };
   const REG_WK = { merkez: { mudur: 3, satis: 3, usta: 1, sofor: 1 }, kirsal: { usta: 3, sofor: 2, mudur: 1, satis: 1 }, dag: { usta: 3, sofor: 3, mudur: 1, satis: 1 }, ova: { usta: 3, sofor: 2, mudur: 1, satis: 1 }, liman: { sofor: 3, mudur: 2, satis: 2, usta: 1 }, metropol: { mudur: 3, satis: 3, usta: 1, sofor: 1 } };
   const NAMES = ['Ayşe', 'Mehmet', 'Zeynep', 'Can', 'Elif', 'Mert', 'Deniz', 'Selin', 'Burak', 'Ece', 'Emre', 'Derya', 'Kerem', 'Nil', 'Onur', 'Sena', 'Tuna', 'Melis'];
+  // Otomatik alım, satış ve taşıma şimdilik kapalı: oyuncu ne aldığını, ne sattığını kendisi bilsin.
+  // Kapalıyken stok tamamlama, girdi alımı, üretimi pazara koyma ve depolar arası otomatik taşıma çalışmaz, ayarları görünmez.
+  // Denge testi (bot) bunu dbg.autoOn() ile açar: düzenli elle alan oyuncuyu temsil eder. Dükkân fiyat kuralları açık kalır.
+  let AUTO = false;
   const RETAIL = 1.35, W_BUY = 1.12, W_SELL = 0.85, RENT = 0.05, COMM = 0.03, FREE_UNTIL = 2 * 1440;
   // Hedefler: [metin, koşul, ödül]. Ödül hedef tamamlanınca kasaya eklenir.
+  // Ara hedefler (29 Kasım): rehberden sonra oyuncuya her zaman yapılacak somut bir sonraki adım verir.
+  // [anahtar, metin, koşul, ödül, ilerleme?]. Sıra önemli: ana ekranda ilk tamamlanmamış hedef gösterilir.
+  const ownN = () => s.plots.filter(p => !p.rented).length, cnt = k => (s.cnt && s.cnt[k]) || 0;
+  const prodsNow = () => new Set(s.plots.flatMap(p => p.b && p.b.lines ? p.b.lines.filter(l => l.r && l.on !== false).map(l => l.r) : []));
   const GOALS = [
-    ['Arsana bir bina kur', s => s.plots.some(p => p.b), 200000],
-    ['İlk satışını yap', s => s.totalIncome > 0, 300000],
-    ['Bir ürüne otomatik fiyat kuralı koy', s => s.plots.some(p => p.b && Object.values(p.b.rule || {}).some(r => r.mode !== 'elle')), 300000],
-    [() => 'Kasanda ' + fmt(5e6) + ' biriktir', s => s.money >= 5e6, 600000],
-    ['Bir arsa artırması kazan', s => s.plots.some(p => !p.rented), 1000000],
-    ['Üç arsaya ulaş', s => s.plots.length >= 3, 1200000],
-    [() => 'Net değerini ' + fmt(4e7) + ' yap', s => netWorth() >= 4e7, 2000000],
+    ['bina', 'Arsana bir bina kur', s => s.plots.some(p => p.b), 200000],
+    ['satis', 'İlk satışını yap', s => s.totalIncome > 0, 300000],
+    ['pazar', 'Pazarda 3 kez mal sat', s => cnt('Pazar') + cnt('Perakende') >= 3, 300000, () => [cnt('Pazar') + cnt('Perakende'), 3]],
+    ['soz', 'Bir sözleşmeyi tamamla (Şirket › Teklifler)', s => !!(s.deals && s.deals.done), 300000],
+    ['iki', 'Aynı anda iki farklı ürün üret', s => prodsNow().size >= 2, 400000, () => [prodsNow().size, 2]],
+    ['isci', 'Bir işçi işe al (İşçiler)', s => s.workers.length > 0, 300000],
+    ['kasa', () => 'Kasanda ' + fmt(5e6) + ' biriktir', s => s.money >= 5e6, 600000, () => [s.money, 5e6]],
+    ['arsa', 'Bir arsa artırması kazan', s => ownN() > 0, 1000000],
+    ['kalite', 'Bir ürünün kalitesini 2. seviyeye çıkar (Şirket › Ar-Ge)', s => PK.some(p => qual(p) >= 2), 500000],
+    ['dukkan', 'Bir dükkân kur: kendi malını perakende sat', s => s.plots.some(p => p.b && p.b.type === 'dukkan'), 600000],
+    ['esnaf', 'Esnaf ol (net değer ₺10 mn)', s => rankNow() >= 1, 800000, () => [netWorth(), 10e6]],
+    ['uc', 'Üç arsaya ulaş', s => s.plots.length >= 3, 1200000, () => [s.plots.length, 3]],
+    ['gun', () => 'Bir günde ' + fmt(2e6) + ' kâr et', s => (s.bestDay || 0) >= 2e6, 1200000, () => [s.bestDay || 0, 2e6]],
+    ['fabrika', 'Bir fabrika kur: ham maddeni işle (ör. buğday → un)', s => s.plots.some(p => p.b && p.b.type === 'fabrika'), 2000000],
+    ['zincir', 'Kendi ham maddenle fabrikada ürün yap', s => cnt('zincir') > 0, 1500000],
+    ['tuccar', 'Tüccar ol (net değer ₺30 mn)', s => rankNow() >= 2, 2500000, () => [netWorth(), 30e6]],
+    ['kirk', () => 'Net değerini ' + fmt(1e8) + ' yap', s => netWorth() >= 1e8, 5000000, () => [netWorth(), 1e8]],
   ];
   // Uygulama kapalıyken geçen süre: gerçek 1 saniye = 1× hızda 15 oyun dakikası; en fazla bir oyun günü telafi edilir.
   // Servet basamakları: net değer eşiği geçilince unvan kalıcı olarak yükselir ve ayrıcalığı açılır.
@@ -105,7 +123,28 @@
   ];
   const rankNow = () => s.rank || 0;
   const perk = key => RANKS.slice(0, rankNow() + 1).reduce((m, r) => Math.min(m, r[key] || 1), 1);
-  const goalText = i => typeof GOALS[i][0] === 'function' ? GOALS[i][0]() : GOALS[i][0];
+  const goalText = i => typeof GOALS[i][1] === 'function' ? GOALS[i][1]() : GOALS[i][1];
+  // Başarımlar: para ödülü yok, Rekabet › Sezon'da rozet olarak kalır. [anahtar, ad, açıklama, koşul]
+  const ACH = [
+    ['hasat', 'İlk hasat', 'İlk partini üret', () => s.plots.some(p => Object.values(p.inv || {}).some(q => q > 0)) || s.totalIncome > 0],
+    ['tezgah', 'Tezgâh açıldı', 'Pazarda 10 kez mal sat', () => cnt('Pazar') + cnt('Perakende') >= 10],
+    ['soz', 'Sözünün eri', '5 sözleşmeyi tamamla', () => (s.deals && s.deals.done || 0) >= 5],
+    ['toprak', 'Toprak ağası', 'Üç arsanın sahibi ol', () => ownN() >= 3],
+    ['zincir', 'Zincir kurucu', 'Kendi ham maddenle fabrikada 10 parti üret', () => cnt('zincir') >= 10],
+    ['kalite', 'Usta işi', 'Bir ürünü en üst kaliteye çıkar', () => PK.some(p => qual(p) >= QMAX)],
+    ['marka', 'Tanınan isim', 'Marka bilinirliğini 50’ye çıkar', () => brand() >= 50],
+    ['ekip', 'Kalabalık ekip', 'Aynı anda 5 işçi çalıştır', () => s.workers.length >= 5],
+    ['borc', 'Borcunu kapattı', 'Bir krediyi sonuna kadar öde', () => cnt('krediKapandi') > 0],
+    ['milyon', 'On milyonluk', () => 'Net değerin ' + fmt(1e7) + ' olsun', () => netWorth() >= 1e7],
+    ['yuz', 'Yüz milyonluk', () => 'Net değerin ' + fmt(1e8) + ' olsun', () => netWorth() >= 1e8],
+    ['birinci', 'Sezon şampiyonu', 'Bir sezonu birinci bitir', () => !!(s.comp && s.comp.badges && s.comp.badges.some(b => b.place === 1))],
+  ];
+  function checkAch() {
+    s.ach = s.ach || {};
+    for (const [k, n] of ACH) if (!s.ach[k] && ACH.find(a => a[0] === k)[3]()) { s.ach[k] = s.t; news('Başarım: ' + n, 'Rozetin Rekabet › Sezon ekranında.', true); toast('🏅 Başarım: ' + n); }
+  }
+  const goalBar = i => { const g = GOALS[i][4]; if (!g) return ''; const [a, b] = g(), f = Math.max(0, Math.min(1, a / b)); return `<div class="bar"><i style="width:${(f * 100).toFixed(0)}%"></i></div><span class="small muted num">${b >= 1e5 ? fmt(Math.max(0, a)) + ' / ' + fmt(b) : Math.min(a, b) + ' / ' + b}</span>`; };
+  const goalDone = i => !!(s.goalK && s.goalK[GOALS[i][0]]);
   const AWAY_RATE = 15 / 1000, AWAY_MAX = 1440, AWAY_MIN = 30, DEBT_RATE = 0.008;
   // Başlangıç sermayesi ve taşıma ücreti (TL/ton): sabit + bölge adımı başına
   const START_MONEY = 2500000, TR_FIXED = 150, TR_STEP = 600;
@@ -163,11 +202,12 @@
     if (!(ms > 0) || !s.speed) return;
     const min = Math.min(AWAY_MAX, Math.floor(ms * AWAY_RATE));
     if (min < 5) return;
-    const log = { min, capped: ms * AWAY_RATE > AWAY_MAX, inc: {}, exp: {}, money: s.money, news: s.news.length };
+    const stockV = () => s.plots.reduce((a, pl) => a + (pl.b ? Object.entries(pl.inv).reduce((b, [p, n]) => b + (P[p] ? n * wSell(pl, p) : 0), 0) : 0), 0);
+    const log = { min, capped: ms * AWAY_RATE > AWAY_MAX, inc: {}, exp: {}, money: s.money, news: s.news.length, st0: stockV() };
     awayLog = log;
     for (let i = 0; i < min; i += 5) step(5);
     awayLog = null;
-    log.news = Math.max(0, s.news.length - log.news);
+    log.news = Math.max(0, s.news.length - log.news); log.stock = stockV() - log.st0;
     if (min >= AWAY_MIN) ui.away = log;
   }
   function load() {
@@ -209,20 +249,34 @@
   }
   const durTxt = min => min < 60 ? Math.round(min) + ' dk' : (+(min / 60).toFixed(1)).toLocaleString('tr-TR') + ' sa';
   // Bir hattın oyun günü başına üretimi (usta hızı ve bölge/olay verimi dahil)
-  const lineInfo = (pl, p) => { const k = batch(pl), t = P[p].t / (1 + wEff(pl, 'usta')), n = 10 * k * yieldMult(pl.region, pl.b.type, p);
-    return `Parti ${qtyTxt(p, n)} ${P[p].n.toLocaleLowerCase('tr-TR')} · her ${durTxt(t)} · günde ~${qtyTxt(p, n * 1440 / t)}`; };
+  // Üretim zinciri (29 Kasım): fabrika girdilerinden birini kendin üretiyorsan fabrika %10 fazla çıkarır.
+  const CHAIN_BONUS = 1.1;
+  const chainMult = p => Object.keys(P[p].in).some(x => prodsNow().has(x)) ? CHAIN_BONUS : 1;
+  const CHAINS = PK.filter(p => P[p].b === 'fabrika' && !PK.some(q => P[q].in[p])).map(top => { const st = []; const walk = p => { for (const x in P[p].in) walk(x); if (!st.includes(p)) st.push(p); }; walk(top); return st; });
+  const lineInfo = (pl, p) => { const k = batch(pl), t = P[p].t / (1 + wEff(pl, 'usta')), n = 10 * k * yieldMult(pl.region, pl.b.type, p) * chainMult(p);
+    return `Parti ${qtyTxt(p, n)} ${P[p].n.toLocaleLowerCase('tr-TR')} · her ${durTxt(t)} · günde ~${qtyTxt(p, n * 1440 / t)}${chainMult(p) > 1 ? ' · <span class="up">zincir bonusu +%10</span>' : ''}`; };
   // Yeni hat için aynı bölgedeki boş arsalar (binanın genişleyebileceği yer)
   const freePlots = pl => s.plots.filter(x => x !== pl && !x.b && !x.part && x.region === pl.region);
   const plot = id => s.plots.find(p => p.id === id);
   function add(pl, p, q) { pl.inv[p] = (pl.inv[p] || 0) + q; if (pl.inv[p] <= 0) delete pl.inv[p]; }
-  function inc(kind, amt) { if (s.acct && !NOTAX.has(kind)) s.acct.inc += amt; s.money += amt; s.totalIncome += amt; s.today.inc[kind] = (s.today.inc[kind] || 0) + amt; if (awayLog) awayLog.inc[kind] = (awayLog.inc[kind] || 0) + amt; }
-  function exp(kind, amt) { if (s.acct && !NOTAX.has(kind)) s.acct.exp += amt; s.money -= amt; s.today.exp[kind] = (s.today.exp[kind] || 0) + amt; if (awayLog) awayLog.exp[kind] = (awayLog.exp[kind] || 0) + amt; }
+  function inc(kind, amt) { s.cnt = s.cnt || {}; s.cnt[kind] = (s.cnt[kind] || 0) + 1; if (s.acct && !NOTAX.has(kind)) s.acct.inc += amt; s.money += amt; s.totalIncome += amt; s.today.inc[kind] = (s.today.inc[kind] || 0) + amt; if (awayLog) awayLog.inc[kind] = (awayLog.inc[kind] || 0) + amt; }
+  function exp(kind, amt) { if (kind === 'İnşaat' || kind === 'Makine') s.invDay = (s.invDay || 0) + amt; if (s.acct && !NOTAX.has(kind)) s.acct.exp += amt; s.money -= amt; s.today.exp[kind] = (s.today.exp[kind] || 0) + amt; if (awayLog) awayLog.exp[kind] = (awayLog.exp[kind] || 0) + amt; }
   // Hedef ödülü, temettü ve faiz kasaya girer ama ticari gelir sayılmaz (totalIncome'a eklenmez).
   // inPlace: tutar kasaya değil başka yere (ör. mevduat bakiyesine) eklendi, yalnızca kayda geçer.
   function finInc(kind, amt, inPlace) { if (!inPlace) s.money += amt; s.today.inc[kind] = (s.today.inc[kind] || 0) + amt; if (awayLog) awayLog.inc[kind] = (awayLog.inc[kind] || 0) + amt; }
   const reward = amt => finInc('Hedef ödülü', amt);
   const mineQueue = p => s.mine.filter(l => l.p === p && l.qty > 0).sort((a, b) => a.price - b.price || a.id - b.id);
+  // Tek seferlik tam iadeli bina değişimi yalnızca ücretsiz dönemde (ilk 2 oyun günü) geçerli (inceleme: hak hiç bitmiyordu)
+  const freeSwapOk = () => s.freeSwap && s.t < FREE_UNTIL;
   function rentOn(pl, amt) { if (pl.rented && s.t >= FREE_UNTIL) exp('Kira', amt * RENT); }
+  // Türkçe ek: özel ada ya da sayıya kesme işaretiyle -e/-a, -de/-da/-te/-ta, -deki/-daki ekler (ünlü uyumu ve sertleşme)
+  const NUMW = ['', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi', 'sekiz', 'dokuz'], TENW = ['', 'on', 'yirmi', 'otuz', 'kırk', 'elli', 'altmış', 'yetmiş', 'seksen', 'doksan'];
+  function ek(w, k) {
+    const x = String(w), n = +x, sp = /^\d+$/.test(x) ? (n % 10 ? NUMW[n % 10] : n % 100 ? TENW[(n % 100) / 10] : n % 1000 ? 'yüz' : 'bin') : x.toLocaleLowerCase('tr-TR');
+    const v = (sp.match(/[aeıioöuü]/g) || ['e']).pop(), back = 'aıou'.includes(v) && !/(pol|rol|saat|kalp|gol)$/.test(sp), endV = /[aeıioöuü]$/.test(sp), hard = /[fstkçşhp]$/.test(sp);
+    const a = back ? 'a' : 'e', loc = (hard ? 't' : 'd') + a;
+    return x + '’' + (k === 'e' ? (endV ? 'y' : '') + a : k === 'de' ? loc : loc + 'ki');
+  }
   function news(title, body, alert) { s.news.unshift({ t: s.t, title, body }); if (s.news.length > 40) s.news.pop(); if (ui.tab !== 'news') s.unread = (s.unread || 0) + 1; if (alert && !awayLog) toast(title); }
   function shopRate(pl, p) {
     const pr = pl.b.prices[p] || retailRef(p), ref = retailRef(p) * qPrem(p);
@@ -244,10 +298,31 @@
   // Dükkânın rafındaki ürünler: stokta olanlar ve kuralı tanımlı olanlar
   const shelf = pl => [...new Set([...Object.keys(pl.inv), ...Object.keys(pl.b.rule), ...Object.keys(pl.b.auto).filter(p => pl.b.auto[p])])].filter(p => P[p]);
   const shopCost = (pl, p) => pl.b.cost[p] || price(p) * wBuy();
+  // Raf fiyatında saatlik net kâr: kira ve KDV düşülmüş birim kâr × saatlik satış
+  function shopProfitHr(pl, p, pr) {
+    const old = pl.b.prices[p]; pl.b.prices[p] = pr;
+    const c = shopCost(pl, p), unit = pr * (pl.rented ? 1 - RENT : 1) - c - Math.max(0, pr - c) * kdvRate(p) / (1 + kdvRate(p));
+    const v = unit * shopRate(pl, p); pl.b.prices[p] = old; return v;
+  }
+  // "En kârlı fiyat" kuralı: piyasa fiyatının %70–150'si arasında saatlik kârı en yüksek yapan fiyat.
+  // Oyuncunun talep eğrisini elle taraması gerekmesin (Ticarium'da bunu yalnızca hesap yapan buluyordu).
+  function bestPrice(pl, p) {
+    const ref = retailRef(p), lo = ruleFloor(pl, p); let best = Math.max(lo, ref), bv = -Infinity;
+    for (let m = 0.7; m <= 1.501; m += 0.02) { const pr = Math.round(Math.max(lo, ref * m) * 10) / 10, v = shopProfitHr(pl, p, pr); if (v > bv) { bv = v; best = pr; } }
+    return best;
+  }
+  // Fiyat kutusunun altındaki canlı önizleme: yazarken satış hızı ve saatlik kâr değişir, en kârlı fiyat yanında durur
+  function pvTxt(pl, p, pr) {
+    const old = pl.b.prices[p]; pl.b.prices[p] = pr; const n = shopRate(pl, p); pl.b.prices[p] = old;
+    const g = shopProfitHr(pl, p, pr), b = bestPrice(pl, p), gb = shopProfitHr(pl, p, b);
+    return `${speedNote(pr / retailRef(p))} · saatte ≈${n.toFixed(1)} satış, <b class="${g >= 0 ? 'up' : 'warn'}">≈${fmt(g)} kâr</b>`
+      + (gb - g > 1 ? ` · <span class="muted">en kârlı ${fmt1(b)} (≈${fmt(gb)})</span>` : ' · <span class="up">en kârlı fiyattasın</span>');
+  }
   function ruleFloor(pl, p) { const r = pl.b.rule[p]; return shopCost(pl, p) * (1 + (r ? r.margin : 0.1)) / (pl.rented ? 1 - RENT : 1); }
   function applyRule(pl, p) {
     const r = pl.b.rule[p]; if (!r || r.mode === 'elle' || !P[p].d) return;
-    const target = r.mode === 'ucuz' ? rivalLo(pl.region, p) * 0.99 : rivalAvg(pl.region, p);
+    if (r.mode === 'kar') { pl.b.prices[p] = bestPrice(pl, p); return; }
+    const target =r.mode === 'ucuz' ? rivalLo(pl.region, p) * 0.99 : rivalAvg(pl.region, p);
     pl.b.prices[p] = Math.round(Math.min(retailRef(p) * 1.5, Math.max(ruleFloor(pl, p), target)) * 10) / 10;
   }
   // Satın alma: pazardaki ilanlar ve sistem toptancısı, teslim fiyatına göre
@@ -256,11 +331,17 @@
     src.push({ l: null, unit: price(p) * wBuy() + trans(1, p, region, region) });
     return src.sort((a, b) => a.unit - b.unit);
   }
+  // n birim almanın ortalama birim maliyeti: ucuz ilanlar miktarları kadar, kalanı toptancıdan (inceleme: tahmin hepsini en ucuz ilandan sayıyordu)
+  function buyAvg(p, region, n) {
+    let left = Math.max(1, n), cost = 0;
+    for (const x of sources(p, region)) { const q = x.l ? Math.min(left, x.l.qty) : left; cost += q * x.unit; left -= q; if (left <= 0) break; }
+    return cost / Math.max(1, n);
+  }
   const crew = pl => s.workers.filter(w => w.plot === pl.id);
   const slots = pl => (pl.b ? pl.b.level : 0);
   const wEff = (pl, type) => pl && pl.b ? Math.min(type === 'satis' ? 9 : 0.3, crew(pl).filter(w => w.type === type).reduce((a, w) => a + WK[type].eff[w.star - 1], 0)) : 0;
   const shelfMax = pl => 3 * pl.b.level + wEff(pl, 'satis');
-  const stars = n => '★'.repeat(n) + '<span class="muted">' + '★'.repeat(3 - n) + '</span>';
+  const stars = n => '<span aria-label="' + n + ' / 3 yıldız">' + '★'.repeat(n) + '<span class="muted">' + '☆'.repeat(3 - n) + '</span></span>';
   function genCands(region) {
     const w = REG_WK[region], types = Object.keys(w).flatMap(k => Array(w[k]).fill(k));
     return Array.from({ length: 4 }, () => {
@@ -312,6 +393,7 @@
     q = Math.min(q, l ? l.qty : Infinity, cap(to) - invTotal(to), Math.floor(s.money / (unit + tu)));
     if (q <= 0) return 0;
     exp('Mal alımı', unit * q); exp('Taşıma', tu * q); addCost(to, p, q, unit + tu); add(to, p, q);
+    route(l ? regPos(l.region) : regPos(to.region), plotPos(to), p, qtyTxt(p, q) + ' → Arsa ' + to.id);
     if (l) { l.qty -= q; if (l.qty <= 0) s.listings = s.listings.filter(x => x !== l); }
     s.mult[p] = clamp(s.mult[p] + 0.00002 * impact(p) * q, 0.6, 1.5);
     return q;
@@ -322,13 +404,28 @@
     return got;
   }
   function autoRestock(pl, p) {
+    if (!AUTO) return;
     const m = pl.b.auto[p]; if (!m || !P[p].d) return;
     const have = pl.inv[p] || 0; if (have >= 20) return;
     supply(pl, p, Math.min(60 - have, cap(pl) - invTotal(pl)), price(p) * m);
   }
   // Üretim çıktısının otomatik yönetimi: başka arsanın deposuna taşı ya da piyasa fiyatından ilana koy
+  // Depo dolunca toptancıya sat: oyuncu kartta kapatabilir. Toptancı fiyatı pazardan düşüktür; daha iyi fiyat isteyen elle satar.
+  function fullSell(pl) {
+    const ins = lineInputs(pl); let v = 0;
+    for (const p of Object.keys(pl.inv)) {
+      if (ins.has(p)) continue;
+      const to = s.plots.find(o => o !== pl && o.b && o.b.lines && lineInputs(o).has(p) && cap(o) - invTotal(o) >= 10);
+      if (!to) continue;
+      const n = Math.min(pl.inv[p] || 0, cap(to) - invTotal(to)), c = trans(n, p, pl.region, to.region) * (1 - Math.max(wEff(pl, 'sofor'), wEff(to, 'sofor')));
+      if (n > 0 && s.money >= c) { exp('Taşıma', c); addCost(to, p, n, price(p) + c / n); add(pl, p, -n); add(to, p, n); }
+    }
+    for (const p of Object.keys(pl.inv)) { const q = pl.inv[p] || 0; if (q <= 0 || ins.has(p)) continue; v += q * wSell(pl, p) * (pl.rented ? 1 - RENT : 1); A.sellw({ plot: pl.id, p, q, quiet: 1 }); }
+    if (v > 0) { pl.b.wsLog = (pl.b.wsLog || []).filter(x => s.t - x[0] < 1440).concat([[s.t, v]]); }
+  }
   const lineInputs = pl => new Set(pl.b.lines.flatMap(ln => ln.r ? Object.keys(P[ln.r].in) : []));
   function autoOut(pl) {
+    if (!AUTO) return;
     const inputs = lineInputs(pl);
     for (const [p, rule] of Object.entries(pl.b.out || {})) {
       if (!rule || inputs.has(p)) continue;
@@ -341,6 +438,7 @@
         exp('Taşıma', c); add(pl, p, -n); addCost(to, p, n, price(p) + c / n); add(to, p, n);
       } else if (outAuto(rule)) {
         let l = s.mine.find(x => x.auto && x.plot === pl.id && x.p === p);
+        const q = freeQty(pl, p);
         if (q > 0) {
           if (!l) { l = { id: s.nextId++, p, qty: 0, price: 0, acc: 0, auto: true, plot: pl.id }; s.mine.push(l); }
           l.qty += q; add(pl, p, -q); pl.last = s.t;
@@ -353,6 +451,7 @@
   const outUnit = (p, rule) => rule.startsWith('fix:') ? +rule.slice(4) : Math.round(price(p) * qPrem(p) * +rule.slice(5) * 10) / 10;
   const outAuto = r => !!r && (r.startsWith('list:') || r.startsWith('fix:'));
   function autoInputs(pl, ln) {
+    if (!AUTO) return;
     const m = batch(pl);
     for (const [k, q] of Object.entries(P[ln.r].in)) {
       const have = pl.inv[k] || 0;
@@ -489,6 +588,10 @@
   }
 
   // ---------- Simülasyon ----------
+  // Sözleşme rezervi: yürüyen sözleşmelerin kalan ihtiyacı kadar mal dükkânda satılmaz ve pazara otomatik konmaz.
+  // Böylece sözleşme için alınan ya da üretilen mal, oyuncu "Ürünü yolla" diyene kadar depoda bekler.
+  const reserved = p => (s.deals ? s.deals.active : []).reduce((a, x) => a + (x.p === p ? Math.max(0, x.qty - x.got) : 0), 0);
+  const freeQty = (pl, p) => Math.max(0, Math.min(pl.inv[p] || 0, haveAll(p) - reserved(p)));
   function step(dt) {
     s.t += dt;
     for (const pl of s.plots) {
@@ -497,7 +600,8 @@
         for (const p in pl.inv) {
           if (!P[p].d) continue;
           pl.b.acc[p] = (pl.b.acc[p] || 0) + shopRate(pl, p) * dt / 60;
-          const n = Math.min(Math.floor(pl.b.acc[p]), pl.inv[p]);
+          const free = freeQty(pl, p); if (free <= 0) { pl.b.acc[p] = 0; continue; }
+          const n = Math.min(Math.floor(pl.b.acc[p]), free);
           if (n > 0) {
             pl.b.acc[p] -= n; const pr = pl.b.prices[p] || retailRef(p);
             add(pl, p, -n); sold(p, n); kdv(pl, p, n, pr); inc('Perakende', n * pr); rentOn(pl, n * pr); pl.last = s.t;
@@ -509,19 +613,24 @@
       const k = batch(pl);
       for (const ln of pl.b.lines) {
         if (!ln.r) { ln.st = 'Tarif seç'; continue; }
+        if (ln.on === false) { ln.st = 'Durduruldu'; continue; }  // oyuncu 'Üretime başla'ya basana kadar bekler
         const rc = P[ln.r];
         if (ln.busy) {
           ln.prog += dt * (1 + wEff(pl, 'usta'));
           if (ln.prog < rc.t) continue;
           // parti bitti: artan süre bir sonraki partiye devreder, yeni parti aynı adımda başlar
+          if (pl.b.type === 'fabrika' && Object.keys(rc.in).some(x => prodsNow().has(x))) { s.cnt = s.cnt || {}; s.cnt.zincir = (s.cnt.zincir || 0) + 1; }
           add(pl, ln.r, ln.out != null ? ln.out : Math.round(10 * k * yieldMult(pl.region, pl.b.type, ln.r))); ln.busy = false; ln.out = null; ln.carry = ln.prog - rc.t; ln.prog = 0; pl.last = s.t;
         }
         const need = Object.entries(rc.in).find(([x, q]) => (pl.inv[x] || 0) < q * k);
         if (need) { ln.st = 'Girdi yok: ' + qtyTxt(need[0], need[1] * k) + ' ' + P[need[0]].n.toLocaleLowerCase('tr-TR'); continue; }
+        if (pl.fullNote && invTotal(pl) < cap(pl) * 0.8) pl.fullNote = false;
         // Depo kontrolü: bu partinin gerçek çıktısı + sürmekte olan partilerin çıktısı için yer ayrılır, tüketilecek girdi düşülür
-        const outN = Math.round(10 * k * yieldMult(pl.region, pl.b.type, ln.r));
+        const outN = Math.round(10 * k * yieldMult(pl.region, pl.b.type, ln.r) * chainMult(ln.r));
         const pending = pl.b.lines.reduce((a, o) => a + (o.busy && o.r ? (o.out != null ? o.out : Math.round(10 * k * yieldMult(pl.region, pl.b.type, o.r))) : 0), 0);
-        if (invTotal(pl) - Object.values(rc.in).reduce((a, b) => a + b, 0) * k + outN + pending > cap(pl)) { ln.st = 'Depo dolu'; continue; }
+        const over = () => invTotal(pl) - Object.values(rc.in).reduce((a, b) => a + b, 0) * k + outN + pending > cap(pl);
+        if (over() && pl.b.wsFull !== false) fullSell(pl);
+        if (over()) { ln.st = 'Depo dolu'; if (!pl.fullNote) { pl.fullNote = true; news('Arsa ' + pl.id + ' deposu doldu', B[pl.b.type].n + ' üretimi durdu. Malı sat ya da taşı; Arsam ekranındaki "Hazır malı sat" düğmesi hepsini tek dokunuşla toptancıya satar.', true); } continue; }
         const opc = rc.op * k * (1 - wEff(pl, 'mudur'));
         if (s.money - opc < -overdraft()) { ln.st = 'Para yetersiz'; continue; }
         for (const x in rc.in) add(pl, x, -rc.in[x] * k);
@@ -551,11 +660,17 @@
     checkRank();
     if (s.compDue) { s.compDue = false; compDay(); }
     checkQuests();
+    checkGoals();
+  }
+  // Rehber ve hedefler oyun duraklatılmışken de ilerler (render her çizimde çağırır)
+  function checkGoals() {
     checkTut();
-    for (let i = 0; i < GOALS.length; i++) if (!s.goals[i] && GOALS[i][1](s)) {
-      s.goals[i] = true; reward(GOALS[i][2]);
-      news('Hedef tamamlandı: ' + goalText(i), 'Ödül olarak kasana ' + fmt(GOALS[i][2]) + ' eklendi.', true);
+    if (!s.goalK) { s.goalK = {}; if ((s.goals || []).some(Boolean)) for (const g of GOALS) if (g[2](s)) s.goalK[g[0]] = true; }  // eski kayıt: tutmuş hedefler ödülsüz sayılır
+    for (let i = 0; i < GOALS.length; i++) if (!goalDone(i) && GOALS[i][2](s)) {
+      s.goalK[GOALS[i][0]] = true; reward(GOALS[i][3]);
+      news('Hedef tamamlandı: ' + goalText(i), 'Ödül olarak kasana ' + fmt(GOALS[i][3]) + ' eklendi.', true);
     }
+    checkAch();
   }
 
   function hourly(h) {
@@ -585,8 +700,9 @@
   }
 
   function daily(day) {
-    s.nwDay = netWorth();
+    s.nwDay = netWorth(); s.invDay = 0;
     if (s.t >= FREE_UNTIL) for (const pl of s.plots) { const tx = dailyTax(pl); if (tx > 0) exp('Vergi', tx); }
+    { const T = s.today, sum = o => Object.values(o).reduce((a, b) => a + b, 0), inv = ['İnşaat', 'Makine', 'Arsa'].reduce((a, k) => a + (T.exp[k] || 0), 0); s.bestDay = Math.max(s.bestDay || 0, sum(T.inc) - sum(T.exp) + inv - (T.inc['Arsa satışı'] || 0)); }
     s.prev = s.today; s.today = emptyStats();
     marketDay();
     landDay();
@@ -685,7 +801,7 @@
       const c = Object.values(s.cands).flat().find(x => x.id === +d.id); if (!c) return;
       const pl = plot(+(ui.sel['hp' + c.id] || eligible(c)[0]?.id));
       if (!pl || !eligible(c).includes(pl)) return toast('Bu bölgede uygun boş yuvan yok');
-      s.workers.push({ ...c, plot: pl.id, xp: 0 });
+      s.workers.push({ ...c, plot: pl.id, xp: 0, at: s.t });
       for (const r in s.cands) s.cands[r] = s.cands[r].filter(x => x !== c);
       toast(c.name + ' işe başladı');
     },
@@ -714,8 +830,8 @@
     },
     bowlBack() { ui.bowl = null; },
     focus(d) { ui.tab = 'plots'; ui.open = +d.plot; ui.focusPlot = +d.plot; },
-    tab(d) { ui.tab = d.v; ui.last[navOf(d.v)[0]] = d.v; if (d.v === 'news') { s.unread = 0; ui.away = null; } window.scrollTo(0, 0); },
-    nav(d) { const g = NAV.find(n => n[0] === d.v); if (g) A.tab({ v: ui.last[g[0]] || g[2][0] }); },
+    tab(d) { if (!tabOpen(d.v)) d = { v: 'plots' }; ui.tab = d.v; ui.last[navOf(d.v)[0]] = d.v; if (d.v === 'news') { s.unread = 0; ui.away = null; } window.scrollTo(0, 0); },
+    nav(d) { const g = NAV.find(n => n[0] === d.v); if (g) { const l = ui.last[g[0]]; A.tab({ v: l && tabOpen(l) ? l : g[2].find(tabOpen) || g[2][0] }); } if (ui.newNav === d.v) ui.newNav = null; },
     wopen(d) { ui.open = +d.plot; ui.sheetPlot = wide() ? null : +d.plot; },
     qclose() { ui.sheetPlot = null; },
     qdetail(d) { ui.sheetPlot = null; ui.open = +d.plot; ui.focusPlot = +d.plot; },
@@ -742,6 +858,11 @@
     recipeSet(d) { C.recipe({ dataset: { plot: d.plot, i: d.i, ok: '1' }, value: d.v }); },
     awayOk() { ui.away = null; },
     tutOff() { s.tutOff = true; },
+    lineGo(d) { const ln = plot(+d.plot).b.lines[+d.i]; if (!ln || !ln.r) return; ln.on = ln.on === false; ln.st = ln.on ? '' : 'Durduruldu'; toast(ln.on ? P[ln.r].n + ' üretimi başladı' : P[ln.r].n + ' üretimi durdu'); },
+    wsFull(d) { const pl = plot(+d.plot); pl.b.wsFull = pl.b.wsFull === false; toast(pl.b.wsFull ? 'Depo dolunca mal toptancıya satılacak' : 'Depo dolunca üretim duracak; malı sen satarsın'); },
+    allQ() { ui.allQ = !ui.allQ; },
+    fold(d) { ui.fold = ui.fold || {}; ui.fold[d.k] = !ui.fold[d.k]; },
+    recipePick(d) { C.recipe({ value: d.v, dataset: { plot: d.plot, i: d.i } }); },
     loanTake(d) {
       const n = +d.v, amt = Math.min(ui.loanTL || 0, loanLimit()); if (!LOAN_TERMS.includes(n)) return;
       if ((s.loans || []).length >= MAX_LOANS) return toast('Aynı anda en fazla ' + MAX_LOANS + ' kredi kullanabilirsin');
@@ -753,12 +874,14 @@
     loanPay(d) {
       const l = s.loans.find(x => x.id === +d.id); if (!l) return;
       if (s.money < l.left * 1.01) return toast('Para yetersiz');
-      exp('Kredi anapara', l.left); exp('Kredi faizi', l.left * 0.01); s.loans = s.loans.filter(x => x !== l); toast('Kredi kapandı');
+      exp('Kredi anapara', l.left); exp('Kredi faizi', l.left * 0.01); s.loans = s.loans.filter(x => x !== l); s.cnt = s.cnt || {}; s.cnt.krediKapandi = (s.cnt.krediKapandi || 0) + 1; toast('Kredi kapandı');
     },
     dealAcc(d) {
       const D = s.deals, o = D.offers.find(x => x.id === +d.id); if (!o) return;
       if (D.active.length >= DEAL_MAX) return toast('Aynı anda en fazla ' + DEAL_MAX + ' sözleşme');
-      D.offers = D.offers.filter(x => x !== o); D.active.push({ ...o, got: 0, due: s.t + o.days * 1440, auto: true });
+      const pn = dealPlan(o);
+      if (pn.short && !d.ok) return confirmAsk('dealAcc', { id: o.id }, 'Bu sipariş süresinde yetişmeyebilir', 'Bugünkü stok ve üretim hızınla ' + o.days + ' günde ' + qtyTxt(o.p, pn.short) + ' eksik kalır. Eksiği pazardan alabilirsin (birimi ≈' + fmt1(pn.buy) + '); teslim edilmezse ceza ≈' + fmt(pn.pen) + ' ve güvenilirlik −15.', 'Yine de kabul et');
+      D.offers = D.offers.filter(x => x !== o); D.active.push({ ...o, got: 0, due: s.t + o.days * 1440 });
       toast(o.from + ' ile sözleşme imzalandı');
     },
     dealGive(d) { const x = s.deals.active.find(y => y.id === +d.id); if (!x) return; const n = deliver(x); if (!n) toast('Depolarında ' + P[x.p].n.toLocaleLowerCase('tr-TR') + ' yok'); else toast(qtyTxt(x.p, n) + ' teslim edildi'); s.deals.active = s.deals.active.filter(y => y.got < y.qty); },
@@ -809,6 +932,7 @@
     upgrade(d) {
       const pl = plot(+d.plot); if (pl.b.level >= 3) return;
       const bc = B[pl.b.type].cost * pl.b.level, c = upgCost(pl); if (s.money < c) return toast('Para yetersiz');
+      s.upgN = (s.upgN || 0) + 1;
       taxWarn(c); exp('İnşaat', bc); if (c > bc) exp('Makine', c - bc); pl.b.level++; pl.b.spent += c;
       for (const ln of pl.b.lines || []) if (ln.r && MACH[ln.r]) ln.mach = (ln.mach || 0) + MACH[ln.r] * 0.5;
     },
@@ -818,18 +942,25 @@
       const c = B[pl.b.type].cost; if (s.money < c) return toast('Para yetersiz');
       exp('İnşaat', c); pl.b.spent += c; tgt.part = pl.id; pl.b.parts = [...(pl.b.parts || []), tgt.id];
       pl.b.lines.push({ r: null, prog: 0, busy: false, st: 'Tarif seç', auto: 0 });
-      news('Bina genişledi', 'Arsa ' + pl.id + '’deki ' + B[pl.b.type].n.toLocaleLowerCase('tr-TR') + ', Arsa ' + tgt.id + '’ye yayıldı ve yeni bir üretim hattı açıldı.');
+      news('Bina genişledi', 'Arsa ' + ek(pl.id, 'deki') + ' ' + B[pl.b.type].n.toLocaleLowerCase('tr-TR') + ', Arsa ' + ek(tgt.id, 'e') + ' yayıldı ve yeni bir üretim hattı açıldı.');
     },
     demolish(d) {
       const pl = plot(+d.plot);
       if (invTotal(pl) > 0) return toast('Önce depoyu boşalt');
-      if (!d.ok) return confirmAsk('demolish', d, B[pl.b.type].n + ' yıkılsın mı?', 'Arsa ' + pl.id + '’deki ' + pl.b.level + '. seviye ' + B[pl.b.type].n.toLocaleLowerCase('tr-TR') + ' yıkılır' + (crew(pl).length ? ', ' + crew(pl).length + ' işçi ayrılır' : '') + '. İade: ' + fmt(pl.b.spent * (s.freeSwap ? 1 : 0.5)) + ' (harcanan ' + fmt(pl.b.spent) + '). Geri alınamaz.', 'Binayı yık');
+      if (!d.ok) return confirmAsk('demolish', d, B[pl.b.type].n + ' yıkılsın mı?', 'Arsa ' + ek(pl.id, 'deki') + ' ' + pl.b.level + '. seviye ' + B[pl.b.type].n.toLocaleLowerCase('tr-TR') + ' yıkılır' + (crew(pl).length ? ', ' + crew(pl).length + ' işçi ayrılır' : '') + '. İade: ' + fmt(pl.b.spent * (freeSwapOk() ? 1 : 0.5)) + ' (harcanan ' + fmt(pl.b.spent) + '). Geri alınamaz.', 'Binayı yık');
       for (const id of pl.b.parts || []) { const x = plot(id); if (x) x.part = null; }
       fireCrew(pl, 'bina yıkıldığı için');
-      s.money += pl.b.spent * (s.freeSwap ? 1 : 0.5); s.freeSwap = false; pl.b = null;
+      s.money += pl.b.spent * (freeSwapOk() ? 1 : 0.5); if (freeSwapOk()) s.freeSwap = false; pl.b = null;
+    },
+    sellAll(d) {
+      const g = readyGoods(); if (!g.length) return toast('Satılacak hazır mal yok');
+      const tot = g.reduce((a, x) => a + x.v, 0);
+      if (!d.ok) return confirmAsk('sellAll', d, 'Hazır malın hepsi toptancıya satılsın mı?', g.map(x => qtyTxt(x.p, x.q) + ' ' + P[x.p].n.toLocaleLowerCase('tr-TR') + ' (Arsa ' + x.pl.id + ')').join(', ') + '. Eline kira sonrası ≈ ' + fmt(tot) + ' geçer. Sözleşmeye ayrılan mal ve fabrika girdileri satılmaz. Pazara ilan koyarsan daha pahalıya satabilirsin ama beklersin.', 'Hepsini sat');
+      for (const x of g) A.sellw({ plot: x.pl.id, p: x.p, q: x.q, quiet: 1 });
+      toast('Hazır mal toptancıya satıldı: +' + fmtFull(tot));
     },
     sellw(d) { const pl = plot(+d.plot), q = d.q ? Math.min(Math.floor(+d.q), pl.inv[d.p] || 0) : part(pl.inv[d.p]); if (!(q > 0)) return;
-      { const c = unitCost(pl, d.p), net = q * wSell(pl, d.p) * (pl.rented ? 1 - RENT : 1); toast('Toptancıya sattın: +' + fmtFull(net) + (c ? (net - c * q >= 0 ? ' · kâr ' : ' · zarar ') + fmtFull(Math.abs(net - c * q)) : '')); } sold(d.p, q); inc('Toptancı', q * wSell(pl, d.p)); rentOn(pl, q * wSell(pl, d.p)); s.mult[d.p] = clamp(s.mult[d.p] - 0.00002 * impact(d.p) * q, 0.6, 1.5); add(pl, d.p, -q); pl.last = s.t; },
+      if (!d.quiet) { const c = unitCost(pl, d.p), net = q * wSell(pl, d.p) * (pl.rented ? 1 - RENT : 1); toast('Toptancıya sattın: +' + fmtFull(net) + (c ? (net - c * q >= 0 ? ' · kâr ' : ' · zarar ') + fmtFull(Math.abs(net - c * q)) : '')); } sold(d.p, q); inc('Toptancı', q * wSell(pl, d.p)); rentOn(pl, q * wSell(pl, d.p)); s.mult[d.p] = clamp(s.mult[d.p] - 0.00002 * impact(d.p) * q, 0.6, 1.5); add(pl, d.p, -q); pl.last = s.t; },
     list(d) { const pl = plot(+d.plot), q = part(pl.inv[d.p]); s.mine.push({ id: s.nextId++, p: d.p, qty: q, price: Math.round(price(d.p) * qPrem(d.p) * ui.listMul * 10) / 10, acc: 0, plot: pl.id }); add(pl, d.p, -q); pl.last = s.t; },
     unlist(d) { const l = s.mine.find(x => x.id === +d.id); if (!l) return; const home = plot(l.plot), pl = home && home.b && invTotal(home) + l.qty <= cap(home) ? home : s.plots.find(x => x.b && !x.part && invTotal(x) + l.qty <= cap(x)) || home; if (!pl || !pl.b) return toast('Malı koyacak depon yok'); if (invTotal(pl) + l.qty > cap(pl)) return toast('Hedef depoda yer yok'); addCost(pl, l.p, l.qty, l.price); add(pl, l.p, l.qty); s.mine = s.mine.filter(x => x !== l); },
     move(d) {
@@ -837,7 +968,7 @@
       if (!to || !to.b) return toast('Hedef arsada bina yok');
       if (invTotal(to) + q > cap(to)) return toast('Hedef depoda yer yok');
       const c = trans(q, d.p, pl.region, to.region) * (1 - Math.max(wEff(pl, 'sofor'), wEff(to, 'sofor'))); if (s.money < c) return toast('Para yetersiz');
-      exp('Taşıma', c); add(pl, d.p, -q); addCost(to, d.p, q, price(d.p) + c / q); add(to, d.p, q);
+      exp('Taşıma', c); add(pl, d.p, -q); addCost(to, d.p, q, price(d.p) + c / q); add(to, d.p, q); route(plotPos(pl), plotPos(to), d.p, qtyTxt(d.p, q) + ' → Arsa ' + to.id);
     },
     buy(d) {
       const to = plot(ui.dest); if (!to || !to.b) return toast('Önce binası olan bir hedef arsa seç');
@@ -875,7 +1006,7 @@
       if (s.money + back < c) { if (el.dataset.ok === undefined) el.value = ln.r || ''; return toast(P[p].n + ' makineleri için ' + fmt(c) + ' gerekiyor'); }
       if (ln.mach) { finInc('Makine satışı', back); pl.b.spent -= ln.mach; }
       ln.mach = c; if (c) { exp('Makine', c); pl.b.spent += c; toast(P[p].n + ' makineleri kuruldu: ' + fmt(c)); }
-      ln.r = p; ln.busy = false; ln.prog = 0;
+      ln.r = p; ln.busy = false; ln.prog = 0; ln.on = false; ln.st = 'Durduruldu';
     },
     price(el) { const v = parseFloat(el.value.replace(',', '.')) * rate(s.cur), pl = plot(+el.dataset.plot); if (v > 0) { pl.b.prices[el.dataset.p] = v; if (pl.b.rule[el.dataset.p]) pl.b.rule[el.dataset.p].mode = 'elle'; } },
     rule(el) { const pl = plot(+el.dataset.plot), p = el.dataset.p, r = pl.b.rule[p] || { mode: 'elle', margin: 0.1 }; r[el.dataset.f] = el.dataset.f === 'mode' ? el.value : +el.value; pl.b.rule[p] = r; applyRule(pl, p); },
@@ -883,7 +1014,7 @@
     lineAuto(el) { const pl = plot(+el.dataset.plot), ln = pl.b.lines[+el.dataset.i]; ln.auto = +el.value; if (ln.auto && ln.r) autoInputs(pl, ln); },
     out(el) { const pl = plot(+el.dataset.plot), p = el.dataset.p; pl.b.out[p] = el.value === 'fix' ? 'fix:' + Math.round(price(p) * qPrem(p) * 10) / 10 : el.value; if (el.value) autoOut(pl); if (!outAuto(pl.b.out[p])) { const l = s.mine.find(x => x.auto && x.plot === pl.id && x.p === p); if (l) l.auto = false; } },
     outFix(el) { const v = parseFloat(el.value.replace(',', '.')) * rate(s.cur), pl = plot(+el.dataset.plot); if (v > 0) { pl.b.out[el.dataset.p] = 'fix:' + Math.round(v * 10) / 10; autoOut(pl); } },
-    addShelf(el) { if (!el.value) return; const pl = plot(+el.dataset.plot), p = el.value; if (shelf(pl).length >= shelfMax(pl)) { el.value = ''; return toast('Raf dolu: dükkânı yükselt ya da satış görevlisi al'); } pl.b.auto[p] = pl.b.auto[p] || 1.1; pl.b.rule[p] = pl.b.rule[p] || { mode: 'ucuz', margin: 0.1 }; autoRestock(pl, p); applyRule(pl, p); },
+    addShelf(el) { if (!el.value) return; const pl = plot(+el.dataset.plot), p = el.value; if (shelf(pl).length >= shelfMax(pl)) { el.value = ''; return toast('Raf dolu: dükkânı yükselt ya da satış görevlisi al'); } if (AUTO) pl.b.auto[p] = pl.b.auto[p] || 1.1; pl.b.rule[p] = pl.b.rule[p] || { mode: 'kar', margin: 0.1 }; autoRestock(pl, p); applyRule(pl, p); },
     qty(el) { ui.qty = clamp(parseInt(el.value, 10) || 1, 1, 500); },
     dest(el) { ui.dest = +el.value; },
     listMul(el) { ui.listMul = +el.value; },
@@ -894,7 +1025,6 @@
     spc(el) { const v = parseFloat(el.value.replace(',', '.')) * rate(s.cur); if (v > 0) { ui.spc = v; ui.sm = 'c'; } else { ui.spc = 0; ui.sm = 1; } },
     cur(el) { if (CUR[el.value]) s.cur = el.value; },
     loanAmt(el) { ui.loanTL = clamp(parseFloat(el.value.replace(',', '.')) || 0, 0, 1e12) * rate(s.cur); },
-    dealAuto(el) { const x = s.deals.active.find(y => y.id === +el.dataset.id); if (x) x.auto = el.checked; },
     coopName(el) { ui.coopName = el.value.slice(0, 28); },
     invAmt(el) { ui.invTL = clamp(parseFloat(el.value.replace(',', '.')) || 0, 0, 1e12) * rate(s.cur); },
   };
@@ -943,7 +1073,9 @@
   const pname = p => P[p].n;
   // Depoda satılabilir ürünler (girdi olarak kullanılanlar ve otomatik satılanlar hariç), çoktan aza
   const sellable = pl => { if (!pl.b || pl.b.type === 'dukkan') return []; const ins = lineInputs(pl); return Object.keys(pl.inv).filter(k => P[k] && pl.inv[k] > 0 && !ins.has(k) && !outAuto((pl.b.out || {})[k])).sort((a, b) => pl.inv[b] - pl.inv[a]); };
-  const missingIn = pl => { if (!pl.b || pl.b.type === 'dukkan') return null; const k = batch(pl); for (const ln of pl.b.lines) { if (!ln.r || ln.busy) continue; const e = Object.entries(P[ln.r].in).find(([x, q]) => (pl.inv[x] || 0) < q * k); if (e) return e[0]; } return null; };
+  // Bütün üretim depolarındaki hazır mal (girdi ve sözleşmeye ayrılan hariç): tek dokunuşla toptancıya satış için
+  const readyGoods = () => { const out = [], left = {}; for (const pl of s.plots) for (const p of sellable(pl)) { if (left[p] == null) left[p] = Math.max(0, haveAll(p) - reserved(p)); const q = Math.min(pl.inv[p] || 0, left[p]); left[p] -= q; if (q > 0) out.push({ pl, p, q, v: q * wSell(pl, p) * (pl.rented ? 1 - RENT : 1) }); } return out; };
+  const missingIn = pl => { if (!pl.b || pl.b.type === 'dukkan') return null; const k = batch(pl); for (const ln of pl.b.lines) { if (!ln.r || ln.busy || ln.on === false) continue; const e = Object.entries(P[ln.r].in).find(([x, q]) => (pl.inv[x] || 0) < q * k); if (e) return e[0]; } return null; };
   // Bir arsa için en önemli tek eylem: [ikon anahtarı, başlık, alt yazı, düğme, eylem, veri, sınıf]
   function plotTodo(pl) {
     if (pl.part) return null;
@@ -956,6 +1088,7 @@
       return null;
     }
     if (!b.lines.some(l => l.r)) return [b.type, 'Ne üretilecek?', n, 'Tarif seç', 'qdetail', { plot: pl.id }, 'warn'];
+    { const i = b.lines.findIndex(l => l.r && l.on === false); if (i >= 0) return [b.lines[i].r, pname(b.lines[i].r) + ' üretimi bekliyor', n, 'Üretime başla', 'lineGo', { plot: pl.id, i }, 'warn']; }
     const miss = missingIn(pl); if (miss) return [miss, pname(miss) + ' gerekli', n + ' · üretim durdu', 'Al', 'goBuy', { v: miss, plot: pl.id }, 'warn'];
     const sl = sellable(pl);
     if (b.lines.some(l => l.st === 'Depo dolu') && sl.length) return [sl[0], 'Depo dolu', n + ' · ' + pname(sl[0]), 'Sat', 'goSell', { plot: pl.id, p: sl[0] }, 'warn'];
@@ -965,6 +1098,8 @@
   const dataAttrs = d => Object.entries(d).map(([k, v]) => `data-${k}="${esc(String(v))}"`).join(' ');
   function todoStrip() {
     const list = s.plots.map(plotTodo).filter(Boolean).sort((a, b) => (a[6] === 'warn' ? 0 : 1) - (b[6] === 'warn' ? 0 : 1)).slice(0, 6);
+    const g = readyGoods(), gv = g.reduce((a, x) => a + x.v, 0);
+    if (g.length && gv >= 1000) list.unshift([g[0].p, 'Hazır mal ≈ ' + fmt(gv), g.length > 1 ? g.length + ' kalem, kira düşülmüş' : qtyTxt(g[0].p, g[0].q) + ' ' + P[g[0].p].n.toLocaleLowerCase('tr-TR') + ', kira düşülmüş', 'Hepsini sat', 'sellAll', {}, s.plots.some(pl => pl.fullNote) ? 'warn' : '']);
     if (!list.length) return `<div class="todo empty"><span class="small muted">Her şey yolunda; üretim sürüyor.</span></div>`;
     return `<div class="todo" role="list" aria-label="Şimdi yapılacaklar">${list.map(([k, t, sub, bl, a, d, cls]) => `<div class="tdi ${cls}" role="listitem"><span class="tdic">${k ? ic(k, 30) : '<b>+</b>'}</span><span class="tdt"><b>${esc(t)}</b><small>${esc(sub)}</small></span><button type="button" class="btn ${cls === 'warn' ? 'warnbtn' : ''}" data-a="${a}" ${dataAttrs(d)}>${bl}</button></div>`).join('')}</div>`;
   }
@@ -978,7 +1113,7 @@
     }
     const acts = [];
     if (!b) {
-      h += `<div class="qbuild">${Object.keys(B).map(k => `<button type="button" data-a="build" data-plot="${pl.id}" data-v="${k}">${A2[k + '_1'] ? `<img src="${A2[k + '_1']}" alt="">` : ic(k, 34)}<b>${B[k].n}</b><small>${fmt(B[k].cost)}</small>${(() => { const x = buildEst(pl, k); return x && x.day > 0 ? `<small class="up">≈ ${fmt(x.day)}/gün</small>` : ''; })()}</button>`).join('')}</div>`;
+      h += `<div class="qbuild">${Object.keys(B).map(k => `<button type="button" class="${B[k].cost > s.money ? 'cant' : ''}" data-a="build" data-plot="${pl.id}" data-v="${k}">${A2[k + '_1'] ? `<img src="${A2[k + '_1']}" alt="">` : ic(k, 34)}<b>${B[k].n}</b><small>${fmt(B[k].cost)}</small>${(() => { const x = buildEst(pl, k); return x && x.day > 0 ? `<small class="up">≈ ${fmt(x.day)}/gün</small>` : ''; })()}</button>`).join('')}</div>`;
     } else {
       const t = plotTodo(pl); if (t) acts.push([t[3] + (t[4] === 'goSell' ? ' · ' + pname(t[5].p) : t[4] === 'goBuy' ? ' · ' + pname(t[5].v) : ''), t[4], t[5], '']);
       if (b.type !== 'dukkan') { const sl = sellable(pl); if (sl.length && !(t && t[4] === 'goSell')) acts.push(['Sat · ' + pname(sl[0]), 'goSell', { plot: pl.id, p: sl[0] }, t ? 'ghost' : '']); }
@@ -994,7 +1129,8 @@
     for (const r in R) {
       const lab = (WSLOT[r + '_lab'] || wPos(r, 0));
       if (!open.has(r)) { h += `<span class="wreg locked" style="left:${lab[0]}%;top:${lab[1]}%">🔒 ${R[r].n}<small>${RANKS[R[r].rank] ? RANKS[R[r].rank].n + ' olunca' : ''}</small></span>`; continue; }
-      h += `<span class="wreg" style="left:${lab[0]}%;top:${lab[1]}%">${R[r].n}</span>`;
+      const rb = regionBest(r);
+      h += `<span class="wreg" style="left:${lab[0]}%;top:${lab[1]}%">${R[r].n}${rb.day > 0 ? `<small>${B[rb.t].n} ≈${Math.abs(disp(rb.day)) < 1e6 ? sym() + Math.round(disp(rb.day) / 1e3).toLocaleString('tr-TR') + ' bin' : fmt(rb.day)}/gün</small>` : ''}</span>`;
       const reg = m.regions[r] || { plots: [], auctions: [] };
       const mine = s.plots.filter(p => p.region === r && !p.part);
       mine.forEach((pl, i) => {
@@ -1012,6 +1148,59 @@
   }
   const focusFromMap = id => { A.focus({ plot: id }); render(); focusCard(); };
 
+  // ---------- Haritada taşıma yolu ----------
+  // Teslimat, alım ve depolar arası taşımada malın yolu haritada eğri bir çizgi ve giden bir kamyonla görünür.
+  // Ticarium mesafeyi gerçek haritada gösteriyordu; burada aynı fikir boyalı haritanın üslubunda. Kayda girmez.
+  const routes = [], ROUTE_MS = 5200, motionOff = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rLayer = null, rRaf = 0;
+  const plotPos = pl => { const mine = s.plots.filter(p => p.region === pl.region && !p.part); return wPos(pl.region, Math.max(0, mine.indexOf(pl))); };
+  const regPos = r => WSLOT[r + '_lab'] || wPos(r, 0);
+  function route(a, b, p, label) {
+    if (awayLog || !worldOk()) return;
+    if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 3) b = [b[0] + 7, b[1] + 5]; // aynı bölge içinde kısa bir yol
+    if (routes.some(r => r.a + '' === a + '' && r.b + '' === b + '' && r.p === p)) return;
+    routes.push({ a, b, p, label, t0: performance.now() }); if (routes.length > 4) routes.shift();
+    if (!rRaf) rRaf = requestAnimationFrame(drawRoutes);
+  }
+  function drawRoutes() {
+    rRaf = 0;
+    const now = performance.now(), A2 = window.TezgahAssets || {};
+    while (routes.length && now - routes[0].t0 > ROUTE_MS) routes.shift();
+    const host = document.querySelector('.world-in');
+    if (!rLayer) { rLayer = document.createElement('div'); rLayer.className = 'wroutes'; rLayer.setAttribute('aria-hidden', 'true'); }
+    if (host && rLayer.parentNode !== host) host.append(rLayer);
+    let svg = '', items = '';
+    for (const r of routes) {
+      const [a, b] = [r.a, r.b], c = [(a[0] + b[0]) / 2, Math.min(a[1], b[1]) - 6 - Math.abs(a[0] - b[0]) * 0.15];
+      const k = (now - r.t0) / ROUTE_MS, go = motionOff() ? 1 : Math.min(1, k / 0.65), u = go < 0.5 ? 2 * go * go : 1 - Math.pow(-2 * go + 2, 2) / 2;
+      const fade = k > 0.8 ? (1 - k) / 0.2 : 1, q = (t, i) => (1 - t) * (1 - t) * a[i] + 2 * (1 - t) * t * c[i] + t * t * b[i];
+      const x = q(u, 0), y = q(u, 1), left = b[0] < a[0];
+      // Yol: eğri boyunca noktalar; kamyonun geçtiği kısım koyu, kalan kısım açık
+      for (let i = 1; i < 20; i++) { const v = i / 20; svg += `<i class="${v <= u ? 'done' : ''}" style="left:${q(v, 0).toFixed(2)}%;top:${q(v, 1).toFixed(2)}%;opacity:${fade.toFixed(2)}"></i>`; }
+      items += `<span class="wtruck${left ? ' left' : ''}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;opacity:${fade.toFixed(2)}">${A2.m_truck ? `<img src="${A2.m_truck}" alt="">` : ''}<em>${A2[r.p] ? `<img src="${A2[r.p]}" alt="">` : ''}${esc(r.label)}</em></span>`;
+    }
+    rLayer.innerHTML = routes.length ? svg + items : '';
+    if (routes.length) rRaf = requestAnimationFrame(drawRoutes);
+  }
+
+  // Bölge etiketinde "burada en kârlı bina ≈₺/gün": dükkân dahil, taşıma ve kira hesaba katılır. Oyun saatinde bir hesaplanır.
+  let regMemo = { h: -1, v: {} };
+  function shopEst(r) {
+    const fake = { region: r, rented: false, inv: {}, b: { type: 'dukkan', level: 1, prices: {}, cost: {}, rule: {}, auto: {} } };
+    const best = PK.filter(p => P[p].d).map(p => { fake.b.cost[p] = price(p) * wBuy() + trans(1, p, r, r); return shopProfitHr(fake, p, bestPrice(fake, p)) * 24; }).sort((x, y) => y - x);
+    return best.slice(0, 3).reduce((a, v) => a + Math.max(0, v), 0);
+  }
+  function regionBest(r) {
+    const h = Math.floor(s.t / 60); if (regMemo.h !== h) regMemo = { h, v: {} };
+    if (regMemo.v[r]) return regMemo.v[r];
+    // Kasanın yettiği binalar arasında en kârlısı; hiçbiri yetmiyorsa en hızlı geri dönen. Böylece bölgeler birbirinden ayrışır.
+    const fake = { region: r, rented: false }, cash = Math.max(s.money, 0);
+    const all = [{ t: 'dukkan', day: shopEst(r), inv: B.dukkan.cost }];
+    for (const t in B) { if (t === 'dukkan') continue; const e = buildEst(fake, t); if (e) all.push({ t, day: e.day, inv: e.inv }); }
+    const ok = all.filter(x => x.inv <= cash && x.day > 0).sort((a, b) => b.day - a.day);
+    return (regMemo.v[r] = ok[0] || all.filter(x => x.day > 0).sort((a, b) => a.inv / a.day - b.inv / b.day)[0] || { t: 'dukkan', day: 0 });
+  }
+
   // ---------- Görünüm ----------
   let toastT = 0;
   function toast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 2200); }
@@ -1026,31 +1215,37 @@
     let h = `<div class="card"><div class="row head"><h3>Arsa ${pl.id} · ${reg.n}</h3><span class="tag ${pl.rented ? '' : 'own'}">${pl.rented ? 'Kiralık' : 'Senin'}</span></div><div class="row small"><span class="${plotStatus(pl)[1]}">${esc(plotStatus(pl)[0])}</span>${btn('Kapat', 'openPlot', { plot: pl.id }, 'ghost')}</div><p class="muted small">${reg.note}</p><p class="small">${landTxt(pl)} · ${pl.rented ? 'kira: cironun %' + RENT * 100 + '’i (ortakçılık usulü)' : 'değeri ' + fmt(pl.ref) + ' · emlak vergisi ' + fmt(dailyTax(pl)) + '/gün'}</p>`;
     if (pl.part) {
       const m = plot(pl.part);
-      return h + `<p class="small">Bu arsa, Arsa ${pl.part}’deki ${m && m.b ? B[m.b.type].n.toLocaleLowerCase('tr-TR') : 'binanın'} genişlemesi; ek üretim hattı burada çalışıyor. Ayrı kullanılamaz; bina yıkılınca boşalır.</p></div>`;
+      return h + `<p class="small">Bu arsa, Arsa ${ek(pl.part, 'deki')} ${m && m.b ? B[m.b.type].n.toLocaleLowerCase('tr-TR') : 'binanın'} genişlemesi; ek üretim hattı burada çalışıyor. Ayrı kullanılamaz; bina yıkılınca boşalır.</p></div>`;
     }
     if (!pl.b) {
       const bt = buildTags(pl);
       h += '<p>Bu arsaya ne kuracaksın?</p><p class="small muted">Tahminler bugünkü fiyatlarla, malı toptancıya sattığın varsayımıyla. Tarla ve maden kendini çabuk öder; fabrika daha pahalıdır ama aynı arsada çok daha fazla kazandırır.</p><div class="choices">';
-      for (const k in B) h += `<button type="button" class="choice" data-a="build" data-plot="${pl.id}" data-v="${k}">${window.TezgahAssets && window.TezgahAssets[k + '_1'] ? `<img class="bimg" src="${window.TezgahAssets[k + '_1']}" alt="">` : ic(k, 34)}<b>${B[k].n}</b><span>${fmt(B[k].cost)}</span>${bt.top === k ? '<span class="tag own">Arsa başına en kârlı</span>' : ''}${bt.fast === k && bt.top !== k ? '<span class="tag">En hızlı geri dönüş</span>' : ''}<small class="est">${estTxt(bt.e[k])}</small><small>${B[k].hint}${reg.bonus === k ? ' · bölge bonusu' : ''}</small></button>`;
-      return h + '</div></div>';
+      if (easy()) h = h.replace(/<p class="small muted">Tahminler.*?<\/p>/, '<p class="small muted">Sermayen tarla ya da dükkâna yeter. Tarla kendi ürününü üretir; dükkân piyasadan aldığını rafta satar. Yeni başlıyorsan tarla daha kolay.</p>');
+      for (const k in B) if (!easy() || B[k].cost <= s.money) h += `<button type="button" class="choice${B[k].cost > s.money ? ' cant' : ''}" data-a="build" data-plot="${pl.id}" data-v="${k}">${window.TezgahAssets && window.TezgahAssets[k + '_1'] ? `<img class="bimg" src="${window.TezgahAssets[k + '_1']}" alt="">` : ic(k, 34)}<b>${B[k].n}</b><span>${fmt(B[k].cost)}</span>${bt.top === k ? '<span class="tag own">Arsa başına en kârlı</span>' : ''}${bt.fast === k && bt.top !== k ? '<span class="tag">En hızlı geri dönüş</span>' : ''}<small class="est">${estTxt(bt.e[k])}</small><small>${B[k].hint}${reg.bonus === k ? ' · bölge bonusu' : ''}</small></button>`;
+      return h + '</div>' + (easy() ? '<p class="small muted">Maden ve fabrika daha çok sermaye ister; büyüdükçe burada görünür.</p>' : '') + '</div>';
     }
     const b = pl.b, bt = B[b.type];
     const k = batch(pl), parts = b.parts || [], prod = b.type !== 'dukkan';
+    if (tutOn()) h += `<p class="small tutmini"><b>Rehber ${s.tut + 1}/${TUT.length}:</b> ${TUT[s.tut][0]}. ${TUT[s.tut][1].split('. ')[0]}.</p>`;
     h += `<div class="row"><b class="named">${ic(b.type, 26)}${bt.n} · seviye ${b.level}</b><span class="muted small">Depo ${invTotal(pl)}/${cap(pl)}</span></div>`;
+    if (b.type !== 'dukkan') h += `<div class="row small wrap"><span>${b.wsFull !== false ? '<b>Depo dolunca toptancıya satılır.</b>' + ((() => { const v = (b.wsLog || []).filter(x => s.t - x[0] < 1440).reduce((a, x) => a + x[1], 0); return v > 0 ? ' Son 24 saatte ' + fmt(v) + ', kira düşülmüş.' : ''; })()) + ' Daha iyi fiyat için Pazarda sat.' : '<b>Depo dolunca üretim durur.</b> Malı sen satarsın.'}</span>${btn(b.wsFull !== false ? 'Otomatik satışı kapat' : 'Otomatik satışı aç', 'wsFull', { plot: pl.id }, 'ghost')}</div>`;
     const cw = crew(pl);
+    if (!easy()) {
     h += `<p class="small"><span class="muted">Çalışanlar ${cw.length}/${slots(pl)}:</span> ${cw.length ? cw.map(w => WK[w.type].n + ' ' + esc(w.name) + ' ' + stars(w.star)).join(' · ') : '<span class="muted">yok · İşçiler sekmesinden alabilirsin</span>'}</p>`;
-    if (prod) h += `<p class="muted small">Parti ${10 * k} birim · ${b.lines.length} hat · usta parti süresini kısaltır${parts.length ? ' · ' + (parts.length + 1) + ' arsaya yayılıyor' : ''}</p>`;
+    if (prod) h += `<p class="muted small">${b.lines.length} hat · partide çıkan miktar her hattın satırında (bölge ve mevsim verimi dahil) · usta parti süresini kısaltır${parts.length ? ' · ' + (parts.length + 1) + ' arsaya yayılıyor' : ''}</p>`;
     h += '<div class="row wrap">';
     if (b.level < 3) h += btn(prod ? `Kapasiteyi artır: parti ${10 * (k + 0.5 * B[b.type].scale)} birim · ${fmt(upgCost(pl))}` : `Yükselt ${fmt(upgCost(pl))}`, 'upgrade', { plot: pl.id });
-    h += btn(`Yık (iade ${fmt(b.spent * (s.freeSwap ? 1 : 0.5))})`, 'demolish', { plot: pl.id }, 'ghost') + '</div>';
+    h += btn(`Yık (iade ${fmt(b.spent * (freeSwapOk() ? 1 : 0.5))}${freeSwapOk() ? ', ilk 2 günde tek sefer tam iade' : ', harcamanın yarısı'})`, 'demolish', { plot: pl.id }, 'ghost') + '</div>';
     if (prod && b.level >= 3 && b.lines.length < 3) {
       const free = freePlots(pl);
       h += free.length ? `<div class="row wrap small"><label for="ex${pl.id}">Yeni hat için genişle</label><select id="ex${pl.id}" data-c="sel" data-k="ex${pl.id}">${free.map(o => `<option value="${o.id}" ${ui.sel['ex' + pl.id] == o.id ? 'selected' : ''}>Arsa ${o.id}</option>`).join('')}</select>${btn('Genişlet ' + fmt(bt.cost), 'expand', { plot: pl.id })}</div><p class="muted small">Bina seçilen boş arsaya yayılır ve ikinci bir hat açılır; bina tek kalır.</p>`
         : `<p class="muted small">Yeni hat için ${R[pl.region].n} bölgesinde boş bir arsan olmalı.</p>`;
     } else if (prod && b.level < 3) h += '<p class="muted small">3. seviyeden sonra bina, aynı bölgedeki boş bir arsaya genişleyerek yeni hat açabilir.</p>';
+    }
     b.lines.forEach((ln, i) => {
       const opts = PK.filter(k => P[k].b === b.type).map(k => `<option value="${k}" ${ln.r === k ? 'selected' : ''}>${P[k].n}${Object.keys(P[k].in).length ? ' ← ' + Object.entries(P[k].in).map(([x, q]) => qtyTxt(x, q * batch(pl)) + ' ' + P[x].n.toLocaleLowerCase('tr-TR')).join(', ') : ''}${MACH[k] ? ' · makineler ' + fmt(machCost(pl, k)) : ''}</option>`).join('');
-      h += `<div class="line"><label class="small muted" for="rc${pl.id}_${i}">Hat ${i + 1}</label><select id="rc${pl.id}_${i}" data-c="recipe" data-plot="${pl.id}" data-i="${i}"><option value="">Tarif seç</option>${opts}</select><div class="bar"><i data-prog="${pl.id}:${i}"></i></div>${ln.r ? `<span class="small muted">${lineInfo(pl, ln.r)}</span>` : ''}<span class="small ${ln.busy ? 'muted' : 'warn'}">${ln.busy ? 'Üretiyor · parti gideri ' + fmt(P[ln.r].op * batch(pl)) : esc(ln.st || '') + (ln.auto && ln.st && ln.st.startsWith('Girdi') ? ' · bu fiyata uygun satıcı yok' : '')}</span>${!ln.busy && ln.r && ln.st && ln.st.startsWith('Girdi') ? btn('Girdiyi pazardan al', 'goBuy', { v: Object.entries(P[ln.r].in).find(([x, q]) => (pl.inv[x] || 0) < q * batch(pl))?.[0] || Object.keys(P[ln.r].in)[0], plot: pl.id }) : ''}${!adv() && ln.auto ? '<span class="small muted">Girdi kendiliğinden alınıyor.</span>' : ''}${adv() && ln.r && Object.keys(P[ln.r].in).length ? `<label class="small muted" for="la${pl.id}_${i}">Girdi bitince</label><select id="la${pl.id}_${i}" data-c="lineAuto" data-plot="${pl.id}" data-i="${i}">${[[0, 'Elle alırım'], [1, 'Olağan fiyata kadar al'], [1.1, 'Olağanın %10 fazlasına kadar al'], [1.35, 'Toptancı dahil al (%35 fazlası)']].map(([v, l]) => `<option value="${v}" ${(ln.auto || 0) === v ? 'selected' : ''}>${l}</option>`).join('')}</select>` : ''}</div>`;
+      if (!ln.r && b.type !== 'fabrika') { h += `<div class="line"><span class="small"><b>Ne üretelim?</b> Birini seç, sonra “Üretime başla”ya dokun.</span><div class="pick">${PK.filter(k => P[k].b === b.type && !Object.keys(P[k].in).length).map(k => `<button type="button" class="choice" data-a="recipePick" data-plot="${pl.id}" data-i="${i}" data-v="${k}">${ic(k, 34)}<b>${P[k].n}</b><small>${lineInfo(pl, k).replace(/^Parti [^·]*· /, '')}</small></button>`).join('')}</div></div>`; return; }
+      h += `<div class="line"><label class="small muted" for="rc${pl.id}_${i}">Hat ${i + 1}</label><select id="rc${pl.id}_${i}" data-c="recipe" data-plot="${pl.id}" data-i="${i}"><option value="">Tarif seç</option>${opts}</select><div class="bar"><i data-prog="${pl.id}:${i}"></i></div>${ln.r ? `<span class="small muted">${lineInfo(pl, ln.r)}</span>` : ''}<span class="small ${ln.busy && ln.on !== false ? 'muted' : 'warn'}">${ln.busy && ln.on !== false ? 'Üretiyor · parti gideri ' + fmt(P[ln.r].op * batch(pl)) : esc(ln.st || '') + (AUTO && ln.auto && ln.st && ln.st.startsWith('Girdi') ? ' · bu fiyata uygun satıcı yok' : '')}</span>${ln.r ? btn(ln.on === false ? '▶ Üretime başla' : '■ Üretimi durdur', 'lineGo', { plot: pl.id, i }, ln.on === false ? '' : 'ghost') : ''}${!ln.busy && ln.r && ln.st && ln.st.startsWith('Girdi') ? btn('Girdiyi pazardan al', 'goBuy', { v: Object.entries(P[ln.r].in).find(([x, q]) => (pl.inv[x] || 0) < q * batch(pl))?.[0] || Object.keys(P[ln.r].in)[0], plot: pl.id }) : ''}${AUTO && !adv() && ln.auto ? '<span class="small muted">Girdi kendiliğinden alınıyor.</span>' : ''}${AUTO && adv() && ln.r && Object.keys(P[ln.r].in).length ? `<label class="small muted" for="la${pl.id}_${i}">Girdi bitince</label><select id="la${pl.id}_${i}" data-c="lineAuto" data-plot="${pl.id}" data-i="${i}">${[[0, 'Elle alırım'], [1, 'Olağan fiyata kadar al'], [1.1, 'Olağanın %10 fazlasına kadar al'], [1.35, 'Toptancı dahil al (%35 fazlası)']].map(([v, l]) => `<option value="${v}" ${(ln.auto || 0) === v ? 'selected' : ''}>${l}</option>`).join('')}</select>` : ''}</div>`;
     });
     const items = b.type === 'dukkan' ? shelf(pl) : [...new Set([...b.lines.filter(l => l.r).map(l => l.r), ...Object.keys(pl.inv), ...Object.keys(b.out || {}).filter(p => b.out[p])])];
     if (items.some(p => pl.inv[p] > 0)) h += fracSeg();
@@ -1066,16 +1261,17 @@
       if (q > 0) h += `<p class="small muted">İşlem miktarı: ${qtyTxt(p, part(q))}</p><div class="row wrap">${btn('Toptancıya sat ' + fmt(part(q) * wSell(pl, p)), 'sellw', { plot: pl.id, p })}${btn('Pazarda sat', 'goSell', { plot: pl.id, p }, 'ghost')}${others.length ? btn('Taşı', 'move', { plot: pl.id, p }, 'ghost') : ''}</div>`;
       h += '</div>';
     }
-    if (!adv()) h += advHint(b.type === 'dukkan' ? 'Fiyat kuralları ve otomatik stok ayarları' : 'Otomatik satış ve otomatik girdi alımı');
+    if (!adv() && (AUTO || b.type === 'dukkan')) h += advHint(b.type === 'dukkan' ? (AUTO ? 'Fiyat kuralları ve otomatik stok ayarları' : 'Fiyat kuralları') : 'Otomatik satış ve otomatik girdi alımı');
     if (b.type === 'dukkan') {
       const rest = PK.filter(p => P[p].d && !items.includes(p));
       h += `<p class="muted small">Raf: ${items.filter(p => P[p].d).length}/${shelfMax(pl)} ürün çeşidi</p>`;
-      if (rest.length) h += `<div class="row small"><label for="as${pl.id}">Rafa ürün ekle</label><select id="as${pl.id}" data-c="addShelf" data-plot="${pl.id}"><option value="">Ürün seç</option>${rest.map(p => `<option value="${p}">${P[p].n}</option>`).join('')}</select></div><p class="muted small">Eklenen ürün otomatik alınır ve en ucuz rakibin biraz altında satılır; ayarları sonra değiştirebilirsin.</p>`;
+      if (rest.length) h += `<div class="row small"><label for="as${pl.id}">Rafa ürün ekle</label><select id="as${pl.id}" data-c="addShelf" data-plot="${pl.id}"><option value="">Ürün seç</option>${rest.map(p => `<option value="${p}">${P[p].n}</option>`).join('')}</select></div><p class="muted small">${AUTO ? 'Eklenen ürün otomatik alınır ve en kârlı fiyattan satılır; ayarları sonra değiştirebilirsin.' : 'Rafa eklediğin ürünü Piyasa › Al’dan sen alırsın; fiyatı en kârlı noktaya kendiliğinden ayarlanır.'}</p>`;
     }
     return h + '</div>';
   }
 
   function outControls(pl, p) {
+    if (!AUTO) return outSimple(pl, p);
     if (lineInputs(pl).has(p)) return '<p class="muted small">Bu arsadaki üretimin girdisi; otomatik gönderilmez.</p>';
     const cur = (pl.b.out || {})[p] || '', id = pl.id + p;
     const opts = [['', 'Elle yönetirim'], ...otherPlots(pl).map(o => ['ship:' + o.id, `Arsa ${o.id} · ${R[o.region].n} deposuna taşı`]),
@@ -1098,24 +1294,25 @@
     const opt = (list, cur) => list.map(([v, l]) => `<option value="${v}" ${cur === v ? 'selected' : ''}>${l}</option>`).join('');
     return `<div class="rivals small"><span>Rakiplerde en ucuz <b class="num">${fmt1(lo)}</b></span><span>ortalama <b class="num">${fmt1(rivalAvg(pl.region, p))}</b></span><span class="${cheapest ? 'up' : 'warn'}">${cheapest ? 'En ucuz sensin' : 'Rakip daha ucuz'}</span></div>
       <div class="grid2 small">
-        <label for="rm${id}">Fiyat kuralı</label><select id="rm${id}" data-c="rule" data-f="mode" data-plot="${pl.id}" data-p="${p}">${opt([['elle', 'Elle belirlerim'], ['ucuz', 'En ucuz rakibin %1 altı'], ['ort', 'Bölge ortalaması']], r.mode)}</select>
+        <label for="rm${id}">Fiyat kuralı</label><select id="rm${id}" data-c="rule" data-f="mode" data-plot="${pl.id}" data-p="${p}">${opt([['kar', 'En kârlı fiyat'], ['elle', 'Elle belirlerim'], ['ucuz', 'En ucuz rakibin %1 altı'], ['ort', 'Bölge ortalaması']], r.mode)}</select>
         <label for="rg${id}">En düşük fiyat</label><select id="rg${id}" data-c="rule" data-f="margin" data-plot="${pl.id}" data-p="${p}">${opt([[0, 'Maliyet kadar'], [0.1, 'Maliyetin %10 üstü'], [0.2, 'Maliyetin %20 üstü']], r.margin)}</select>
         <label for="pr${id}">Raf fiyatı (${sym()})</label><input id="pr${id}" class="price" inputmode="decimal" data-c="price" data-plot="${pl.id}" data-p="${p}" value="${disp(pr).toFixed(2)}" ${r.mode !== 'elle' ? 'disabled' : ''}>
-        <label for="au${id}">Stok azalınca</label><select id="au${id}" data-c="auto" data-plot="${pl.id}" data-p="${p}">${opt([[0, 'Elle alırım'], [1, 'Olağan fiyata kadar al'], [1.1, 'Olağanın %10 fazlasına kadar al'], [1.35, 'Toptancı dahil al (%35 fazlası)']], au)}</select>
+        ${AUTO ? `<label for="au${id}">Stok azalınca</label><select id="au${id}" data-c="auto" data-plot="${pl.id}" data-p="${p}">${opt([[0, 'Elle alırım'], [1, 'Olağan fiyata kadar al'], [1.1, 'Olağanın %10 fazlasına kadar al'], [1.35, 'Toptancı dahil al (%35 fazlası)']], au)}</select>` : ''}
       </div>
-      <p class="small">${speedNote(pr / retailRef(p))} <span class="muted">(piyasa fiyatı ${fmt1(retailRef(p))})</span></p>
-      <p class="muted small">Birim maliyetin ${fmt1(shopCost(pl, p))} · saatte ≈${shopRate(pl, p).toFixed(1)} satış${au ? ' · stok 20’nin altına inince 60’a tamamlanır' : ''}</p>`;
+      <p class="small pv" data-pv="${pl.id}:${p}" aria-live="polite">${pvTxt(pl, p, pr)}</p>
+      <p class="muted small">Birim maliyetin ${fmt1(shopCost(pl, p))} · piyasa fiyatı ${fmt1(retailRef(p))}${au ?' · stok 20’nin altına inince 60’a tamamlanır' : ''}</p>`;
   }
 
   function viewPlots() {
     const out = [];
-    const next = GOALS.findIndex((g, i) => !s.goals[i]);
+    const next = GOALS.findIndex((g, i) => !goalDone(i));
     if (worldOk() && !plot(ui.open) && matchMedia('(min-width: 900px)').matches) ui.open = (s.plots.find(p => !p.part) || {}).id;
-    if (worldOk()) { out.push(['world', worldMap()]); out.push(['todo', todoStrip()]); }
-    if (worldOk() && wide() && plot(ui.open)) out.push(['qp', quickPanel(plot(ui.open))]);
     if (ui.away) out.push(['away', awayCard(ui.away)]);
     if (tutOn()) out.push(['tut', tutCard()]);
-    else out.push(['goal', next < 0 ? `<div class="goal"><span class="small">Sıradaki unvan</span><b>${RANKS[rankNow() + 1] ? RANKS[rankNow() + 1].n + ' ol: net değer ' + fmt(RANKS[rankNow() + 1].at) : 'En üst unvandasın. Büyümeye devam et'}</b></div>` : `<div class="goal"><span class="small">Sıradaki hedef ${next + 1}/${GOALS.length} · ödül ${fmt(GOALS[next][2])}</span><b>${goalText(next)}</b></div>`]);
+    if (worldOk()) { out.push(['world', worldMap()]); out.push(['todo', todoStrip()]); }
+    if (worldOk() && wide() && plot(ui.open)) out.push(['qp', quickPanel(plot(ui.open))]);
+    if (!tutOn()) out.push(['goal', next < 0 ? `<div class="goal"><span class="small">Sıradaki unvan</span><b>${RANKS[rankNow() + 1] ? RANKS[rankNow() + 1].n + ' ol: net değer ' + fmt(RANKS[rankNow() + 1].at) : 'En üst unvandasın. Büyümeye devam et'}</b></div>` : `<div class="goal"><span class="small">Sıradaki hedef ${next + 1}/${GOALS.length} · ödül ${fmt(GOALS[next][3])}</span><b>${goalText(next)}</b>${goalBar(next)}</div>`]);
+    if (!tutOn()) out.push(['gundem', gundemCard()]);
     const hint = '<p class="muted small maphint">Haritada bir binaya dokununca kartına gidersin. Ünlem işareti, binanın ilgilenilmesi gereken bir durumu olduğunu gösterir.</p>';
     // PixiJS haritası kendi tuvallerini yönetir; buradaki kutu sabit kalır ve render() içinde doldurulur
     if (worldOk()) { /* yukarıda eklendi */ }
@@ -1131,7 +1328,7 @@
     const h = Math.floor(a.min / 60), m = a.min % 60, dur = (h ? h + ' saat' : '') + (h && m ? ' ' : '') + (m ? m + ' dakika' : '');
     const rows = i.map(([k, v]) => `<tr><td>${k}</td><td class="up">${fmt(v)}</td></tr>`).join('') + e.map(([k, v]) => `<tr><td>${k}</td><td class="down">${fmt(-v)}</td></tr>`).join('');
     return `<div class="card away"><div class="row head"><h3>Sen yokken</h3><span class="muted small">${dur} geçti</span></div>`
-      + (rows ? `<table class="t">${rows}<tr><th>Net</th><th class="${ti - te < 0 ? 'down' : 'up'}">${fmt(ti - te)}</th></tr></table>` : '<p class="muted small">Binaların boştaydı; para girişi ya da çıkışı olmadı.</p>')
+      + (rows || Math.abs(a.stock || 0) >= 1 ? `<table class="t">${rows}<tr><th>Kasaya net</th><th class="${ti - te < 0 ? 'down' : 'up'}">${fmt(ti - te)}</th></tr>${a.stock ? `<tr><td>Depoda biriken mal (toptancı fiyatıyla)</td><td class="${a.stock < 0 ? 'down' : 'up'}">${a.stock > 0 ? '+' : ''}${fmt(a.stock)}</td></tr><tr><th>Toplam kazanç</th><th class="${ti - te + a.stock < 0 ? 'down' : 'up'}">${fmt(ti - te + a.stock)}</th></tr>` : ''}</table>${a.stock > 0 && ti - te < 0 ? '<p class="small muted">Üretim giderleri kasadan çıktı ama mal depoda; satınca paraya döner.</p>' : ''}` : '<p class="muted small">Binaların boştaydı; para girişi ya da çıkışı olmadı.</p>')
       + `<p class="muted small">${a.capped ? 'Uygulama kapalıyken en fazla bir oyun günü işler. ' : ''}${a.news ? `Gazetede ${a.news} yeni haber var.` : ''}</p>`
       + `<div class="row wrap">${btn('Tamam', 'awayOk')}${a.news ? btn('Gazeteyi aç', 'tab', { v: 'news' }, 'ghost') : ''}</div></div>`;
   }
@@ -1141,7 +1338,7 @@
     out.push(['dest', `<div class="card"><div class="row wrap"><label for="dest">Teslim arsası</label><select id="dest" data-c="dest">${s.plots.filter(p => !p.part).map(p => `<option value="${p.id}" ${p.id === dst.id ? 'selected' : ''}>Arsa ${p.id} · ${R[p.region].n}${p.b ? ' · ' + B[p.b.type].n : ' · boş'}</option>`).join('')}</select><label for="qty">Miktar (birim)</label><input id="qty" class="price" inputmode="numeric" data-c="qty" value="${ui.qty}"></div><p class="muted small">Fiyatlar teslim fiyatıdır: mal bedeli ve ${R[dst.region].n} bölgesine taşıma dahil.${transMult() > 1 ? ' Taşıma ücretleri şu an zamlı.' : ''}</p></div>`]);
     const card = k => {
       const wU = price(k) * wBuy() + trans(1, k, dst.region, dst.region);
-      let h = `<div class="card"><div class="row head"><h3 class="named">${ic(k, 28)}${P[k].n}</h3><span class="small">${trend(k)}</span></div><p class="muted small">Olağan fiyat ${fmt1(price(k))} / ${P[k].u} · ${WNAME[P[k].w]} yük · 1. seviye ${B[P[k].b].n.toLocaleLowerCase('tr-TR')}: ${qtyTxt(k, 10 * B[P[k].b].scale)} / ${durTxt(P[k].t)}${Object.keys(P[k].in).length ? ' (' + Object.entries(P[k].in).map(([x, q]) => qtyTxt(x, q * B[P[k].b].scale) + ' ' + P[x].n.toLocaleLowerCase('tr-TR')).join(' + ') + ')' : ''}${MACH[k] ? ' · makineler ' + fmt(MACH[k]) + ' (bina ' + fmt(B.fabrika.cost) + ' ayrı)' : ''}</p>${(() => { const bu = price(k) * wBuy(), se = price(k) * (1 - COMM); return `<p class="small warn alsat">Toptancıdan ${fmt1(bu)}'e alıp pazarda satarsan eline en fazla ${fmt1(se)} geçer: birimde ${fmt1(bu - se)} zarar. Al-sat kârı; piyasanın altındaki ilanlardan, fiyat düşükken alıp yükselince satmaktan ya da malı fabrikada işlemekten gelir.</p>`; })()}<div class="row"><span>Sistem toptancısı</span><span class="num">${fmt1(wU)}</span>${btn('Al', 'buy', { p: k })}</div>`;
+      let h = `<div class="card"><div class="row head"><h3 class="named">${ic(k, 28)}${P[k].n}</h3><span class="small">${trend(k)}</span></div><p class="muted small">Olağan fiyat ${fmt1(price(k))} / ${P[k].u} · ${WNAME[P[k].w]} yük · 1. seviye ${B[P[k].b].n.toLocaleLowerCase('tr-TR')}: ${qtyTxt(k, 10 * B[P[k].b].scale)} / ${durTxt(P[k].t)}${Object.keys(P[k].in).length ? ' (' + Object.entries(P[k].in).map(([x, q]) => qtyTxt(x, q * B[P[k].b].scale) + ' ' + P[x].n.toLocaleLowerCase('tr-TR')).join(' + ') + ')' : ''}${MACH[k] ? ' · makineler ' + fmt(MACH[k]) + ' (bina ' + fmt(B.fabrika.cost) + ' ayrı)' : ''}</p>${(() => { const bu = wU, se = price(k) * (1 - COMM); return `<p class="small warn alsat">Toptancıdan birimi ${fmt1(bu)} (taşıma dahil) alıp pazarda satarsan eline en fazla ${fmt1(se)} geçer: birimde ${fmt1(bu - se)} zarar. Al-sat kârı; piyasanın altındaki ilanlardan, fiyat düşükken alıp yükselince satmaktan ya da malı fabrikada işlemekten gelir.</p>`; })()}<div class="row"><span>Sistem toptancısı</span><span class="num">${fmt1(wU)}</span>${btn('Al', 'buy', { p: k })}</div>`;
       for (const l of s.listings.filter(x => x.p === k)) {
         const u = l.price + trans(1, k, l.region, dst.region);
         h += `<div class="row"><span>${esc(l.from || R[l.region].n + ' satıcısı')} · ${R[l.region].n} · ${l.qty} × ${P[k].u} (${qtyTxt(k, l.qty)})${l.hg ? ' <span class="small muted">· pazarlık yapıldı</span>' : ''}</span><span class="num ${u < wU ? 'up' : ''}">${fmt1(u)}</span>${btn('Al', 'buy', { p: k, id: l.id })}</div>${l.hg || !adv() ? '' : `<div class="row wrap small haggle"><span class="muted">Pazarlık:</span>${btn('%5 indirim iste', 'haggle', { id: l.id, v: 0.05 }, 'ghost')}${btn('%10 indirim iste', 'haggle', { id: l.id, v: 0.1 }, 'ghost')}</div>`}`;
@@ -1174,7 +1371,7 @@
       let h = `<div class="card"><div class="row head"><h3>Arsa ${pl.id} · ${R[pl.region].n}</h3><span class="muted small">emlak vergisi ${fmt(dailyTax(pl))}/gün</span></div><table class="t"><tr><td>Arsa (referans ${fmt(pl.ref)})</td><td>${fmt(q.land)}</td></tr><tr><td>Bina, harcananın yarısı</td><td>${fmt(q.bld)}</td></tr>`;
       if (invTotal(pl)) h += mv ? `<tr><td>Malların taşınması</td><td>${fmt(-q.tr)}</td></tr>` : `<tr><td>Depodaki mal, değerinin yarısı</td><td>${fmt(q.goods)}</td></tr>`;
       h += `<tr><th>Eline geçecek</th><th>${fmt(q.total)}</th></tr></table>`;
-      if (invTotal(pl) && others.length) h += `<div class="row small"><label for="ss${pl.id}">Depodaki mallar</label><select id="ss${pl.id}" data-c="sel" data-k="ss${pl.id}"><option value="0">Sisteme bırak</option>${others.map(o => `<option value="${o.id}" ${mv === o.id ? 'selected' : ''}>Arsa ${o.id}’e taşı</option>`).join('')}</select></div>`;
+      if (invTotal(pl) && others.length) h += `<div class="row small"><label for="ss${pl.id}">Depodaki mallar</label><select id="ss${pl.id}" data-c="sel" data-k="ss${pl.id}"><option value="0">Sisteme bırak</option>${others.map(o => `<option value="${o.id}" ${mv === o.id ? 'selected' : ''}>Arsa ${ek(o.id, 'e')} taşı</option>`).join('')}</select></div>`;
       h += `<div class="row wrap">${btn('Sisteme sat ' + fmt(q.total), 'sysSell', { plot: pl.id })}${!pl.b && !invTotal(pl) ? btn('Artırmaya çıkar', 'auctionMine', { plot: pl.id }, 'ghost') : ''}</div>${pl.b ? '<p class="muted small">Sisteme satışta bina yıkılır. Artırmaya çıkarmak için önce binayı yık ve depoyu boşalt.</p>' : ''}</div>`;
       out.push(['s' + pl.id, h]);
     }
@@ -1195,7 +1392,7 @@
     out.push(['td', tbl(s.today, 'Bugün')]); out.push(['pv', tbl(s.prev, 'Dün')]);
     out.push(['pr', '<div class="card"><h3>Fiyatlar</h3><div class="scroll"><table class="t prices">' + PK.map(k => `<tr><td>${P[k].n}</td><td>${fmt1(price(k))}</td><td>${trend(k)}</td><td>${spark(k)}</td></tr>`).join('') + '</table></div></div>']);
     out.push(['rk', '<div class="card"><h3>Servet basamakları</h3><p class="muted small">Net değerin her eşiği geçtiğinde unvanın kalıcı olarak yükselir ve bir ayrıcalık açılır. Oyunun sonu yok; unvanın diğer oyunculara görünür.</p>' + RANKS.map((r, i) => `<div class="row"><span class="${i <= rankNow() ? 'done' : ''}"><b>${r.n}</b><br><span class="small muted">${r.perk}</span></span><span class="num small ${i <= rankNow() ? 'muted' : ''}">${i <= rankNow() ? '✓ ' : ''}${fmt(r.at)}</span></div>`).join('') + '</div>']);
-    out.push(['gl', '<div class="card"><h3>Hedefler</h3>' + GOALS.map((g, i) => `<div class="row"><span class="${s.goals[i] ? 'done' : ''}">${goalText(i)}</span><span class="num small ${s.goals[i] ? 'muted' : ''}">${s.goals[i] ? '✓ ' : ''}${fmt(g[2])}</span></div>`).join('') + '</div>']);
+    out.push(['gl', '<div class="card"><h3>Hedefler</h3>' + GOALS.map((g, i) => `<div class="row"><span class="${goalDone(i) ? 'done' : ''}">${goalText(i)}</span><span class="num small ${goalDone(i) ? 'muted' : ''}">${goalDone(i) ? '✓ ' : ''}${fmt(g[3])}</span></div>`).join('') + '</div>']);
     out.push(['credit', '<p class="muted small">Bina, harita ve ürün görselleri bu oyun için üretildi. Bina türü rozetleri: game-icons.net (Lorc, Delapouite ve katkıda bulunanlar), CC BY 3.0. Harita çizimi: PixiJS (MIT).</p>']);
     out.push(['set', `<div class="card"><h3>Ayarlar</h3><div class="row"><label for="cur">Para birimi</label><select id="cur" data-c="cur">${Object.keys(CUR).map(c => `<option value="${c}" ${s.cur === c ? 'selected' : ''}>${CUR[c].sym} ${CUR[c].n}</option>`).join('')}</select></div><p class="muted small">Oyun içinde her tutar Türk lirası tutulur; seçtiğin birim yalnızca gösterimi değiştirir.</p><div class="row"><span>Görünüm</span><div class="seg" role="group" aria-label="Görünüm">${btn('Basit', 'mode', { v: 'basit' }, adv() ? 'ghost' : '')}${btn('Gelişmiş', 'mode', { v: 'adv' }, adv() ? '' : 'ghost')}</div></div><p class="muted small">Basit görünüm yalnızca temel kontrolleri gösterir. Gelişmiş görünüm otomatik satış, otomatik girdi alımı, dükkân fiyat kuralları, pazarlık ve elle fiyat girmeyi açar. Kurduğun otomasyonlar iki görünümde de çalışır.</p></div>`]);
     out.push(['rs', `<div class="row">${btn('Oyunu sıfırla', 'reset', {}, 'ghost')}</div>`]);
@@ -1223,16 +1420,36 @@
     return out;
   }
 
+  // Katlanır kart (29 Kasım): ayrıntı kartları kapalı başlar, başlığındaki düğmeyle açılır. Durum ui.fold'da tutulur.
+  const fold = (k, title, note, inner) => { ui.fold = ui.fold || {}; const o = !!ui.fold[k]; return `<div class="card"><div class="row head"><h3>${title}</h3>${btn(o ? 'Gizle' : 'Göster', 'fold', { k }, 'ghost')}</div>${note ? `<p class="muted small">${note}</p>` : ''}${o ? inner : ''}</div>`; };
+  const inner = html => html.replace(/^<div class="card">(?:<div class="row head">)?<h3>[^<]*<\/h3>(?:<\/div>)?/, '').replace(/<\/div>$/, '');
+  // Gündem (29 Kasım): mevsim, olaylar ve sezon sırası ana ekranda tek kartta; ayrıntılar kendi sekmelerinde.
+  function gundemCard() {
+    const d = dayNo(), sn = curSeason(), left = QUARTER - (d % YEAR) % QUARTER, nx = seasonOf(d + left);
+    const yl = Object.entries(sn.y || {}).filter(([, m]) => Math.abs(m - 1) >= 0.1).map(([p, m]) => `${P[p].n} <span class="${m > 1 ? 'up' : 'down'}">${m > 1 ? '+' : '−'}%${Math.round(Math.abs(m - 1) * 100)}</span>`).join(', ');
+    let h = `<div class="card gundem"><h3>Gündem</h3><div class="row small"><span><b>${sn.n}</b> · ${left} gün sonra ${nx.n}<br><span class="muted">${sn.note}</span>${yl ? `<br>Tarla verimi: ${yl}` : ''}</span></div>`;
+    const evs = s.events.filter(e => s.t < e.end).slice(0, 2);
+    for (const e of evs) h += `<div class="row small"><span><b>${EVENTS[e.key].title}</b> <span class="tag">${s.t >= e.start ? 'sürüyor · ' + dleft(e.end) + ' kaldı' : dleft(e.start) + ' sonra'}</span><br><span class="muted">${EVENTS[e.key].body}</span></span></div>`;
+    const nr = Object.keys(R).filter(r => R[r].rank > rankNow()).sort((x, y) => R[x].rank - R[y].rank)[0];
+    if (nr && RANKS[R[nr].rank]) h += `<div class="row small"><span>Sıradaki bölge: <b>${R[nr].n}</b>, ${RANKS[R[nr].rank].n} olunca açılır (net değer ${fmt(RANKS[R[nr].rank].at)}).<br><span class="muted">${R[nr].note.split(' · ')[0]}</span></span></div>`;
+    if (tabOpen('bank') && !s.loans.length && s.money < B.fabrika.cost && loanLimit() >= 1e6) h += `<div class="row small"><span>Büyümek için para mı lazım? Bankadan ${fmt(loanLimit())} kadar kredi çekebilirsin.</span>${btn('Kredi', 'tab', { v: 'bank' }, 'ghost')}</div>`;
+    ensureComp(); const b = board(), i = b.findIndex(x => x.me);
+    if (i >= 0) h += `<div class="row small"><span>Sezonda <b>${i + 1}. sıradasın</b> / ${b.length}${i > 0 ? ` · önünde ${esc(b[i - 1].n)}, fark ${fmt(Math.max(0, b[i - 1].nw - b[i].nw))}` : ' · zirvedesin'}</span>${btn('Sıralama', 'tab', { v: 'compete' }, 'ghost')}</div>`;
+    return h + '</div>';
+  }
   function viewCrew() {
     const out = [], total = s.workers.reduce((a, w) => a + w.wage, 0);
     out.push(['info', `<div class="card"><div class="row"><span>Günlük maaş toplamı</span><b class="num">${fmt(total)}</b></div><p class="muted small">İşçi zorunlu değil. Bina boşta kalırsa işçi maaşını kazandırmaz. İşçi 7 çalışma gününde bir yıldız atlar ve maaşı yükselir.</p></div>`]);
     if (s.workers.length) out.push(['mine', '<div class="card"><h3>Çalışanların</h3>' + s.workers.map(w => { const pl = plot(w.plot); return `<div class="row"><span>${WK[w.type].n} ${esc(w.name)} ${stars(w.star)}<br><span class="small muted">Arsa ${w.plot}${pl ? ' · ' + R[pl.region].n : ''} · ${WK[w.type].desc(WK[w.type].eff[w.star - 1])} · ${w.star < 3 ? 'sonraki yıldıza ' + (7 - (w.xp || 0)) + ' gün' : 'en üst yıldız'}</span></span><span class="num">${fmt(w.wage)}/gün</span>${btn('Bırak', 'fire', { id: w.id }, 'ghost')}</div>`; }).join('') + '</div>']);
     for (const r of openR()) {
-      let h = `<div class="card"><h3>${R[r].n}’deki adaylar</h3><p class="muted small">Adaylar her gün yenilenir; yalnızca bu bölgedeki binalarında çalışırlar.</p>`;
-      for (const c of s.cands[r]) {
+      if (!s.plots.some(pl => pl.region === r && pl.b)) continue;  // binan olmayan bölgenin adayları gösterilmez
+      const okC = s.cands[r].filter(c => eligible(c).length), rest = s.cands[r].length - okC.length;
+      let h = `<div class="card"><h3>${ek(R[r].n, 'deki')} adaylar</h3><p class="muted small">Adaylar her gün yenilenir; yalnızca bu bölgedeki binalarında çalışırlar.${rest ? ` ${rest} aday daha var ama onlara uygun boş yuvan yok.` : ''}</p>`;
+      if (!okC.length) h += '<p class="small">Şu an işe alabileceğin aday yok. Yarın yenileri gelir.</p>';
+      for (const c of okC) {
         const el = eligible(c);
         h += `<div class="item"><div class="row"><span>${WK[c.type].n} ${esc(c.name)} ${stars(c.star)}<br><span class="small muted">${WK[c.type].desc(WK[c.type].eff[c.star - 1])}</span></span><span class="num">${fmt(c.wage)}/gün</span></div>`;
-        h += el.length ? `<div class="row wrap small"><label for="hp${c.id}">Çalışacağı arsa</label><select id="hp${c.id}" data-c="sel" data-k="hp${c.id}">${el.map(pl => `<option value="${pl.id}" ${ui.sel['hp' + c.id] == pl.id ? 'selected' : ''}>Arsa ${pl.id} · ${B[pl.b.type].n}</option>`).join('')}</select>${btn('İşe al', 'hire', { id: c.id })}</div>` : `<p class="muted small">${R[r].n}’de bu işçiye uygun boş yuvan yok.</p>`;
+        h += el.length ? `<div class="row wrap small"><label for="hp${c.id}">Çalışacağı arsa</label><select id="hp${c.id}" data-c="sel" data-k="hp${c.id}">${el.map(pl => `<option value="${pl.id}" ${ui.sel['hp' + c.id] == pl.id ? 'selected' : ''}>Arsa ${pl.id} · ${B[pl.b.type].n}</option>`).join('')}</select>${btn('İşe al', 'hire', { id: c.id })}</div>` : `<p class="muted small">${ek(R[r].n, 'de')} bu işçiye uygun boş yuvan yok.</p>`;
         h += '</div>';
       }
       out.push(['c' + r, h + '</div>']);
@@ -1304,13 +1521,13 @@
       { k: 'income', amt: Math.round(nw * 0.5 / 1e5) * 1e5, t: `Bu hafta ${fmt(Math.round(nw * 0.5 / 1e5) * 1e5)} ticari gelir elde et` },
       { k: 'nw', amt: Math.round(nw * 1.25 / 1e5) * 1e5, t: `Net değerini ${fmt(Math.round(nw * 1.25 / 1e5) * 1e5)} yap` },
       { k: 'upgrade', t: 'Bir binanın kapasitesini artır' },
-      { k: 'hire', t: 'Bir işçi işe al' },
+      { k: 'hire', t: 'Bir işçi işe al ve en az 1 gün çalıştır' },
       { k: 'auction', t: 'Bir arsa artırması kazan' },
     ];
     const pick = [pool[0], ...pool.slice(1).sort(() => Math.random() - 0.5).slice(0, 2)];
     s.comp.week = {
       n: (s.comp.week ? s.comp.week.n : 0) + 1, end: (Math.floor(s.t / 1440) + WEEK) * 1440, sold: {}, inc0: s.totalIncome,
-      lv0: s.plots.reduce((a, pl) => a + (pl.b ? pl.b.level : 0), 0), wk0: s.workers.length, own0: s.plots.filter(pl => !pl.rented).length,
+      lv0: s.upgN || 0, wk0: s.workers.length, own0: s.plots.filter(pl => !pl.rented).length,
       reward: QREW[Math.min(QREW.length - 1, rankNow())], q: pick.map(x => ({ ...x, done: false })), chain: false,
       hTarget: holdingTarget(),
     };
@@ -1321,8 +1538,9 @@
       case 'sell': return Math.min(1, (w.sold[q.p] || 0) / q.n);
       case 'income': return Math.min(1, (s.totalIncome - w.inc0) / q.amt);
       case 'nw': return Math.min(1, netWorth() / q.amt);
-      case 'upgrade': return s.plots.reduce((a, pl) => a + (pl.b ? pl.b.level : 0), 0) > w.lv0 ? 1 : 0;
-      case 'hire': return s.workers.length > w.wk0 ? 1 : 0;
+      case 'upgrade': return (s.upgN || 0) > w.lv0 ? 1 : 0;  // yeni bina kurmak yükseltme sayılmaz (inceleme)
+      // İşe alıp hemen çıkararak kasılmasın: bu hafta alınan bir işçi en az 1 oyun günü çalışmış olmalı
+      case 'hire': return s.workers.some(x => x.at != null && x.at >= w.end - WEEK * 1440 && s.t - x.at >= 1440) ? 1 : 0;
       case 'auction': return s.plots.filter(pl => !pl.rented).length > w.own0 ? 1 : 0;
     }
     return 0;
@@ -1343,7 +1561,9 @@
   function compDay() {
     ensureComp();
     const c = s.comp;
-    for (const n of c.npc) n.nw *= Math.exp(n.skill * 0.06 * Math.max(0, 1 - n.nw / 3e9) + rnd(-0.03, 0.03));
+    // Rakipler oyuncunun gerisinde kaldıkça hızlanır (yetenekle orantılı): yarış sezon ortasında bitmesin (inceleme, 22 Kasım)
+    const meNw = Math.max(netWorth(), START_MONEY);
+    for (const n of c.npc) n.nw *= Math.exp(n.skill * (0.04 * Math.max(0, 1 - n.nw / 3e9) + 0.1 * Math.max(0, Math.log(meNw / n.nw))) + rnd(-0.03, 0.03));  // temel hız %6→%4, açık kapanma %10×ln: sezon sonu en güçlü rakip değişmez, ilk günlerde yarış sıkı
     for (const p of PK) { c.sold[p].push(0); if (c.sold[p].length > WEEK) c.sold[p].shift(); }
     // Sektör liderliği değişimleri
     const kings = sectorLeaders().filter(x => x.top.me && x.me > 0).map(x => x.p);
@@ -1368,6 +1588,8 @@
   function viewCompete() {
     ensureComp();
     const c = s.comp, out = [], b = board(), myPlace = b.findIndex(x => x.me) + 1, left = SEASON_DAYS - seasonDay() + 1;
+    const got = ACH.filter(a => s.ach && s.ach[a[0]]).length;
+    out.push(['ach', `<div class="card"><div class="row head"><h3>Başarımlar <span class="tag ${got ? 'own' : ''}">${got} / ${ACH.length}</span></h3>${btn(ui.fold && ui.fold.ach ? 'Yalnız kazandıklarım' : 'Tümü', 'fold', { k: 'ach' }, 'ghost')}</div>${!got && !(ui.fold && ui.fold.ach) ? '<p class="muted small">Henüz rozetin yok. İlk partini üretince ilkini kazanırsın.</p>' : ''}<div class="achs">${ACH.filter(a => (ui.fold && ui.fold.ach) || (s.ach && s.ach[a[0]])).map(([k, n, d]) => `<div class="ach ${s.ach && s.ach[k] ? 'on' : ''}"><b>${s.ach && s.ach[k] ? '🏅' : '○'} ${n}</b><small>${typeof d === 'function' ? d() : d}</small></div>`).join('')}</div></div>`]);
     out.push(['ss', `<div class="card"><div class="row head"><h3>Sezon ${c.season}</h3><span class="tag own">${myPlace}. / ${b.length}</span></div><p class="muted small">${left} oyun günü kaldı. Sezon sonunda net değere göre sıralanır; ilk üçe altın, gümüş ve bronz rozet verilir. Sonra para, arsa ve binalar sıfırlanır, herkes ${fmt(START_MONEY)} ile başlar. Rozetler, holding üyeliği ve kooperatif (ayrıcalıklarıyla) yeni sezona taşınır.</p><div class="bar"><i style="width:${(Math.min(1, seasonDay() / SEASON_DAYS) * 100).toFixed(1)}%"></i></div>
       <table class="t board">${b.map((x, i) => `<tr class="${x.me ? 'me' : ''}"><td class="num">${i + 1}</td><td>${esc(x.n)}${x.h ? ` <span class="small muted">${HOLDINGS.find(h => h.id === x.h).n}</span>` : ''}</td><td class="num">${fmt(x.nw)}</td></tr>`).join('')}</table></div>`]);
     // Haftalık görevler
@@ -1376,13 +1598,14 @@
     // Sektör hakimiyeti
     const L = sectorLeaders();
     out.push(['sk', `<div class="card"><h3>Sektör hakimiyeti</h3><p class="muted small">Son 7 günde bir üründe en çok satan şirket o sektörün unvanını alır.</p><div class="scroll"><table class="t">${L.map(x => `<tr><td>${KING[x.p]}</td><td class="${x.top.me ? 'up' : ''}">${x.top.me ? 'Sen' : esc(x.top.n)}</td><td class="num small muted">senin payın %${Math.round(x.me / Math.max(1, x.me + c.npc.reduce((a, n) => a + npcVol(n, x.p), 0)) * 100)}</td></tr>`).join('')}</table></div></div>`]);
+    { const i = out.findIndex(x => x[0] === 'sk'); const kings = c.kings.length; out[i][1] = fold('sk', 'Sektör hakimiyeti' + (kings ? ` <span class="tag own">${kings} unvan</span>` : ''), 'Bir üründe en çok satan şirket o sektörün unvanını alır.', inner(out[i][1])); }
     // Holdingler
     const hb = holdingBoard();
     let h = `<div class="card"><h3>Holdingler</h3><p class="muted small">Bir holdinge katılırsan ortak haftalık gelir hedefine katkı verirsin; hedef tutunca net değerinin %1'i kadar (en çok ₺3 mn) pay alırsın. Üyeler ortak nakliye anlaşmasıyla %5 ucuz taşır.</p>`;
     hb.forEach((x, i) => { const mine = c.holding === x.id; h += `<div class="row"><span><b>${i + 1}. ${x.n}</b>${mine ? ' <span class="tag own">üyesin</span>' : ''}<br><span class="small muted">${x.note} · ${x.members.length} üye · toplam ${fmt(x.nw)}</span></span>${mine ? btn('Ayrıl', 'leaveH', {}, 'ghost') : c.holding ? '' : btn('Katıl', 'joinH', { v: x.id })}</div>`; });
     if (c.holding && w.hTarget) { const f = Math.min(1, holdingDone() / w.hTarget); h += `<p class="small">Bu haftanın ortak hedefi: ${fmt(w.hTarget)} ticari gelir · %${Math.floor(f * 100)}</p><div class="bar"><i style="width:${(f * 100).toFixed(1)}%"></i></div>`; }
-    out.push(['hd', h + '</div>']);
-    out.push(['coop', coopCard()]);
+    out.push(['hd', c.holding ? h + '</div>' : fold('hd', 'Holdingler', 'Bir holdinge katılıp ortak hedefle ödül kazanabilirsin. İsteğe bağlı.', inner(h + '</div>'))]);
+    { const cc = coopCard(); out.push(['coop', c.coop ? cc : fold('coop', 'Kooperatif', 'Başka oyuncularla ortak alım ve indirim. İsteğe bağlı.', inner(cc))]); }
     // Rozetler
     if (c.badges.length) out.push(['bd', `<div class="card"><h3>Rozetlerin</h3>${c.badges.map(x => `<div class="row"><span>Sezon ${x.season}: <b>${x.place}.</b> / ${x.of}${x.place <= 3 ? ' · ' + MEDAL[x.place - 1] : ''}<br><span class="small muted">${x.rank}${x.kings.length ? ' · ' + x.kings.join(', ') : ''}</span></span><span class="num small">${fmt(x.nw)}</span></div>`).join('')}</div>`]);
     return out;
@@ -1493,6 +1716,7 @@
       }
       if (l.left < 1 && !l.seized) news('Kredi kapandı', fmt(l.amt) + ' tutarındaki kredinin bütün taksitleri ödendi.');
     }
+    if (s.loans.some(l => l.left < 1)) { s.cnt = s.cnt || {}; s.cnt.krediKapandi = (s.cnt.krediKapandi || 0) + 1; }
     s.loans = s.loans.filter(l => l.left >= 1);
   }
   // Taksit ikinci kez ödenemezse banka önce depolardaki malı toptancıya sattırır; arsaya en son el koyar
@@ -1526,13 +1750,16 @@
   const dealsInit = () => ({ offers: [], active: [], rep: 50, done: 0, failed: 0 });
   const haveAll = p => s.plots.reduce((a, pl) => a + (pl.inv[p] || 0), 0);
   const dleft = t => { const h = (t - s.t) / 60; return h < 24 ? Math.max(1, Math.ceil(h)) + ' saat' : Math.ceil(h / 24) + ' gün'; };
-  function genOffer() {
+  function genOffer(force) {
     const mine = [...new Set(s.plots.flatMap(pl => pl.b && pl.b.lines ? pl.b.lines.map(l => l.r).filter(Boolean) : []))];
-    const p = mine.length && Math.random() < 0.7 ? pick(mine) : pick(PK);
+    // Aynı ürüne aynı anda tek teklif ya da sözleşme: kendi ürününü satan oyuncu her gün üç primli sipariş toplamasın (inceleme, 22 Kasım)
+    const busy = new Set([...s.deals.offers, ...s.deals.active].map(x => x.p));
+    let p = force || null;
+    for (let i = 0; i < 8 && (!p || busy.has(p) && !force); i++) p = mine.length && Math.random() < 0.5 ? pick(mine) : pick(PK);
     const buyers = NPC.filter(x => x[2].some(f => P[f].in[p]));
     const days = pick([3, 5, 7]), val = clamp(Math.max(netWorth(), START_MONEY) * rnd(0.05, 0.12) * days / 5, 3e5, 8e8);
     const qty = Math.max(10, Math.round(val / price(p) / 10) * 10);
-    const prem = 1.04 + 0.002 * s.deals.rep + rnd(-0.02, 0.03);
+    const prem = 1.02 + 0.0008 * s.deals.rep + rnd(-0.02, 0.03);  // güvenilirlik 50 → ≈%6, 100 → ≈%10 prim
     return { id: s.nextId++, p, qty, unit: Math.round(price(p) * prem * qPrem(p) * 10) / 10, days, region: pick(openR()), from: pick(buyers.length ? buyers : NPC)[0], exp: (dayNo() + 1) * 1440 };
   }
   // Depolardan teslim: taşıma ücreti arsanın bölgesinden teslim bölgesine
@@ -1542,15 +1769,38 @@
       if (need <= 0) break;
       const q = Math.min(pl.inv[x.p] || 0, need); if (q <= 0) continue;
       const tr = trans(q, x.p, pl.region, x.region) * (1 - wEff(pl, 'sofor'));
-      add(pl, x.p, -q); exp('Taşıma', tr); inc('Sözleşme', q * x.unit); rentOn(pl, q * x.unit); sold(x.p, q); pl.last = s.t; need -= q; n0 += q;
+      add(pl, x.p, -q); exp('Taşıma', tr); inc('Sözleşme', q * x.unit); route(plotPos(pl), regPos(x.region), x.p, qtyTxt(x.p, q) + ' → ' + R[x.region].n); rentOn(pl, q * x.unit); sold(x.p, q); pl.last = s.t; need -= q; n0 += q;
     }
     x.got += n0;
     if (n0 && x.got >= x.qty) { const D = s.deals; D.rep = Math.min(100, D.rep + 5); D.done++; news('Sözleşme tamamlandı', x.from + ' siparişi (' + qtyTxt(x.p, x.qty) + ' ' + P[x.p].n.toLocaleLowerCase('tr-TR') + ') teslim edildi. Toplam ' + fmt(x.qty * x.unit) + '. Güvenilirliğin ' + Math.round(D.rep) + ' oldu.', true); }
     return n0;
   }
+  // Sözleşme ön hesabı: bugünkü stok ve üretim hızıyla süresinde yetişir mi, ne kazandırır.
+  // Ticarium'da ihale alınıp süre işlemeye başladıktan sonra yetişmediği anlaşılıyordu; burada kabul etmeden önce görünür.
+  function prodPerDay(p) {
+    let v = 0;
+    for (const pl of s.plots) if (pl.b && pl.b.lines) for (const ln of pl.b.lines) if (ln.r === p) v += Math.round(10 * batch(pl) * yieldMult(pl.region, pl.b.type, p)) * 1440 / (P[p].t / (1 + wEff(pl, 'usta')));
+    return v;
+  }
+  function dealPlan(x) {
+    const need = x.qty - (x.got || 0), days = Math.max(0, ((x.due || s.t + x.days * 1440) - s.t) / 1440);
+    const have = haveAll(x.p), rate = prodPerDay(x.p), short = Math.max(0, need - Math.floor(have + rate * days));
+    const src = s.plots.find(pl => pl.inv[x.p] > 0) || s.plots.find(pl => pl.b && pl.b.lines && pl.b.lines.some(l => l.r === x.p)) || s.plots[0];
+    const tr = trans(need, x.p, src.region, x.region), buy = buyAvg(x.p, src.region, Math.max(1, Math.max(0, need - Math.floor(have + rate * days))));
+    // Kendi malın için fark: toptancıya satmak yerine teslim etmek. Eksik kısım pazardan alınıp teslim edilirse onun kârı da eklenir.
+    const gain = (need - short) * (x.unit - wSell(src, x.p)) + short * (x.unit - buy) - tr;
+    return { need, have, rate, short, tr, buy, gain, pen: short * x.unit * DEAL_PEN };
+  }
+  function dealPlanTxt(x) {
+    const d = dealPlan(x), nm = P[x.p].n.toLocaleLowerCase('tr-TR');
+    let h = !d.short ? `<span class="up">Yetişir</span>: depoda ${qtyTxt(x.p, d.have)}${d.rate ? ', günde ≈' + qtyTxt(x.p, Math.round(d.rate)) + ' üretim' : ''}`
+      : !d.have && !d.rate ? `<span class="warn">${P[x.p].n} üretmiyorsun, depoda da yok</span>: pazardan ortalama birimi ≈${fmt1(d.buy)}`
+      : `<span class="warn">Bu hızla ≈${qtyTxt(x.p, d.short)} eksik kalır</span> (ceza ≈${fmt(d.pen)}); eksik ${nm} pazardan ortalama birimi ≈${fmt1(d.buy)}`;
+    const lbl = !d.short ? 'toptancıya satmaya göre' : d.short >= d.need ? 'pazardan alıp teslim edersen' : 'eksiği pazardan tamamlarsan';
+    return h + ` · taşıma ≈${fmt(d.tr)} · ${lbl} <span class="${d.gain >= 0 ? 'up' : 'warn'}">${d.gain >= 0 ? '+' : ''}${fmt(d.gain)}</span>`;
+  }
   function dealsHour() {
     const D = s.deals; if (!D) return;
-    for (const x of D.active) if (x.auto && x.got < x.qty) deliver(x);
     for (const x of D.active.filter(x => s.t >= x.due && x.got < x.qty)) {
       const pen = (x.qty - x.got) * x.unit * DEAL_PEN; exp('Sözleşme cezası', pen); D.rep = Math.max(0, D.rep - 15); D.failed++;
       news('Sözleşme süresi doldu', x.from + ' siparişinin ' + qtyTxt(x.p, x.qty - x.got) + ' kısmı teslim edilmedi. Ceza: ' + fmt(pen) + '. Güvenilirliğin ' + Math.round(D.rep) + '’e düştü.', true);
@@ -1588,6 +1838,9 @@
   }
   // Eski kayıtları ve yeni oyunu yeni alanlarla tamamlar
   function migrate() {
+    // Otomatik al-sat kapalıyken eski kayıtlardaki otomatik ayarlar temizlenir (eski ilanlar İlanlarım'da elle yönetilir)
+    if (!AUTO) for (const pl of s.plots) if (pl.b) { pl.b.auto = {}; pl.b.out = {}; for (const ln of pl.b.lines || []) ln.auto = 0; }
+    if (!AUTO) for (const l of s.mine || []) l.auto = false;
     for (const r in R) {
       if (!s.rivals[r]) { s.rivals[r] = {}; for (const k of PK) if (P[k].d) s.rivals[r][k] = [rnd(0.97, 1.1), rnd(0.97, 1.1)]; }
       if (!s.cands[r]) s.cands[r] = genCands(r);
@@ -1604,12 +1857,12 @@
   // ---------- İlk dakikalar için rehber ----------
   const TUT = [
     ['Arsa 1’e bir tarla kur', 'Aşağıdaki Arsa 1 kartında Tarla’ya dokun. Kırsal bölgede tarlalar %25 fazla ürün verir.', () => s.plots.some(p => p.b)],
-    ['Bir ürün seç', 'Kartta Hat 1 için Buğday ya da Süt seç; üretim hemen başlar. Mevsim önemli: buğday yazın bol, kışın az çıkar.', () => s.plots.some(p => p.b && (p.b.type === 'dukkan' || p.b.lines.some(l => l.r)))],
+    ['Ürün seç, üretime başla', 'Arsa kartında Buğday’a ya da Süt’e dokun, sonra “Üretime başla”ya bas. İstediğinde aynı düğmeyle durdurursun. Süt her mevsim aynı çıkar, buğday yazın bol, kışın az.', () => s.plots.some(p => p.b && (p.b.type === 'dukkan' || p.b.lines.some(l => l.r && l.on !== false)))],
     ['İlk partiyi bekle', 'Bir parti 30 oyun dakikasında biter (1× hızda ~2 saniye). Üstteki 2× ve 4× düğmeleri zamanı hızlandırır.', () => s.totalIncome > 0 || s.mine.length > 0 || s.plots.some(p => invTotal(p) > 0)],
     ['İlk satışını yap', 'Ürünün altındaki “Toptancıya sat” hemen nakit verir; “Pazarda sat” daha pahalıya ama yavaş satar.', () => s.totalIncome > 0],
     ['Pazara mal koy', 'Ürünün altındaki “Pazarda sat”a dokun; miktarı ve fiyatı seçip “Pazara koy” de. Para alıcı geldikçe gelir.', () => s.mine.length > 0 || s.plots.some(p => p.b && (p.b.type === 'dukkan' || Object.values(p.b.out || {}).some(Boolean)))],
-    ['Şirket sekmesine bak', 'Orada şirketlerin sabit fiyatlı siparişleri, banka kredisi, marka ve vergi bilgisi var.', () => ui.tab === 'company' || s.deals.active.length > 0],
-    ['Büyümeyi planla', 'Kendi arsanı Artırma sekmesinden alırsın. Krediyle erken büyüyebilirsin ama taksitleri kaçırma.', () => s.plots.some(p => !p.rented) || s.loans.length > 0],
+    ['Bir sipariş kabul et', 'Şirket sekmesinde şirketlerin sabit fiyatlı siparişleri var. Ürettiğin malın siparişinde “Kabul et”e dokun, sonra “Ürünü yolla” ile teslim edersen toptancıdan daha çok kazanırsın.', () => s.deals.active.length > 0 || s.deals.done > 0],
+    ['Arsa artırmasına bak', 'Piyasa › Arsa artırması’nı aç. İkinci bir bina için kendi arsanı buradan alırsın; teklif vermek zorunda değilsin. Rehber bitince işçiler ve rekabet, birkaç gün sonra finans bölümü açılır.', () => ui.tab === 'auction' || s.plots.some(p => !p.rented)],
   ];
   const tutOn = () => !s.tutOff && s.tut < TUT.length;
   function checkTut() {
@@ -1618,17 +1871,19 @@
   const tutCard = () => { const [t, d] = TUT[s.tut]; return `<div class="goal tut"><span class="small">Rehber · adım ${s.tut + 1}/${TUT.length}</span><b>${t}</b><span class="small">${d}</span><span>${btn('Rehberi kapat', 'tutOff', {}, 'ghost')}</span></div>`; };
 
   // ---------- Şirket sekmesi ----------
+  const myProds = () => PK.filter(p => qual(p) > 1 || s.plots.some(pl => (pl.inv[p] || 0) > 0 || (pl.b && pl.b.lines && pl.b.lines.some(l => l.r === p))));
   function viewCompany() {
     const out = [], D = s.deals;
+    if (tutOn()) { const m = myProds().find(p => !Object.keys(P[p].in).length); if (m && !D.offers.some(o => o.p === m) && !D.active.some(x => x.p === m)) { const o = genOffer(m); if (D.offers.length) D.offers[D.offers.length - 1] = o; else D.offers.push(o); } }
     // Sözleşmeler
-    let h = `<div class="card"><div class="row head"><h3>Sözleşmeler</h3><span class="tag ${D.rep >= 60 ? 'own' : ''}">güvenilirlik ${Math.round(D.rep)}</span></div><p class="muted small">Şirketler sabit fiyatlı sipariş verir ve piyasanın üstünde öder. Süresinde teslim etmediğin kısmın bedelinin %${DEAL_PEN * 100}’i kadar ceza ödersin. Güvenilirliğin arttıkça teklif fiyatları yükselir. Teslimat depolarından yapılır, taşıma ücreti senden.</p>`;
+    let h = `<div class="card"><div class="row head"><h3>Sözleşmeler</h3><span class="tag ${D.rep >= 60 ? 'own' : ''}">güvenilirlik ${Math.round(D.rep)}</span></div><p class="muted small">Şirketler sabit fiyatlı sipariş verir ve piyasanın üstünde öder. Süresinde teslim etmediğin kısmın bedelinin %${DEAL_PEN * 100}’i kadar ceza ödersin. Güvenilirliğin arttıkça teklif fiyatları yükselir. Mal depona gelince “Ürünü yolla” ile sen gönderirsin; taşıma ücreti senden.</p>`;
     for (const x of D.active) {
       const f = x.got / x.qty;
-      h += `<div class="item"><div class="row"><span><b>${esc(x.from)}</b> · ${P[x.p].n} ${qtyTxt(x.p, x.qty)}<br><span class="small muted">${R[x.region].n}’ye teslim · birimi ${fmt1(x.unit)} · toplam ${fmt(x.qty * x.unit)} · <span class="${x.due - s.t < 1440 ? 'warn' : ''}">kalan ${dleft(x.due)}</span></span></span><span class="num small">${x.got}/${x.qty}</span></div><div class="bar"><i style="width:${(f * 100).toFixed(1)}%"></i></div>
-        <div class="row wrap small">${btn('Depodan teslim et', 'dealGive', { id: x.id })}<label class="chk"><input type="checkbox" data-c="dealAuto" data-id="${x.id}" ${x.auto ? 'checked' : ''}> Ürün depoya girdikçe otomatik teslim et</label></div><p class="small muted">Depolarında ${haveAll(x.p).toLocaleString('tr-TR')} birim ${P[x.p].n.toLocaleLowerCase('tr-TR')} var.</p></div>`;
+      h += `<div class="item"><div class="row"><span><b>${esc(x.from)}</b> · ${P[x.p].n} ${qtyTxt(x.p, x.qty)}<br><span class="small muted">${ek(R[x.region].n, 'e')} teslim · birimi ${fmt1(x.unit)} / ${P[x.p].u} · toplam ${fmt(x.qty * x.unit)} · <span class="${x.due - s.t < 1440 ? 'warn' : ''}">kalan ${dleft(x.due)}</span></span></span><span class="num small">${x.got}/${x.qty}</span></div><div class="bar"><i style="width:${(f * 100).toFixed(1)}%"></i></div>
+        <div class="row wrap small">${haveAll(x.p) > 0 ? btn('Ürünü yolla · ' + qtyTxt(x.p, Math.min(haveAll(x.p), x.qty - x.got)), 'dealGive', { id: x.id }) : `<span class="muted">Depolarında ${P[x.p].n.toLocaleLowerCase('tr-TR')} yok; üret ya da Piyasa › Al’dan al.</span>`}</div><p class="small muted">${dealPlanTxt(x)}</p></div>`;
     }
     h += `<h3 class="small">Teklifler ${D.active.length >= DEAL_MAX ? '<span class="muted">· en fazla ' + DEAL_MAX + ' sözleşme yürütebilirsin</span>' : ''}</h3>`;
-    h += D.offers.map(o => `<div class="row"><span><b>${esc(o.from)}</b> · ${P[o.p].n} ${qtyTxt(o.p, o.qty)} · ${o.days} günde<br><span class="small muted">${R[o.region].n}’ye teslim · birimi ${fmt1(o.unit)} (piyasa ${fmt1(price(o.p))}, <span class="up">+%${Math.round((o.unit / price(o.p) - 1) * 100)}</span>) · toplam ${fmt(o.qty * o.unit)}</span></span>${D.active.length < DEAL_MAX ? btn('Kabul et', 'dealAcc', { id: o.id }) : ''}</div>`).join('');
+    h += D.offers.map(o => `<div class="row"><span><b>${esc(o.from)}</b> · ${P[o.p].n} ${qtyTxt(o.p, o.qty)} · ${o.days} günde<br><span class="small muted">${ek(R[o.region].n, 'e')} teslim · birimi ${fmt1(o.unit)} / ${P[o.p].u} (piyasa ${fmt1(price(o.p))}, <span class="up">+%${Math.round((o.unit / price(o.p) - 1) * 100)}</span>) · toplam ${fmt(o.qty * o.unit)}<br>${dealPlanTxt(o)}</span></span>${D.active.length < DEAL_MAX ? btn('Kabul et', 'dealAcc', { id: o.id }) : ''}</div>`).join('');
     h += `<p class="muted small">Teklifler her gün yenilenir. Tamamlanan ${D.done} · cezalı ${D.failed}</p></div>`;
     out.push(['deals', h]);
     // Banka kredisi
@@ -1644,10 +1899,10 @@
     const myB = top.findIndex(x => x.me) + 1;
     let m = `<div class="card"><div class="row head"><h3>Marka</h3><span class="tag ${myB === 1 ? 'own' : ''}">${myB === 1 ? 'En tanınan marka' : myB + '. sırada'}</span></div><div class="row"><span>Bilinirlik</span><b class="num">${brand().toFixed(1)} / 100</b></div><div class="bar"><i style="width:${brand().toFixed(1)}%"></i></div>
       <p class="muted small">Bilinirlik dükkân talebini %${Math.round((brandShop() - 1) * 100)}, pazar ilanlarının satış hızını %${Math.round((brandList() - 1) * 100)} artırıyor. Her gün %3 söner; satış yaptığın günler biraz yükselir. Bilinirlik arttıkça reklamın getirisi azalır.</p>`;
-    m += ADS.map((a, i) => `<div class="row small"><span>${a.n}<br><span class="muted">+${(a.g * (1 - brand() / 100)).toFixed(1)} bilinirlik</span></span>${btn('Yayınla ' + fmt(a.c), 'ad', { v: i })}</div>`).join('');
+    m += `<details class="small"><summary>Reklam ver (${ADS.length} seçenek)</summary>` + ADS.map((a, i) => `<div class="row small"><span>${a.n}<br><span class="muted">+${(a.g * (1 - brand() / 100)).toFixed(1)} bilinirlik</span></span>${btn('Yayınla ' + fmt(a.c), 'ad', { v: i })}</div>`).join('') + '</details>';
     m += `<p class="muted small">En tanınan markalar: ${top.slice(0, 3).map(x => esc(x.n) + ' ' + x.v.toFixed(0)).join(' · ')}</p></div>`;
     out.push(['brand', m]);
-    out.push(['qual', `<div class="card"><h3>Kalite ve Ar-Ge</h3><p class="muted small">Her kalite seviyesi ürünün alıcıların kabul ettiği fiyatı %6 artırır: dükkânda ve pazarda aynı fiyata daha hızlı, sözleşmede daha pahalı satarsın. Toptancı primin yarısını öder. Ar-Ge harcaması gider sayılır.</p><div class="scroll"><table class="t">${PK.map(p => `<tr><td>${P[p].n}</td><td>${stars5(qual(p))}</td><td class="num small">+%${Math.round((qPrem(p) - 1) * 100)}</td><td>${qual(p) < QMAX ? btn('Ar-Ge ' + fmt(rdCost(p)), 'rd', { p }, 'ghost') : '<span class="small muted">en üst</span>'}</td></tr>`).join('')}</table></div></div>`]);
+    out.push(['qual', `<div class="card"><h3>Kalite ve Ar-Ge</h3><p class="muted small">Her kalite seviyesi ürünün alıcıların kabul ettiği fiyatı %6 artırır: dükkânda ve pazarda aynı fiyata daha hızlı, sözleşmede daha pahalı satarsın. Toptancı primin yarısını öder. Ar-Ge harcaması gider sayılır.</p><div class="scroll"><table class="t">${(ui.allQ ? PK : myProds()).map(p => `<tr><td>${P[p].n}</td><td>${stars5(qual(p))}</td><td class="num small">+%${Math.round((qPrem(p) - 1) * 100)}</td><td>${qual(p) < QMAX ? btn('Ar-Ge ' + fmt(rdCost(p)), 'rd', { p }, 'ghost') : '<span class="small muted">en üst</span>'}</td></tr>`).join('')}</table></div>${!ui.allQ && !myProds().length ? '<p class="muted small">Ürettiğin ürünler burada görünür.</p>' : ''}${btn(ui.allQ ? 'Yalnızca ürünlerimi göster' : 'Tüm ürünleri göster', 'allQ', {}, 'ghost')}</div>`]);
     // Vergi
     const a = s.acct, base = taxBase();
     out.push(['tax', `<div class="card"><h3>Vergi ve muhasebe</h3><table class="t"><tr><td>Bu çeyrek ticari gelir</td><td class="up">${fmt(a.inc)}</td></tr><tr><td>Gider (vergiler ve faiz dahil)</td><td class="down">${fmt(-a.exp)}</td></tr><tr><td>Amortisman (binaların %10’u/yıl)</td><td class="down">${fmt(-a.am)}</td></tr>${a.carry ? `<tr><td>Devreden zarar</td><td class="down">${fmt(-a.carry)}</td></tr>` : ''}<tr><th>Vergiye tabi kâr</th><th>${fmt(base)}</th></tr><tr><td>Tahmini kurumlar vergisi (%${CORP_TAX * 100})</td><td>${fmt(Math.max(0, base) * CORP_TAX)}</td></tr></table>
@@ -1655,20 +1910,20 @@
       <p class="muted small">KDV dükkândaki perakende satışta, satış fiyatıyla maliyet arasındaki fark üzerinden kesilir: temel gıda (buğday, süt, un, ekmek, peynir) %1, kumaş ve giysi %10, diğerleri %20. Şirketler arası satışta KDV indirilerek sıfırlandığı için gösterilmez. Emlak vergisi ayrıca her gün alınır.</p></div>`]);
     return out;
   }
-  const stars5 = n => '<span aria-label="' + n + ' / 5">' + '★'.repeat(n) + '<span class="muted">' + '★'.repeat(QMAX - n) + '</span></span>';
+  const stars5 = n => '<span aria-label="' + n + ' / 5">' + '★'.repeat(n) + '<span class="muted">' + '☆'.repeat(QMAX - n) + '</span></span>';
 
   // ---------- Gezinme: altta beş hedef, her hedefin içinde alt sekmeler ----------
   // Dayanak: reports/Mobil ticaret oyunu arayüz tasarımı.md (alt çubukta 3-5 hedef, 44-48 px dokunma hedefi).
   const NAV = [
-    ['plots', 'Arsam', ['plots']],
+    ['plots', 'Arsam', ['plots', 'depo']],
     ['market', 'Piyasa', ['market', 'sell', 'auction']],
     ['company', 'Şirket', ['company', 'crew']],
     ['finance', 'Finans', ['invest', 'bank', 'report']],
     ['compete', 'Rekabet', ['compete', 'news', 'club']],
   ];
-  const SUB = { plots: 'Arsalar', market: 'Al', sell: 'Sat', auction: 'Arsa artırması', company: 'Sözleşme ve marka', crew: 'İşçiler', invest: 'Yatırım', bank: 'Kredi ve vergi', report: 'Rapor', compete: 'Sezon', news: 'Gazete', club: 'Kulüp' };
+  const SUB = { plots: 'Arsalar', depo: 'Depo', market: 'Al', sell: 'Sat', auction: 'Arsa artırması', company: 'Sözleşme ve marka', crew: 'İşçiler', invest: 'Yatırım', bank: 'Kredi ve vergi', report: 'Rapor', compete: 'Sezon', news: 'Gazete', club: 'Kulüp' };
   // Boyalı sekme başlıkları (konsept tasarım): her bölümün üstünde manzara görseli ve lacivert başlık şeridi
-  const HERO = { plots: [null, 'Arsa ve Bölgeler'], market: ['pazar', 'Piyasa ve Tedarik'], sell: ['pazar', 'Malını Sat'], auction: ['artirma', 'Arsa Açık Artırması'], company: ['sirket', 'Şirket ve Sözleşmeler'], crew: ['uretim', 'Üretim ve İşçiler'], invest: ['finans', 'Yatırımlar'], bank: ['finans', 'Kredi ve Vergi'], report: ['sirket', 'Finans Raporu'], compete: ['rekabet', 'Kooperatif ve Rekabet'], news: ['pazar', 'Kasaba Gazetesi'], club: ['kulup', 'Tüccarlar Kulübü'] };
+  const HERO = { plots: [null, 'Arsa ve Bölgeler'], depo: ['uretim', 'Depo ve Stok'], market: ['pazar', 'Piyasa ve Tedarik'], sell: ['pazar', 'Malını Sat'], auction: ['artirma', 'Arsa Açık Artırması'], company: ['sirket', 'Şirket ve Sözleşmeler'], crew: ['uretim', 'Üretim ve İşçiler'], invest: ['finans', 'Yatırımlar'], bank: ['finans', 'Kredi ve Vergi'], report: ['sirket', 'Finans Raporu'], compete: ['rekabet', 'Kooperatif ve Rekabet'], news: ['pazar', 'Kasaba Gazetesi'], club: ['kulup', 'Tüccarlar Kulübü'] };
   const WHEAT = '<svg class="wheat" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 21C9 15 13 10 20 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><g fill="currentColor"><ellipse cx="9" cy="14" rx="1.6" ry="3.2" transform="rotate(40 9 14)"/><ellipse cx="12.5" cy="10.5" rx="1.6" ry="3.2" transform="rotate(40 12.5 10.5)"/><ellipse cx="16" cy="7" rx="1.6" ry="3.2" transform="rotate(40 16 7)"/><ellipse cx="7" cy="11" rx="1.4" ry="2.8" transform="rotate(-50 7 11)"/><ellipse cx="10.5" cy="7.5" rx="1.4" ry="2.8" transform="rotate(-50 10.5 7.5)"/></g></svg>';
   const ribbon = t => `<h2 class="ribbon">${WHEAT}<span>${t}</span>${WHEAT}</h2>`;
   function heroBanner(tab) {
@@ -1676,6 +1931,17 @@
     return `<div class="hero ${img ? '' : 'noimg'}">${img ? `<img src="${img}" alt="" draggable="false">` : ''}${ribbon(t)}</div>`;
   }
   const navOf = tab => NAV.find(n => n[2].includes(tab)) || NAV[0];
+  // Kolay başlangıç (inceleme, 22 Kasım): rehber sürerken yeni oyuncu yalnızca o an gereken bölümleri görür.
+  // Sayı = o bölümün açılması için tamamlanmış rehber adımı. Rehber bitince ya da kapatılınca her şey açılır.
+  const easy = () => tutOn();
+  const TAB_AT = { plots: 0, depo: 3, market: 3, sell: 3, company: 5, auction: 6 };
+  const FIN = ['invest', 'bank', 'report'];  // finans bölümü rehberden sonra 4. günde ya da net değer ₺5 mn olunca açılır
+  const tabOpen = k => (!easy() && (!FIN.includes(k) || s.finOpen || ((s.tutOff && s.tut === 0 || dayNo() >= 3 || netWorth() >= 5e6) && (s.finOpen = true)))) || (k in TAB_AT && s.tut >= TAB_AT[k]) || ((k === 'market' || k === 'sell') && s.plots.some(pl => pl.b && pl.b.type === 'dukkan'));
+  const navGroups = () => NAV.filter(g => g[2].some(tabOpen));
+  function checkUnlocks() {
+    if (!s.navSeen) s.navSeen = navGroups().map(g => g[0]);
+    for (const g of navGroups()) if (!s.navSeen.includes(g[0])) { s.navSeen.push(g[0]); if (easy()) { toast('Yeni bölüm açıldı: ' + g[1]); ui.newNav = g[0]; } }
+  }
   const NAV_IC = {
     plots: '<path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/>',
     market: '<path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9h16M9 20v-6h6v6"/>',
@@ -1686,15 +1952,15 @@
   // Rozet yalnızca oyuncunun bir şey yapması gereken durumda çıkar
   function navBadge(g) {
     if (g === 'plots') return s.plots.filter(pl => plotStatus(pl)[1] === 'warn' && !pl.part).length;
-    if (g === 'company') return s.deals.active.filter(x => x.due - s.t < 1440 && x.got < x.qty).length;
+    if (g === 'company') return s.deals.active.filter(x => x.got < x.qty && (x.due - s.t < 1440 || haveAll(x.p) > 0)).length;
     if (g === 'finance') return s.loans.filter(l => l.miss).length;
     if (g === 'compete') return s.unread || 0;
     return 0;
   }
-  const navBar = () => { const cur = navOf(ui.tab)[0]; return NAV.map(([g, l]) => { const n = navBadge(g); return `<button type="button" data-a="nav" data-v="${g}" class="${cur === g ? 'on' : ''}" ${cur === g ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NAV_IC[g]}</svg><span>${l}</span>${n ? `<span class="badge" aria-label="${n} bildirim">${n}</span>` : ''}</button>`; }).join(''); };
-  const subTabs = () => { const g = navOf(ui.tab); return g[2].length < 2 ? null : `<nav class="subtabs" aria-label="${g[1]} bölümleri">${g[2].map(k => `<button type="button" data-a="tab" data-v="${k}" class="${ui.tab === k ? 'on' : ''}" ${ui.tab === k ? 'aria-current="page"' : ''}>${SUB[k]}${k === 'news' && s.unread ? `<span class="badge">${s.unread}</span>` : ''}</button>`).join('')}</nav>`; };
+  const navBar = () => { const cur = navOf(ui.tab)[0]; return navGroups().map(([g, l]) => { const n = navBadge(g); return `<button type="button" data-a="nav" data-v="${g}" class="${cur === g ? 'on' : ''}${ui.newNav === g ? ' newnav' : ''}" ${cur === g ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NAV_IC[g]}</svg><span>${l}</span>${n ? `<span class="badge" aria-label="${n} bildirim">${n}</span>` : ''}</button>`; }).join(''); };
+  const subTabs = () => { const g = navOf(ui.tab), ks = g[2].filter(tabOpen); return ks.length < 2 ? null : `<nav class="subtabs" aria-label="${g[1]} bölümleri">${ks.map(k => `<button type="button" data-a="tab" data-v="${k}" class="${ui.tab === k ? 'on' : ''}" ${ui.tab === k ? 'aria-current="page"' : ''}>${SUB[k]}${k === 'news' && s.unread ? `<span class="badge">${s.unread}</span>` : ''}</button>`).join('')}</nav>`; };
   // Geri alınamaz işlemler için onay: neyin kaybedileceğini söyler, düğme sonucu adlandırır
-  const confirmAsk = (a, d, title, body, ok) => { ui.confirm = { a, d: { ...d }, title, body, ok }; };
+  const confirmAsk = (a, d, title, body, ok) => { ui.confirm = { a, d: { ...d }, title, body, ok, tab: ui.tab }; };
   const confirmSheet = () => { const c = ui.confirm; return `<div class="scrim" data-a="confirmNo"></div><div class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="cfT" aria-describedby="cfB"><h3 id="cfT">${esc(c.title)}</h3><p id="cfB">${c.body}</p><div class="row">${btn('Vazgeç', 'confirmNo', {}, 'ghost')}${btn(esc(c.ok), 'confirmOk', {}, 'danger')}</div></div>`; };
   // Satış ve taşımada işlem gören miktar: stokun dörtte biri, yarısı ya da tamamı
   const part = q => Math.max(1, Math.ceil((q || 0) * (ui.frac || 1)));
@@ -1709,8 +1975,9 @@
       return out.length ? ['Stok bitti: ' + out.map(p => P[p].n).join(', '), 'warn'] : ['Satışta: ' + sh.map(p => P[p].n).join(', '), 'up'];
     }
     const ls = pl.b.lines; if (!ls.some(l => l.r)) return ['Tarif seç', 'warn'];
+    if (ls.some(l => l.r && l.on === false)) return ['Üretim duruyor · “Üretime başla”ya bas', 'warn'];
     const stop = ls.find(l => l.r && !l.busy && l.st); if (stop) return ['Durdu: ' + stop.st, 'warn'];
-    return ['Üretiyor: ' + ls.filter(l => l.r).map(l => P[l.r].n).join(', '), 'up'];
+    return ['Üretiyor: ' + ls.filter(l => l.r && l.on !== false).map(l => P[l.r].n).join(', '), 'up'];
   }
   function plotSummary(pl) {
     const [st, cls] = plotStatus(pl), b = pl.b;
@@ -1723,10 +1990,11 @@
   const advHint = what => `<div class="row small advhint"><span class="muted">${what} gelişmiş görünümde.</span>${btn('Gelişmiş görünümü aç', 'mode', { v: 'adv' }, 'ghost')}</div>`;
   function shopSimple(pl, p) {
     const pr = pl.b.prices[p] || retailRef(p), r = pl.b.rule[p], lo = rivalLo(pl.region, p);
-    return `<p class="small">Raf fiyatı <b class="num">${fmt1(pr)}</b> · en ucuz rakip <span class="num">${fmt1(lo)}</span> · saatte ≈${shopRate(pl, p).toFixed(1)} satış</p><p class="muted small">${r && r.mode !== 'elle' ? 'Fiyat rakiplere göre kendiliğinden ayarlanıyor' : 'Raf fiyatını sen belirledin'}${pl.b.auto[p] ? '; stok azalınca kendiliğinden tamamlanıyor.' : '; stok bitince Pazar > Al’dan mal almalısın.'}</p>`;
+    return `<p class="small">Raf fiyatı <b class="num">${fmt1(pr)}</b> · en ucuz rakip <span class="num">${fmt1(lo)}</span> · saatte ≈${shopRate(pl, p).toFixed(1)} satış, ≈${fmt(shopProfitHr(pl, p, pr))} kâr</p><p class="muted small">${r && r.mode === 'kar' ? 'Fiyat en kârlı noktaya kendiliğinden ayarlanıyor' : r && r.mode !== 'elle' ? 'Fiyat rakiplere göre kendiliğinden ayarlanıyor' : 'Raf fiyatını sen belirledin'}${pl.b.auto[p] ? '; stok azalınca kendiliğinden tamamlanıyor.' : '; stok bitince Pazar > Al’dan mal almalısın.'}</p>`;
   }
   function outSimple(pl, p) {
     if (lineInputs(pl).has(p)) return '<p class="muted small">Bu arsadaki üretimin girdisi.</p>';
+    if (!AUTO) return '';
     const r = (pl.b.out || {})[p] || '';
     if (outAuto(r)) return `<div class="row wrap small"><span>Otomatik: üretim çıktıkça birimi <b class="num">${fmt1(outUnit(p, r))}</b> fiyatla pazara konuyor${r.startsWith('fix:') ? ' (sabit fiyat)' : ''}.</span>${(pl.inv[p] || 0) > 0 ? btn('Fiyatı değiştir', 'goSell', { plot: pl.id, p }, 'ghost') : ''}${btn('Otomatiği kapat', 'outOff', { plot: pl.id, p }, 'ghost')}</div>`;
     if (r.startsWith('ship:')) return `<p class="muted small">Otomatik: Arsa ${r.slice(5)} deposuna taşınıyor.</p>`;
@@ -1747,6 +2015,59 @@
   function mineCard() {
     if (!s.mine.length) return null;
     return '<div class="card"><h3>İlanlarım</h3>' + s.mine.map(l => { const left = listLeft(l); return `<div class="item"><div class="row"><span><b>${P[l.p].n}</b> · ${qtyTxt(l.p, l.qty)}<br><span class="small muted">birimi ${fmt1(l.price)} · kalan süre ${longDur(left)}${l.auto ? ' · otomatik' : ''}</span></span><span class="num">${fmt(l.qty * l.price)}</span></div><div class="row wrap">${btn('Geri çek', 'unlist', { id: l.id }, 'ghost')}${adv() && !l.auto ? btn('%5 ucuzlat', 'cheapen', { id: l.id }, 'ghost') : ''}</div></div>`; }).join('') + `<p class="muted small">Satışlardan %${COMM * 100} komisyon kesilir. Geri çekilen mal geldiği depoya döner.</p></div>`;
+  }
+  // ---------- Depo sekmesi ----------
+  // Bütün depolardaki mallar tek listede: hangi arsada ne kadar var, satışta mı (dükkân rafı ya da pazar ilanı),
+  // hangi sözleşme bekliyor. Sözleşmeye mal buradan da yollanır.
+  function chainCard() {
+    const mine = prodsNow(), A2 = window.TezgahAssets || {};
+    let h = `<div class="card"><h3>Üretim zincirleri</h3><p class="muted small">Ham maddeni kendi fabrikanda işlersen her adımda değer artar. Fabrika girdisini kendin üretiyorsan fabrika <b>%10 fazla</b> çıkarır; depo dolunca ham madde önce kendi fabrikana taşınır.</p>`;
+    for (const st of CHAINS) {
+      const last = st[st.length - 1], nxt = st.find(p => !mine.has(p));
+      h += `<div class="chain">${st.map((p, i) => `${i ? '<span class="arrow">→</span>' : ''}<span class="cstep ${mine.has(p) ? 'on' : ''}">${ic(p, 26)}<b>${P[p].n}</b><small class="num">${fmt(price(p))}/${P[p].u}</small></span>`).join('')}</div>`;
+      h += `<p class="small ${nxt ? 'muted' : 'up'}">${nxt ? 'Sıradaki adım: ' + ({ fabrika: 'fabrikada ', tarla: 'tarlada ', maden: 'madende ' }[P[nxt].b] || '') + P[nxt].n.toLocaleLowerCase('tr-TR') + ' üret' : 'Bu zincirin hepsini kuruyorsun ✓'}</p>`;
+    }
+    return h + '</div>';
+  }
+  function viewDepo() {
+    const out = [], A2 = window.TezgahAssets || {}, rows = {};
+    const row = p => rows[p] || (rows[p] = { q: 0, sale: 0, at: [] });
+    for (const pl of s.plots) {
+      if (pl.part) continue;
+      for (const [p, q] of Object.entries(pl.inv)) {
+        if (!P[p] || q <= 0) continue;
+        const r = row(p), b = pl.b, outv = b && b.out ? b.out[p] || '' : '';
+        let st;
+        const fr = freeQty(pl, p), held = q - fr, hold = held > 0 ? `<span class="tag">Sözleşmeye ayrıldı</span> ${qtyTxt(p, held)} satılmıyor` : '';
+        if (b && b.type === 'dukkan' && P[p].d) { r.sale += fr; st = (hold ? hold + (fr ? '<br>' : '') : '') + (fr ? `<span class="tag own">Satışta</span> dükkân rafında${hold ? ' ' + qtyTxt(p, fr) : ''} · birimi ${fmt1(b.prices[p] || retailRef(p))} · saatte ≈${shopRate(pl, p).toFixed(1)} satış` : ''); }
+        else if (hold) st = hold;
+        else if (outv.startsWith('ship:')) st = `<span class="tag">Taşınacak</span> Arsa ${outv.slice(5)} deposuna`;
+        else if (outAuto(outv)) st = '<span class="tag">Pazara gidecek</span> üretim çıktıkça ilana eklenir';
+        else if (b && b.lines && lineInputs(pl).has(p)) st = '<span class="tag">Girdi</span> bu arsadaki üretimde kullanılıyor';
+        else st = '<span class="muted">Depoda bekliyor, satışta değil</span>';
+        r.q += q;
+        r.at.push(`<div class="row small"><span><b>Arsa ${pl.id}</b> · ${R[pl.region].n}${b ? ' · ' + B[b.type].n : ''}<br>${st}</span><span class="num">${qtyTxt(p, q)}</span></div>`);
+      }
+    }
+    for (const l of s.mine) {
+      if (l.qty <= 0) continue;
+      const r = row(l.p); r.q += l.qty; r.sale += l.qty;
+      const home = plot(l.plot);
+      r.at.push(`<div class="row small"><span><b>Pazar ilanı</b>${home ? ' · Arsa ' + home.id + ' · ' + R[home.region].n : ''}<br><span class="tag own">Satışta</span> birimi ${fmt1(l.price)}${l.auto ? ' · otomatik ilan' : ''}</span><span class="num">${qtyTxt(l.p, l.qty)}</span></div>`);
+    }
+    for (const x of s.deals.active) {
+      if (x.got >= x.qty) continue;
+      const r = row(x.p), have = haveAll(x.p);
+      r.at.push(`<div class="row small"><span><b>Sözleşme</b> · ${esc(x.from)} · ${ek(R[x.region].n, 'e')}<br>${qtyTxt(x.p, x.got)} / ${qtyTxt(x.p, x.qty)} teslim edildi · <span class="${x.due - s.t < 1440 ? 'warn' : ''}">kalan ${dleft(x.due)}</span></span>${have > 0 ? btn('Ürünü yolla', 'dealGive', { id: x.id }) : '<span class="muted">mal yok</span>'}</div>`);
+    }
+    const list = Object.entries(rows).sort((a, b) => b[1].q * price(b[0]) - a[1].q * price(a[0]));
+    const val = list.reduce((a, [p, r]) => a + r.q * price(p), 0);
+    // Depo doluluğu
+    const caps = s.plots.filter(pl => pl.b && !pl.part).map(pl => { const u = invTotal(pl), c = cap(pl), f = c ? u / c : 0; return `<div class="item"><div class="row small"><span><b>Arsa ${pl.id}</b> · ${R[pl.region].n} · ${B[pl.b.type].n}</span><span class="num ${f > 0.9 ? 'warn' : ''}">${u.toLocaleString('tr-TR')} / ${c.toLocaleString('tr-TR')}</span></div><div class="bar"><i style="width:${Math.min(100, f * 100).toFixed(1)}%"></i></div></div>`; }).join('');
+    out.push(['dsum', `<div class="card"><div class="row head"><h3>Depolar</h3><span class="tag">${list.length} çeşit · ≈${fmt(val)}</span></div>${caps || '<p class="muted small">Henüz binan yok; depo bina kurunca açılır.</p>'}</div>`]);
+    out.push(['dlist', `<div class="card"><h3>Mallar</h3>${list.length ? list.map(([p, r]) => `<div class="item"><div class="row"><span class="prod">${A2[p] ? `<img src="${A2[p]}" alt="" width="28" height="28">` : ''}<b>${P[p].n}</b></span><span class="num"><b>${qtyTxt(p, r.q)}</b><br><span class="small muted">≈${fmt(r.q * price(p))}${r.sale ? ' · ' + qtyTxt(p, r.sale) + ' satışta' : ''}</span></span></div>${r.at.join('')}</div>`).join('') : '<p class="muted small">Depoların boş. Mal üretimle ya da Piyasa › Al ile gelir.</p>'}</div>`]);
+    out.push(['chain', chainCard()]);
+    return out;
   }
   function viewSell() {
     const out = [], stock = stockPlots();
@@ -1770,7 +2091,7 @@
     if (adv()) h += `<div class="row wrap small"><label for="spc">Kendi fiyatım (${sym()})</label><input id="spc" class="price" inputmode="decimal" data-c="spc" value="${ui.sm === 'c' && ui.spc ? +disp(ui.spc).toFixed(2) : ''}" placeholder="${+disp(price(p) * qPrem(p)).toFixed(2)}">${ui.sm === 'c' ? `<span class="small">${speedNote(unit / (price(p) * qPrem(p)))}</span>` : ''}</div>`;
     h += `</div><table class="t"><tr><td>Satış tutarı (${q.toLocaleString('tr-TR')} × ${fmt1(unit)})</td><td>${fmt(gross)}</td></tr><tr><td>Komisyon (%${COMM * 100})</td><td class="down">${fmt(-comm)}</td></tr><tr><th>Eline geçecek</th><th>${fmt(gross - comm)}</th></tr>${(() => { const c = unitCost(pl, p); if (!c) return ''; const k2 = gross - comm - (pl.rented ? gross * RENT : 0) - c * q; return `<tr><td>Kârın (birim maliyet ≈${fmt1(c)}${pl.rented ? ', kira %' + RENT * 100 + ' düşüldü' : ''})</td><td class="${k2 < 0 ? 'down' : 'up'}">${k2 < 0 ? 'zarar ' : 'kâr '}${fmt(Math.abs(k2))}</td></tr>`; })()}<tr><td>Tahmini satış süresi</td><td>${longDur(sellMinNew(p, q, unit))}</td></tr></table>`;
     h += `<div class="row wrap">${btn('Pazara koy', 'sellList')}${btn('Toptancıya hemen sat ' + fmt(q * ws), 'sellw', { plot: pl.id, p, q }, 'ghost')}</div><p class="muted small">Toptancı hemen öder ama birimi ${fmt1(ws)}; pazarda ${fmt1(unit * (1 - COMM))} kalır. Süreler oyun saatidir.</p>`;
-    if (pl.b && pl.b.type !== 'dukkan' && !lineInputs(pl).has(p)) {
+    if (AUTO && pl.b && pl.b.type !== 'dukkan' && !lineInputs(pl).has(p)) {
       const r = (pl.b.out || {})[p] || '', fixd = ui.sm === 'c' && ui.spc > 0;
       h += `<div class="autobox"><b class="small">Otomatik satış</b>`;
       if (outAuto(r)) h += `<p class="small">Şu an Arsa ${pl.id}'de çıkan ${P[p].n.toLocaleLowerCase('tr-TR')} birimi <b class="num">${fmt1(outUnit(p, r))}</b> fiyatla ${r.startsWith('fix:') ? 'sabit olarak' : 'piyasaya göre'} kendiliğinden pazara konuyor.</p><div class="row wrap">${outUnit(p, r) !== unit || r.startsWith('fix:') !== fixd ? btn('Seçili fiyata geç (' + fmt1(unit) + ')', 'sellAuto', { plot: pl.id, p }, 'ghost') : ''}${btn('Otomatiği kapat', 'outOff', { plot: pl.id, p }, 'ghost')}</div>`;
@@ -1915,7 +2236,7 @@
     bw.setPins(ui.bowl.standing);
   }
 
-  const VIEWS = { club: viewClub, sell: viewSell, bank: () => viewCompany().filter(x => x[0] === 'loan' || x[0] === 'tax'), company: () => viewCompany().filter(x => x[0] !== 'loan' && x[0] !== 'tax'), compete: viewCompete, invest: viewInvest, crew: viewCrew, plots: viewPlots, market: viewMarket, auction: viewAuction, news: viewNews, report: viewReport };
+  const VIEWS = { depo: viewDepo, club: viewClub, sell: viewSell, bank: () => viewCompany().filter(x => x[0] === 'loan' || x[0] === 'tax'), company: () => viewCompany().filter(x => x[0] !== 'loan' && x[0] !== 'tax'), compete: viewCompete, invest: viewInvest, crew: viewCrew, plots: viewPlots, market: viewMarket, auction: viewAuction, news: viewNews, report: viewReport };
   const TABS = [['plots', 'Arsalar'], ['market', 'Pazar'], ['company', 'Şirket'], ['crew', 'İşçiler'], ['invest', 'Yatırım'], ['auction', 'Artırma'], ['compete', 'Rekabet'], ['news', 'Gazete'], ['report', 'Rapor']];
   let root, main, hud, nav, sheet;
 
@@ -1943,16 +2264,19 @@
     return `<div class="rank"><div class="row small"><span><b>${r.n}</b> <span class="muted">→ ${nx.n}</span>${sp}</span><span class="num muted">${fmt(nw)} / ${fmt(nx.at)}</span></div><div class="bar" role="progressbar" aria-label="Sonraki unvana ilerleme" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div></div>`;
   }
   function render() {
+    checkUnlocks(); if (!tabOpen(ui.tab)) ui.tab = 'plots';
+    if (!s.speed) checkGoals();
+    if (ui.confirm && ui.confirm.tab !== ui.tab) ui.confirm = null;  // başka sekmeye geçince açık onay kapanır
     const bids = s.auctions.filter(a => a.bidder === 'me').reduce((a, x) => a + x.bid, 0);
     paint(hud, [
       ['top', `<div class="logo">${WHEAT}<span class="brand">Tezgâh</span>${WHEAT}</div>`],
-      ['cash', `<div class="pills"><div class="pill cashpill"><svg class="pic" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><g fill="#c9922e" stroke="#7a5418" stroke-width="1"><ellipse cx="9" cy="17" rx="6" ry="2.4"/><ellipse cx="9" cy="14" rx="6" ry="2.4"/><ellipse cx="15" cy="11" rx="6" ry="2.4"/><ellipse cx="15" cy="8" rx="6" ry="2.4"/></g></svg><div class="cash ${s.money < 0 ? 'down' : ''}">${Math.abs(s.money) < 1e9 ? fmtFull(s.money) : fmt(s.money)}${(() => { if (s.nwDay == null) s.nwDay = netWorth(); const d = netWorth() - s.nwDay; return `<span class="today ${d < 0 ? 'down' : 'up'}" title="Bugün net değerdeki değişim">bugün ${d < 0 ? '▼' : '▲'} ${fmtFull(Math.abs(d))}</span>`; })()}${bids ? `<span class="today muted">teminatta ${fmt(bids)}</span>` : ''}${s.money < 0 ? `<span class="today down" title="Kasa eksideyken üretim bu sınıra kadar sürer; borca günlük faiz işler">ek hesap sınırı ${fmt(overdraft())}</span>` : ''}${taxEst() > 0 ? `<span class="today muted" title="Çeyrek sonunda ödenecek tahmini kurumlar vergisi">vergi payı ≈ ${fmt(taxEst())}</span>` : ''}</div></div><div class="pill daypill"><svg class="pic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg><span><b>${Math.floor(s.t / 1440) + 1}. Gün</b><small>${curSeason().n} · ${String(Math.floor(s.t / 60) % 24).padStart(2, '0')}:00</small></span></div></div>`],
+      ['cash', `<div class="pills"><div class="pill cashpill"><svg class="pic" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><g fill="#c9922e" stroke="#7a5418" stroke-width="1"><ellipse cx="9" cy="17" rx="6" ry="2.4"/><ellipse cx="9" cy="14" rx="6" ry="2.4"/><ellipse cx="15" cy="11" rx="6" ry="2.4"/><ellipse cx="15" cy="8" rx="6" ry="2.4"/></g></svg><div class="cash ${s.money < 0 ? 'down' : ''}">${Math.abs(s.money) < 1e9 ? fmtFull(s.money) : fmt(s.money)}${(() => { if (s.nwDay == null) s.nwDay = netWorth(); const iv = s.invDay || 0, d = netWorth() - s.nwDay + iv / 2; return `<span class="today ${d < 0 ? 'down' : 'up'}" title="Bugün net değerdeki değişim; bina ve makine yatırımı zarar sayılmaz${iv ? ' (bugünkü yatırım ' + fmt(iv) + ')' : ''}">bugün ${d < 0 ? '▼' : '▲'} ${fmtFull(Math.abs(d))}</span>`; })()}${bids ? `<span class="today muted">teminatta ${fmt(bids)}</span>` : ''}${s.money < 0 ? `<span class="today down" title="Kasa eksideyken üretim bu sınıra kadar sürer; borca günlük faiz işler">ek hesap sınırı ${fmt(overdraft())}</span>` : ''}${taxEst() > 0 ? `<span class="today muted" title="Çeyrek sonunda ödenecek tahmini kurumlar vergisi">vergi payı ≈ ${fmt(taxEst())}</span>` : ''}</div></div><div class="pill daypill"><svg class="pic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg><span><b>${Math.floor(s.t / 1440) + 1}. Gün</b><small>${curSeason().n} · ${String(Math.floor(s.t / 60) % 24).padStart(2, '0')}:00</small></span></div></div>`],
       ['rank', `<div class="rankrow"><div class="speed" role="group" aria-label="Oyun hızı">${[[0, '❚❚'], [1, '1×'], [2, '2×'], [4, '4×']].map(([v, l]) => `<button type="button" data-a="speed" data-v="${v}" class="${s.speed === v ? 'on' : ''}" aria-label="${v ? 'Hız ' + v + '×' : 'Durdur'}" aria-pressed="${s.speed === v}">${l}</button>`).join('')}</div>${rankBar()}</div>`],
     ]);
     const sub = subTabs();
     const w0 = main.querySelector('.world'), sx = w0 ? w0.scrollLeft : null;
     main.dataset.tab = ui.tab; main.classList.toggle('worldmode', ui.tab === 'plots' && worldOk());
-    paint(main, [['hero', heroBanner(ui.tab)], ...(sub ? [['sub', sub]] : []), ...VIEWS[ui.tab]()]);
+    paint(main, [['hero', heroBanner(ui.tab)], ...(tutOn() && ui.tab !== 'plots' ? [['tut', tutCard()]] : []), ...(sub ? [['sub', sub]] : []), ...VIEWS[ui.tab]()]);
     const w1 = main.querySelector('.world');
     if (w1) {
       if (sx != null && !ui.wcenter) w1.scrollLeft = sx;
@@ -1988,8 +2312,30 @@
       else if (hiddenAt) { const ms = Date.now() - hiddenAt; hiddenAt = 0; catchUp(ms); render(); }
     });
     window.addEventListener('resize', fitBowl);
-    root.addEventListener('click', e => { const el = e.target.closest('[data-a]'); if (!el || !A[el.dataset.a]) return; A[el.dataset.a](el.dataset); render(); focusCard(); });
+    // Geri tuşu (Android ve tarayıcı) her ekranda aynı çalışır: önce açık pencereyi kapatır, sonra önceki sekmeye döner;
+    // ana sekmede "bir kez daha bas" der, ikinci basışta uygulamadan çıkılır. Ticarium'da geri tuşu kimi ekranda hiçbir şey
+    // yapmıyor, kimi ekranda oyunu kapatıyordu.
+    let backArmed = false;
+    try { history.replaceState({ r: 1 }, ''); history.pushState({ t: ui.tab }, ''); } catch (e) { /* geçmiş yoksa geri tuşu varsayılan çalışır */ }
+    window.addEventListener('popstate', e => {
+      const st = e.state || {};
+      if (ui.confirm) { ui.confirm = null; history.pushState({ t: ui.tab }, ''); }
+      else if (ui.bowl) { A.bowlQuit({}); history.pushState({ t: ui.tab }, ''); } // tam ekran maç: bahis varsa önce sorar
+      else if (st.r) {
+        if (ui.tab !== 'plots') { A.tab({ v: 'plots' }); history.pushState({ t: 'plots' }, ''); backArmed = false; }
+        // Geçmişin başında kalınır: Android'de ikinci basış uygulamayı kapatır. Basılmazsa 2,5 sn sonra korunma geri gelir.
+        else if (!backArmed) { backArmed = true; save(); toast('Çıkmak için bir kez daha geri bas'); setTimeout(() => { backArmed = false; try { history.pushState({ t: ui.tab }, ''); } catch (e) { /* */ } }, 2500); }
+      } else if (st.t) A.tab({ v: st.t });
+      render();
+    });
+    const pushTab = before => { if (ui.tab !== before) try { history.pushState({ t: ui.tab }, ''); } catch (e) { /* */ } };
+    root.addEventListener('click', e => { const el = e.target.closest('[data-a]'); if (!el || !A[el.dataset.a]) return; const t0 = ui.tab; A[el.dataset.a](el.dataset); pushTab(t0); render(); focusCard(); });
     root.addEventListener('keydown', e => { const el = e.target.closest('g[data-a]'); if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); A[el.dataset.a](el.dataset); render(); focusCard(); } });
+    root.addEventListener('input', e => {
+      const el = e.target; if (el.dataset.c !== 'price') return;
+      const pl = plot(+el.dataset.plot), p = el.dataset.p, v = parseFloat(el.value.replace(',', '.')) * rate(s.cur), out = root.querySelector(`[data-pv="${pl.id}:${p}"]`);
+      if (out && v > 0) out.innerHTML = pvTxt(pl, p, v);
+    });
     root.addEventListener('change', e => { const el = e.target.closest('[data-c]'); if (!el || !C[el.dataset.c]) return; C[el.dataset.c](el); el.blur(); render(); });
     setInterval(() => { if (document.hidden) return; if (s.speed > 0) step(3.75 * s.speed); render(); }, 250);
     window.addEventListener('pagehide', save);
@@ -1999,6 +2345,6 @@
 
   window.__tezgah = { get state() { return s; }, get ui() { return ui; }, away(ms) { catchUp(ms); render(); }, advance(min) { for (let i = 0; i < min; i += 5) step(5); render(); }, reset() { newGame(); render(); },
     // Denge testleri için: oyun içi eylemler ve tablolar (bot simülasyonu)
-    dbg: { A, C, B, P, R, MACH, RANKS, netWorth, price, step, compDay, endSeason, loanLimit, loanDebt, depth, curSeason, taxBase, wSell, openR } };
+    dbg: { autoOn() { AUTO = true; }, A, C, B, P, R, MACH, route, regPos, plotPos, RANKS, netWorth, price, step, compDay, endSeason, loanLimit, loanDebt, depth, curSeason, taxBase, wSell, openR } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

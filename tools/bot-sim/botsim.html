@@ -12,6 +12,8 @@ function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Ma
 
 f.onload = () => setTimeout(() => {
   const w = f.contentWindow, g = w.__tezgah, D = g.dbg, A = D.A, C = D.C, B = D.B, P = D.P, R = D.R;
+  // Oyunda otomatik al-sat şimdilik kapalı; botlar düzenli elle alan oyuncuyu temsil ettiği için açılır
+  if (D.autoOn) D.autoOn();
   const errs = []; w.addEventListener('error', e => errs.push(e.message));
   w.setInterval = () => 0;  // oyunun kendi saatini durdur
   for (const strat of STRATS) for (const seed of SEEDS) {
@@ -61,7 +63,7 @@ f.onload = () => setTimeout(() => {
           if (ln.r) { if (Object.keys(P[ln.r].in).length) ln.auto = 1.2; return; }
           const opts = recipesFor(pl.b.type).filter(p => (MACH[p] || 0) * (1 + 0.5 * (pl.b.level - 1)) <= s().money - 2e5)
             .map(p => [p, perDay(pl, p) * 30 - (MACH[p] || 0)]).sort((a, b) => b[1] - a[1]);
-          if (opts.length) { C.recipe({ dataset: { plot: pl.id, i, ok: '1' }, value: opts[0][0] }); if (Object.keys(P[opts[0][0]].in).length) ln.auto = 1.2; }
+          if (opts.length) { C.recipe({ dataset: { plot: pl.id, i, ok: '1' }, value: opts[0][0] }); ln.on = true; ln.st = ''; if (Object.keys(P[opts[0][0]].in).length) ln.auto = 1.2; }
         });
       }
     }
