@@ -1,3 +1,6 @@
 art-src/raw/
 art-src/log_*.txt
 tools/bot-sim/out/
+
+# Denetim ekran görüntüleri yerelde kalır (tur başına ~17 MB)
+reports/denetim/*/ekran/

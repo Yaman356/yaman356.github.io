@@ -1,0 +1,3206 @@
+{
+ "errors": [],
+ "log": [
+  {
+   "min": 0,
+   "act": "wopen:Bina kur",
+   "cash": 2500000
+  },
+  {
+   "min": 0,
+   "act": "build:Tarla ₺1,6 mn ≈ ₺664.002/gün",
+   "cash": 1100000
+  },
+  {
+   "min": 0,
+   "act": "recipePick:Süt her 30 dk · günde ~72.000 L",
+   "cash": 1100000
+  },
+  {
+   "min": 20,
+   "act": "lineGo:Üretime başla",
+   "cash": 1100000
+  },
+  {
+   "min": 60,
+   "act": "goSell:Sat · Süt",
+   "cash": 1068800
+  },
+  {
+   "min": 60,
+   "act": "sellw:Toptancıya hemen sat ₺30.813",
+   "cash": 1399613.426468784
+  },
+  {
+   "min": 100,
+   "act": "sellList:Pazara koy",
+   "cash": 1384013.426468784
+  },
+  {
+   "min": 100,
+   "act": "nav:Şirket",
+   "cash": 1384013.426468784
+  },
+  {
+   "min": 100,
+   "act": "dealAcc:Kabul et",
+   "cash": 1384013.426468784
+  },
+  {
+   "min": 120,
+   "act": "nav:Piyasa",
+   "cash": 1677664.5104687838
+  },
+  {
+   "min": 120,
+   "act": "tab:Arsa artırması",
+   "cash": 1677664.5104687838
+  },
+  {
+   "min": 120,
+   "act": "nav:Şirket 1",
+   "cash": 1677664.5104687838
+  },
+  {
+   "min": 140,
+   "act": "nav:Arsam",
+   "cash": 1691541.136468784
+  },
+  {
+   "min": 140,
+   "act": "goSell:Sat · Süt",
+   "cash": 1691541.136468784
+  },
+  {
+   "min": 140,
+   "act": "nav:Şirket 1",
+   "cash": 1691541.136468784
+  },
+  {
+   "min": 160,
+   "act": "nav:Arsam",
+   "cash": 1687504.991468784
+  },
+  {
+   "min": 160,
+   "act": "goSell:Sat · Süt",
+   "cash": 1687504.991468784
+  },
+  {
+   "min": 160,
+   "act": "nav:Şirket 1",
+   "cash": 1687504.991468784
+  },
+  {
+   "min": 180,
+   "act": "nav:Arsam",
+   "cash": 1671904.991468784
+  },
+  {
+   "min": 180,
+   "act": "goSell:Sat · Süt",
+   "cash": 1671904.991468784
+  },
+  {
+   "min": 180,
+   "act": "nav:Şirket 1",
+   "cash": 1671904.991468784
+  },
+  {
+   "min": 200,
+   "act": "nav:Arsam",
+   "cash": 1671904.991468784
+  },
+  {
+   "min": 200,
+   "act": "goSell:Sat · Süt",
+   "cash": 1671904.991468784
+  },
+  {
+   "min": 200,
+   "act": "nav:Şirket 1",
+   "cash": 1671904.991468784
+  },
+  {
+   "min": 220,
+   "act": "nav:Arsam",
+   "cash": 1656304.991468784
+  },
+  {
+   "min": 220,
+   "act": "goSell:Sat · Süt",
+   "cash": 1656304.991468784
+  },
+  {
+   "min": 220,
+   "act": "nav:Şirket 1",
+   "cash": 1656304.991468784
+  },
+  {
+   "min": 240,
+   "act": "nav:Arsam",
+   "cash": 1640704.991468784
+  },
+  {
+   "min": 240,
+   "act": "goSell:Sat · Süt",
+   "cash": 1640704.991468784
+  },
+  {
+   "min": 240,
+   "act": "nav:Şirket 1",
+   "cash": 1640704.991468784
+  },
+  {
+   "min": 260,
+   "act": "nav:Arsam",
+   "cash": 1640704.991468784
+  },
+  {
+   "min": 260,
+   "act": "goSell:Sat · Süt",
+   "cash": 1640704.991468784
+  },
+  {
+   "min": 260,
+   "act": "nav:Şirket 1",
+   "cash": 1640704.991468784
+  },
+  {
+   "min": 280,
+   "act": "nav:Arsam",
+   "cash": 1625104.991468784
+  },
+  {
+   "min": 280,
+   "act": "goSell:Sat · Süt",
+   "cash": 1625104.991468784
+  },
+  {
+   "min": 280,
+   "act": "nav:Şirket 1",
+   "cash": 1625104.991468784
+  },
+  {
+   "min": 300,
+   "act": "nav:Arsam",
+   "cash": 1609504.991468784
+  },
+  {
+   "min": 300,
+   "act": "goSell:Sat · Süt",
+   "cash": 1609504.991468784
+  },
+  {
+   "min": 300,
+   "act": "nav:Şirket 1",
+   "cash": 1609504.991468784
+  },
+  {
+   "min": 320,
+   "act": "nav:Arsam",
+   "cash": 1609504.991468784
+  },
+  {
+   "min": 320,
+   "act": "goSell:Sat · Süt",
+   "cash": 1609504.991468784
+  },
+  {
+   "min": 320,
+   "act": "nav:Şirket 1",
+   "cash": 1609504.991468784
+  },
+  {
+   "min": 340,
+   "act": "nav:Arsam",
+   "cash": 1593904.991468784
+  },
+  {
+   "min": 340,
+   "act": "goSell:Sat · Süt",
+   "cash": 1593904.991468784
+  },
+  {
+   "min": 340,
+   "act": "nav:Şirket 1",
+   "cash": 1593904.991468784
+  },
+  {
+   "min": 360,
+   "act": "nav:Arsam",
+   "cash": 1578304.991468784
+  },
+  {
+   "min": 360,
+   "act": "goSell:Sat · Süt",
+   "cash": 1578304.991468784
+  },
+  {
+   "min": 360,
+   "act": "nav:Şirket 1",
+   "cash": 1578304.991468784
+  },
+  {
+   "min": 380,
+   "act": "nav:Arsam",
+   "cash": 1578304.991468784
+  },
+  {
+   "min": 380,
+   "act": "goSell:Sat · Süt",
+   "cash": 1578304.991468784
+  },
+  {
+   "min": 380,
+   "act": "nav:Şirket 1",
+   "cash": 1578304.991468784
+  },
+  {
+   "min": 400,
+   "act": "nav:Arsam",
+   "cash": 1562704.991468784
+  },
+  {
+   "min": 400,
+   "act": "goSell:Sat · Süt",
+   "cash": 1562704.991468784
+  },
+  {
+   "min": 400,
+   "act": "nav:Şirket 1",
+   "cash": 1562704.991468784
+  },
+  {
+   "min": 420,
+   "act": "nav:Arsam",
+   "cash": 1547104.991468784
+  },
+  {
+   "min": 420,
+   "act": "goSell:Sat · Süt",
+   "cash": 1547104.991468784
+  },
+  {
+   "min": 420,
+   "act": "nav:Şirket 1",
+   "cash": 1547104.991468784
+  },
+  {
+   "min": 440,
+   "act": "nav:Arsam",
+   "cash": 1547104.991468784
+  },
+  {
+   "min": 440,
+   "act": "goSell:Sat · Süt",
+   "cash": 1547104.991468784
+  },
+  {
+   "min": 440,
+   "act": "nav:Şirket 1",
+   "cash": 1547104.991468784
+  },
+  {
+   "min": 460,
+   "act": "nav:Arsam",
+   "cash": 1531504.991468784
+  },
+  {
+   "min": 460,
+   "act": "goSell:Sat · Süt",
+   "cash": 1531504.991468784
+  },
+  {
+   "min": 460,
+   "act": "nav:Şirket 1",
+   "cash": 1531504.991468784
+  },
+  {
+   "min": 480,
+   "act": "nav:Arsam",
+   "cash": 2274795.1319048977
+  },
+  {
+   "min": 520,
+   "act": "goSell:Sat · Süt",
+   "cash": 2259195.1319048977
+  },
+  {
+   "min": 520,
+   "act": "nav:Arsam",
+   "cash": 2259195.1319048977
+  },
+  {
+   "min": 520,
+   "act": "goSell:Sat · Süt",
+   "cash": 2259195.1319048977
+  },
+  {
+   "min": 540,
+   "act": "nav:Arsam",
+   "cash": 2243595.1319048977
+  },
+  {
+   "min": 540,
+   "act": "goSell:Sat · Süt",
+   "cash": 2243595.1319048977
+  },
+  {
+   "min": 540,
+   "act": "nav:Arsam",
+   "cash": 2243595.1319048977
+  },
+  {
+   "min": 560,
+   "act": "goSell:Sat · Süt",
+   "cash": 2243595.1319048977
+  },
+  {
+   "min": 560,
+   "act": "nav:Arsam",
+   "cash": 2243595.1319048977
+  },
+  {
+   "min": 560,
+   "act": "goSell:Sat · Süt",
+   "cash": 2243595.1319048977
+  },
+  {
+   "min": 580,
+   "act": "nav:Arsam",
+   "cash": 2227995.1319048977
+  },
+  {
+   "min": 580,
+   "act": "goSell:Sat · Süt",
+   "cash": 2227995.1319048977
+  },
+  {
+   "min": 580,
+   "act": "nav:Arsam",
+   "cash": 2227995.1319048977
+  },
+  {
+   "min": 600,
+   "act": "goSell:Sat · Süt",
+   "cash": 2212395.1319048977
+  },
+  {
+   "min": 600,
+   "act": "nav:Arsam",
+   "cash": 2212395.1319048977
+  },
+  {
+   "min": 600,
+   "act": "goSell:Sat · Süt",
+   "cash": 2212395.1319048977
+  },
+  {
+   "min": 620,
+   "act": "nav:Arsam",
+   "cash": 2212395.1319048977
+  },
+  {
+   "min": 620,
+   "act": "goSell:Sat · Süt",
+   "cash": 2212395.1319048977
+  },
+  {
+   "min": 620,
+   "act": "nav:Arsam",
+   "cash": 2212395.1319048977
+  },
+  {
+   "min": 640,
+   "act": "goSell:Sat · Süt",
+   "cash": 2196795.1319048977
+  },
+  {
+   "min": 640,
+   "act": "nav:Arsam",
+   "cash": 2196795.1319048977
+  },
+  {
+   "min": 640,
+   "act": "goSell:Sat · Süt",
+   "cash": 2196795.1319048977
+  },
+  {
+   "min": 660,
+   "act": "nav:Arsam",
+   "cash": 2181195.1319048977
+  },
+  {
+   "min": 660,
+   "act": "goSell:Sat · Süt",
+   "cash": 2181195.1319048977
+  },
+  {
+   "min": 660,
+   "act": "nav:Arsam",
+   "cash": 2181195.1319048977
+  },
+  {
+   "min": 680,
+   "act": "goSell:Sat · Süt",
+   "cash": 2181195.1319048977
+  },
+  {
+   "min": 680,
+   "act": "nav:Arsam",
+   "cash": 2181195.1319048977
+  },
+  {
+   "min": 680,
+   "act": "goSell:Sat · Süt",
+   "cash": 2181195.1319048977
+  },
+  {
+   "min": 700,
+   "act": "nav:Arsam",
+   "cash": 2165595.1319048977
+  },
+  {
+   "min": 700,
+   "act": "goSell:Sat · Süt",
+   "cash": 2165595.1319048977
+  },
+  {
+   "min": 700,
+   "act": "nav:Arsam",
+   "cash": 2165595.1319048977
+  },
+  {
+   "min": 720,
+   "act": "goSell:Sat · Süt",
+   "cash": 2149995.1319048977
+  },
+  {
+   "min": 720,
+   "act": "nav:Arsam",
+   "cash": 2149995.1319048977
+  },
+  {
+   "min": 720,
+   "act": "goSell:Sat · Süt",
+   "cash": 2149995.1319048977
+  },
+  {
+   "min": 740,
+   "act": "nav:Arsam",
+   "cash": 2149995.1319048977
+  },
+  {
+   "min": 740,
+   "act": "goSell:Sat · Süt",
+   "cash": 2149995.1319048977
+  },
+  {
+   "min": 740,
+   "act": "nav:Arsam",
+   "cash": 2149995.1319048977
+  },
+  {
+   "min": 760,
+   "act": "goSell:Sat · Süt",
+   "cash": 2134395.1319048977
+  },
+  {
+   "min": 760,
+   "act": "nav:Arsam",
+   "cash": 2134395.1319048977
+  },
+  {
+   "min": 760,
+   "act": "goSell:Sat · Süt",
+   "cash": 2134395.1319048977
+  },
+  {
+   "min": 780,
+   "act": "nav:Arsam",
+   "cash": 2118795.1319048977
+  },
+  {
+   "min": 780,
+   "act": "goSell:Sat · Süt",
+   "cash": 2118795.1319048977
+  },
+  {
+   "min": 780,
+   "act": "nav:Arsam",
+   "cash": 2118795.1319048977
+  },
+  {
+   "min": 800,
+   "act": "goSell:Sat · Süt",
+   "cash": 2118795.1319048977
+  },
+  {
+   "min": 800,
+   "act": "nav:Arsam",
+   "cash": 2118795.1319048977
+  },
+  {
+   "min": 800,
+   "act": "goSell:Sat · Süt",
+   "cash": 2118795.1319048977
+  },
+  {
+   "min": 820,
+   "act": "nav:Arsam",
+   "cash": 2103195.1319048977
+  },
+  {
+   "min": 820,
+   "act": "goSell:Sat · Süt",
+   "cash": 2103195.1319048977
+  },
+  {
+   "min": 820,
+   "act": "nav:Arsam",
+   "cash": 2103195.1319048977
+  },
+  {
+   "min": 840,
+   "act": "goSell:Sat · Süt",
+   "cash": 2087595.1319048977
+  },
+  {
+   "min": 840,
+   "act": "nav:Arsam",
+   "cash": 2087595.1319048977
+  },
+  {
+   "min": 840,
+   "act": "goSell:Sat · Süt",
+   "cash": 2087595.1319048977
+  },
+  {
+   "min": 860,
+   "act": "nav:Arsam",
+   "cash": 2087595.1319048977
+  },
+  {
+   "min": 860,
+   "act": "goSell:Sat · Süt",
+   "cash": 2087595.1319048977
+  },
+  {
+   "min": 860,
+   "act": "nav:Arsam",
+   "cash": 2087595.1319048977
+  },
+  {
+   "min": 900,
+   "act": "goSell:Sat · Süt",
+   "cash": 2463106.164210639
+  },
+  {
+   "min": 900,
+   "act": "nav:Arsam",
+   "cash": 2463106.164210639
+  },
+  {
+   "min": 900,
+   "act": "goSell:Sat · Süt",
+   "cash": 2463106.164210639
+  },
+  {
+   "min": 920,
+   "act": "nav:Arsam",
+   "cash": 2463106.164210639
+  },
+  {
+   "min": 920,
+   "act": "goSell:Sat · Süt",
+   "cash": 2463106.164210639
+  },
+  {
+   "min": 920,
+   "act": "nav:Arsam",
+   "cash": 2463106.164210639
+  },
+  {
+   "min": 940,
+   "act": "goSell:Sat · Süt",
+   "cash": 2447506.164210639
+  },
+  {
+   "min": 940,
+   "act": "nav:Arsam",
+   "cash": 2447506.164210639
+  },
+  {
+   "min": 940,
+   "act": "goSell:Sat · Süt",
+   "cash": 2447506.164210639
+  },
+  {
+   "min": 960,
+   "act": "nav:Arsam",
+   "cash": 2431906.164210639
+  },
+  {
+   "min": 960,
+   "act": "goSell:Sat · Süt",
+   "cash": 2431906.164210639
+  },
+  {
+   "min": 960,
+   "act": "nav:Arsam",
+   "cash": 2431906.164210639
+  },
+  {
+   "min": 980,
+   "act": "goSell:Sat · Süt",
+   "cash": 2431906.164210639
+  },
+  {
+   "min": 980,
+   "act": "nav:Arsam",
+   "cash": 2431906.164210639
+  },
+  {
+   "min": 980,
+   "act": "goSell:Sat · Süt",
+   "cash": 2431906.164210639
+  },
+  {
+   "min": 1000,
+   "act": "nav:Arsam",
+   "cash": 2416306.164210639
+  },
+  {
+   "min": 1000,
+   "act": "goSell:Sat · Süt",
+   "cash": 2416306.164210639
+  },
+  {
+   "min": 1000,
+   "act": "nav:Arsam",
+   "cash": 2416306.164210639
+  },
+  {
+   "min": 1020,
+   "act": "goSell:Sat · Süt",
+   "cash": 2400706.164210639
+  },
+  {
+   "min": 1020,
+   "act": "nav:Arsam",
+   "cash": 2400706.164210639
+  },
+  {
+   "min": 1020,
+   "act": "goSell:Sat · Süt",
+   "cash": 2400706.164210639
+  },
+  {
+   "min": 1040,
+   "act": "nav:Arsam",
+   "cash": 2400706.164210639
+  },
+  {
+   "min": 1040,
+   "act": "goSell:Sat · Süt",
+   "cash": 2400706.164210639
+  },
+  {
+   "min": 1040,
+   "act": "nav:Arsam",
+   "cash": 2400706.164210639
+  },
+  {
+   "min": 1060,
+   "act": "goSell:Sat · Süt",
+   "cash": 2385106.164210639
+  },
+  {
+   "min": 1060,
+   "act": "nav:Arsam",
+   "cash": 2385106.164210639
+  },
+  {
+   "min": 1060,
+   "act": "goSell:Sat · Süt",
+   "cash": 2385106.164210639
+  },
+  {
+   "min": 1080,
+   "act": "nav:Arsam",
+   "cash": 2369506.164210639
+  },
+  {
+   "min": 1080,
+   "act": "goSell:Sat · Süt",
+   "cash": 2369506.164210639
+  },
+  {
+   "min": 1080,
+   "act": "nav:Arsam",
+   "cash": 2369506.164210639
+  },
+  {
+   "min": 1100,
+   "act": "goSell:Sat · Süt",
+   "cash": 2369506.164210639
+  },
+  {
+   "min": 1100,
+   "act": "nav:Arsam",
+   "cash": 2369506.164210639
+  },
+  {
+   "min": 1100,
+   "act": "goSell:Sat · Süt",
+   "cash": 2369506.164210639
+  },
+  {
+   "min": 1120,
+   "act": "nav:Arsam",
+   "cash": 2353906.164210639
+  },
+  {
+   "min": 1120,
+   "act": "goSell:Sat · Süt",
+   "cash": 2353906.164210639
+  },
+  {
+   "min": 1120,
+   "act": "nav:Arsam",
+   "cash": 2353906.164210639
+  },
+  {
+   "min": 1140,
+   "act": "goSell:Sat · Süt",
+   "cash": 2338306.164210639
+  },
+  {
+   "min": 1140,
+   "act": "nav:Arsam",
+   "cash": 2338306.164210639
+  },
+  {
+   "min": 1140,
+   "act": "goSell:Sat · Süt",
+   "cash": 2338306.164210639
+  },
+  {
+   "min": 1160,
+   "act": "nav:Arsam",
+   "cash": 2338306.164210639
+  },
+  {
+   "min": 1160,
+   "act": "goSell:Sat · Süt",
+   "cash": 2338306.164210639
+  },
+  {
+   "min": 1160,
+   "act": "nav:Arsam",
+   "cash": 2338306.164210639
+  },
+  {
+   "min": 1180,
+   "act": "goSell:Sat · Süt",
+   "cash": 2322706.164210639
+  },
+  {
+   "min": 1180,
+   "act": "nav:Arsam",
+   "cash": 2322706.164210639
+  },
+  {
+   "min": 1180,
+   "act": "goSell:Sat · Süt",
+   "cash": 2322706.164210639
+  },
+  {
+   "min": 1200,
+   "act": "nav:Arsam",
+   "cash": 2307106.164210639
+  },
+  {
+   "min": 1200,
+   "act": "goSell:Sat · Süt",
+   "cash": 2307106.164210639
+  },
+  {
+   "min": 1200,
+   "act": "nav:Arsam",
+   "cash": 2307106.164210639
+  },
+  {
+   "min": 1220,
+   "act": "goSell:Sat · Süt",
+   "cash": 2307106.164210639
+  },
+  {
+   "min": 1220,
+   "act": "nav:Arsam",
+   "cash": 2307106.164210639
+  },
+  {
+   "min": 1220,
+   "act": "goSell:Sat · Süt",
+   "cash": 2307106.164210639
+  },
+  {
+   "min": 1240,
+   "act": "nav:Arsam",
+   "cash": 2291506.164210639
+  },
+  {
+   "min": 1240,
+   "act": "goSell:Sat · Süt",
+   "cash": 2291506.164210639
+  },
+  {
+   "min": 1240,
+   "act": "nav:Arsam",
+   "cash": 2291506.164210639
+  },
+  {
+   "min": 1300,
+   "act": "goSell:Sat · Süt",
+   "cash": 2812072.8449857193
+  },
+  {
+   "min": 1300,
+   "act": "nav:Arsam",
+   "cash": 2812072.8449857193
+  },
+  {
+   "min": 1300,
+   "act": "goSell:Sat · Süt",
+   "cash": 2812072.8449857193
+  },
+  {
+   "min": 1320,
+   "act": "nav:Arsam",
+   "cash": 2796472.8449857193
+  },
+  {
+   "min": 1320,
+   "act": "goSell:Sat · Süt",
+   "cash": 2796472.8449857193
+  },
+  {
+   "min": 1320,
+   "act": "nav:Arsam",
+   "cash": 2796472.8449857193
+  },
+  {
+   "min": 1340,
+   "act": "goSell:Sat · Süt",
+   "cash": 2796472.8449857193
+  },
+  {
+   "min": 1340,
+   "act": "nav:Arsam",
+   "cash": 2796472.8449857193
+  },
+  {
+   "min": 1340,
+   "act": "goSell:Sat · Süt",
+   "cash": 2796472.8449857193
+  },
+  {
+   "min": 1360,
+   "act": "nav:Arsam",
+   "cash": 2780872.8449857193
+  },
+  {
+   "min": 1360,
+   "act": "goSell:Sat · Süt",
+   "cash": 2780872.8449857193
+  },
+  {
+   "min": 1360,
+   "act": "nav:Arsam",
+   "cash": 2780872.8449857193
+  },
+  {
+   "min": 1380,
+   "act": "goSell:Sat · Süt",
+   "cash": 2765272.8449857193
+  },
+  {
+   "min": 1380,
+   "act": "nav:Arsam",
+   "cash": 2765272.8449857193
+  },
+  {
+   "min": 1380,
+   "act": "goSell:Sat · Süt",
+   "cash": 2765272.8449857193
+  },
+  {
+   "min": 1400,
+   "act": "nav:Arsam",
+   "cash": 2765272.8449857193
+  },
+  {
+   "min": 1400,
+   "act": "goSell:Sat · Süt",
+   "cash": 2765272.8449857193
+  },
+  {
+   "min": 1400,
+   "act": "nav:Arsam",
+   "cash": 2765272.8449857193
+  },
+  {
+   "min": 1420,
+   "act": "goSell:Sat · Süt",
+   "cash": 2749672.8449857193
+  },
+  {
+   "min": 1420,
+   "act": "nav:Arsam",
+   "cash": 2749672.8449857193
+  },
+  {
+   "min": 1420,
+   "act": "goSell:Sat · Süt",
+   "cash": 2749672.8449857193
+  },
+  {
+   "min": 1440,
+   "act": "nav:Arsam",
+   "cash": 2734072.8449857193
+  },
+  {
+   "min": 1440,
+   "act": "goSell:Sat · Süt",
+   "cash": 2734072.8449857193
+  },
+  {
+   "min": 1440,
+   "act": "nav:Arsam",
+   "cash": 2734072.8449857193
+  },
+  {
+   "min": 1460,
+   "act": "goSell:Sat · Süt",
+   "cash": 2734072.8449857193
+  },
+  {
+   "min": 1460,
+   "act": "nav:Arsam",
+   "cash": 2734072.8449857193
+  },
+  {
+   "min": 1460,
+   "act": "goSell:Sat · Süt",
+   "cash": 2734072.8449857193
+  },
+  {
+   "min": 1480,
+   "act": "nav:Arsam",
+   "cash": 2718472.8449857193
+  },
+  {
+   "min": 1480,
+   "act": "goSell:Sat · Süt",
+   "cash": 2718472.8449857193
+  },
+  {
+   "min": 1480,
+   "act": "nav:Arsam",
+   "cash": 2718472.8449857193
+  },
+  {
+   "min": 1500,
+   "act": "goSell:Sat · Süt",
+   "cash": 2702872.8449857193
+  },
+  {
+   "min": 1500,
+   "act": "nav:Arsam",
+   "cash": 2702872.8449857193
+  },
+  {
+   "min": 1500,
+   "act": "goSell:Sat · Süt",
+   "cash": 2702872.8449857193
+  },
+  {
+   "min": 1520,
+   "act": "nav:Arsam",
+   "cash": 2702872.8449857193
+  },
+  {
+   "min": 1520,
+   "act": "goSell:Sat · Süt",
+   "cash": 2702872.8449857193
+  },
+  {
+   "min": 1520,
+   "act": "nav:Arsam",
+   "cash": 2702872.8449857193
+  },
+  {
+   "min": 1540,
+   "act": "goSell:Sat · Süt",
+   "cash": 2687272.8449857193
+  },
+  {
+   "min": 1540,
+   "act": "nav:Arsam",
+   "cash": 2687272.8449857193
+  },
+  {
+   "min": 1540,
+   "act": "goSell:Sat · Süt",
+   "cash": 2687272.8449857193
+  },
+  {
+   "min": 1560,
+   "act": "nav:Arsam",
+   "cash": 2671672.8449857193
+  },
+  {
+   "min": 1560,
+   "act": "goSell:Sat · Süt",
+   "cash": 2671672.8449857193
+  },
+  {
+   "min": 1560,
+   "act": "nav:Arsam",
+   "cash": 2671672.8449857193
+  },
+  {
+   "min": 1580,
+   "act": "goSell:Sat · Süt",
+   "cash": 2671672.8449857193
+  },
+  {
+   "min": 1580,
+   "act": "nav:Arsam",
+   "cash": 2671672.8449857193
+  },
+  {
+   "min": 1580,
+   "act": "goSell:Sat · Süt",
+   "cash": 2671672.8449857193
+  },
+  {
+   "min": 1600,
+   "act": "nav:Arsam",
+   "cash": 2656072.8449857193
+  },
+  {
+   "min": 1600,
+   "act": "goSell:Sat · Süt",
+   "cash": 2656072.8449857193
+  },
+  {
+   "min": 1600,
+   "act": "nav:Arsam",
+   "cash": 2656072.8449857193
+  },
+  {
+   "min": 1620,
+   "act": "goSell:Sat · Süt",
+   "cash": 2640472.8449857193
+  },
+  {
+   "min": 1620,
+   "act": "nav:Arsam",
+   "cash": 2640472.8449857193
+  },
+  {
+   "min": 1620,
+   "act": "goSell:Sat · Süt",
+   "cash": 2640472.8449857193
+  },
+  {
+   "min": 1640,
+   "act": "nav:Arsam",
+   "cash": 2640472.8449857193
+  },
+  {
+   "min": 1640,
+   "act": "goSell:Sat · Süt",
+   "cash": 2640472.8449857193
+  },
+  {
+   "min": 1640,
+   "act": "nav:Arsam",
+   "cash": 2640472.8449857193
+  },
+  {
+   "min": 1680,
+   "act": "goSell:Sat · Süt",
+   "cash": 2998147.4349679197
+  },
+  {
+   "min": 1680,
+   "act": "nav:Arsam",
+   "cash": 2998147.4349679197
+  },
+  {
+   "min": 1680,
+   "act": "goSell:Sat · Süt",
+   "cash": 2998147.4349679197
+  },
+  {
+   "min": 1700,
+   "act": "nav:Arsam",
+   "cash": 2998147.4349679197
+  },
+  {
+   "min": 1700,
+   "act": "goSell:Sat · Süt",
+   "cash": 2998147.4349679197
+  },
+  {
+   "min": 1700,
+   "act": "nav:Arsam",
+   "cash": 2998147.4349679197
+  },
+  {
+   "min": 1720,
+   "act": "goSell:Sat · Süt",
+   "cash": 2982547.4349679197
+  },
+  {
+   "min": 1720,
+   "act": "nav:Arsam",
+   "cash": 2982547.4349679197
+  },
+  {
+   "min": 1720,
+   "act": "goSell:Sat · Süt",
+   "cash": 2982547.4349679197
+  },
+  {
+   "min": 1740,
+   "act": "nav:Arsam",
+   "cash": 2966947.4349679197
+  },
+  {
+   "min": 1740,
+   "act": "goSell:Sat · Süt",
+   "cash": 2966947.4349679197
+  },
+  {
+   "min": 1740,
+   "act": "nav:Arsam",
+   "cash": 2966947.4349679197
+  },
+  {
+   "min": 1760,
+   "act": "goSell:Sat · Süt",
+   "cash": 2966947.4349679197
+  },
+  {
+   "min": 1760,
+   "act": "nav:Arsam",
+   "cash": 2966947.4349679197
+  },
+  {
+   "min": 1760,
+   "act": "goSell:Sat · Süt",
+   "cash": 2966947.4349679197
+  },
+  {
+   "min": 1780,
+   "act": "nav:Arsam",
+   "cash": 2951347.4349679197
+  },
+  {
+   "min": 1780,
+   "act": "goSell:Sat · Süt",
+   "cash": 2951347.4349679197
+  },
+  {
+   "min": 1780,
+   "act": "nav:Arsam",
+   "cash": 2951347.4349679197
+  },
+  {
+   "min": 1800,
+   "act": "goSell:Sat · Süt",
+   "cash": 2935747.4349679197
+  },
+  {
+   "min": 1800,
+   "act": "nav:Arsam",
+   "cash": 2935747.4349679197
+  },
+  {
+   "min": 1800,
+   "act": "goSell:Sat · Süt",
+   "cash": 2935747.4349679197
+  },
+  {
+   "min": 1820,
+   "act": "nav:Arsam",
+   "cash": 2935747.4349679197
+  },
+  {
+   "min": 1820,
+   "act": "goSell:Sat · Süt",
+   "cash": 2935747.4349679197
+  },
+  {
+   "min": 1820,
+   "act": "nav:Arsam",
+   "cash": 2935747.4349679197
+  },
+  {
+   "min": 1840,
+   "act": "goSell:Sat · Süt",
+   "cash": 2920147.4349679197
+  },
+  {
+   "min": 1840,
+   "act": "nav:Arsam",
+   "cash": 2920147.4349679197
+  },
+  {
+   "min": 1840,
+   "act": "goSell:Sat · Süt",
+   "cash": 2920147.4349679197
+  },
+  {
+   "min": 1860,
+   "act": "nav:Arsam",
+   "cash": 2904547.4349679197
+  },
+  {
+   "min": 1860,
+   "act": "goSell:Sat · Süt",
+   "cash": 2904547.4349679197
+  },
+  {
+   "min": 1860,
+   "act": "nav:Arsam",
+   "cash": 2904547.4349679197
+  },
+  {
+   "min": 1880,
+   "act": "goSell:Sat · Süt",
+   "cash": 2904547.4349679197
+  },
+  {
+   "min": 1880,
+   "act": "nav:Arsam",
+   "cash": 2904547.4349679197
+  },
+  {
+   "min": 1880,
+   "act": "goSell:Sat · Süt",
+   "cash": 2904547.4349679197
+  },
+  {
+   "min": 1900,
+   "act": "nav:Arsam",
+   "cash": 2888947.4349679197
+  },
+  {
+   "min": 1900,
+   "act": "goSell:Sat · Süt",
+   "cash": 2888947.4349679197
+  },
+  {
+   "min": 1900,
+   "act": "nav:Arsam",
+   "cash": 2888947.4349679197
+  },
+  {
+   "min": 1920,
+   "act": "goSell:Sat · Süt",
+   "cash": 2873347.4349679197
+  },
+  {
+   "min": 1920,
+   "act": "nav:Arsam",
+   "cash": 2873347.4349679197
+  },
+  {
+   "min": 1920,
+   "act": "goSell:Sat · Süt",
+   "cash": 2873347.4349679197
+  },
+  {
+   "min": 1940,
+   "act": "nav:Arsam",
+   "cash": 2873347.4349679197
+  },
+  {
+   "min": 1940,
+   "act": "goSell:Sat · Süt",
+   "cash": 2873347.4349679197
+  },
+  {
+   "min": 1940,
+   "act": "nav:Arsam",
+   "cash": 2873347.4349679197
+  },
+  {
+   "min": 1960,
+   "act": "goSell:Sat · Süt",
+   "cash": 2857747.4349679197
+  },
+  {
+   "min": 1960,
+   "act": "nav:Arsam",
+   "cash": 2857747.4349679197
+  },
+  {
+   "min": 1960,
+   "act": "goSell:Sat · Süt",
+   "cash": 2857747.4349679197
+  },
+  {
+   "min": 1980,
+   "act": "nav:Arsam",
+   "cash": 2842147.4349679197
+  },
+  {
+   "min": 1980,
+   "act": "goSell:Sat · Süt",
+   "cash": 2842147.4349679197
+  },
+  {
+   "min": 1980,
+   "act": "nav:Arsam",
+   "cash": 2842147.4349679197
+  },
+  {
+   "min": 2000,
+   "act": "goSell:Sat · Süt",
+   "cash": 2842147.4349679197
+  },
+  {
+   "min": 2000,
+   "act": "nav:Arsam",
+   "cash": 2842147.4349679197
+  },
+  {
+   "min": 2000,
+   "act": "goSell:Sat · Süt",
+   "cash": 2842147.4349679197
+  },
+  {
+   "min": 2020,
+   "act": "nav:Arsam",
+   "cash": 2826547.4349679197
+  },
+  {
+   "min": 2020,
+   "act": "goSell:Sat · Süt",
+   "cash": 2826547.4349679197
+  },
+  {
+   "min": 2020,
+   "act": "nav:Arsam",
+   "cash": 2826547.4349679197
+  },
+  {
+   "min": 2080,
+   "act": "goSell:Sat · Süt",
+   "cash": 3188669.3555091727
+  },
+  {
+   "min": 2080,
+   "act": "nav:Arsam",
+   "cash": 3188669.3555091727
+  },
+  {
+   "min": 2080,
+   "act": "goSell:Sat · Süt",
+   "cash": 3188669.3555091727
+  },
+  {
+   "min": 2100,
+   "act": "nav:Arsam",
+   "cash": 3173069.3555091727
+  },
+  {
+   "min": 2100,
+   "act": "goSell:Sat · Süt",
+   "cash": 3173069.3555091727
+  },
+  {
+   "min": 2100,
+   "act": "nav:Arsam",
+   "cash": 3173069.3555091727
+  },
+  {
+   "min": 2120,
+   "act": "goSell:Sat · Süt",
+   "cash": 3173069.3555091727
+  },
+  {
+   "min": 2120,
+   "act": "nav:Arsam",
+   "cash": 3173069.3555091727
+  },
+  {
+   "min": 2120,
+   "act": "goSell:Sat · Süt",
+   "cash": 3173069.3555091727
+  },
+  {
+   "min": 2140,
+   "act": "nav:Arsam",
+   "cash": 3157469.3555091727
+  },
+  {
+   "min": 2140,
+   "act": "goSell:Sat · Süt",
+   "cash": 3157469.3555091727
+  },
+  {
+   "min": 2140,
+   "act": "nav:Arsam",
+   "cash": 3157469.3555091727
+  },
+  {
+   "min": 2160,
+   "act": "goSell:Sat · Süt",
+   "cash": 3141869.3555091727
+  },
+  {
+   "min": 2160,
+   "act": "nav:Arsam",
+   "cash": 3141869.3555091727
+  },
+  {
+   "min": 2160,
+   "act": "goSell:Sat · Süt",
+   "cash": 3141869.3555091727
+  },
+  {
+   "min": 2180,
+   "act": "nav:Arsam",
+   "cash": 3141869.3555091727
+  },
+  {
+   "min": 2180,
+   "act": "goSell:Sat · Süt",
+   "cash": 3141869.3555091727
+  },
+  {
+   "min": 2180,
+   "act": "nav:Arsam",
+   "cash": 3141869.3555091727
+  },
+  {
+   "min": 2200,
+   "act": "goSell:Sat · Süt",
+   "cash": 3126269.3555091727
+  },
+  {
+   "min": 2200,
+   "act": "nav:Arsam",
+   "cash": 3126269.3555091727
+  },
+  {
+   "min": 2200,
+   "act": "goSell:Sat · Süt",
+   "cash": 3126269.3555091727
+  },
+  {
+   "min": 2220,
+   "act": "nav:Arsam",
+   "cash": 3110669.3555091727
+  },
+  {
+   "min": 2220,
+   "act": "goSell:Sat · Süt",
+   "cash": 3110669.3555091727
+  },
+  {
+   "min": 2220,
+   "act": "nav:Arsam",
+   "cash": 3110669.3555091727
+  },
+  {
+   "min": 2240,
+   "act": "goSell:Sat · Süt",
+   "cash": 3110669.3555091727
+  },
+  {
+   "min": 2240,
+   "act": "nav:Arsam",
+   "cash": 3110669.3555091727
+  },
+  {
+   "min": 2240,
+   "act": "goSell:Sat · Süt",
+   "cash": 3110669.3555091727
+  },
+  {
+   "min": 2260,
+   "act": "nav:Arsam",
+   "cash": 3095069.3555091727
+  },
+  {
+   "min": 2260,
+   "act": "goSell:Sat · Süt",
+   "cash": 3095069.3555091727
+  },
+  {
+   "min": 2260,
+   "act": "nav:Arsam",
+   "cash": 3095069.3555091727
+  },
+  {
+   "min": 2280,
+   "act": "goSell:Sat · Süt",
+   "cash": 3079469.3555091727
+  },
+  {
+   "min": 2280,
+   "act": "nav:Arsam",
+   "cash": 3079469.3555091727
+  },
+  {
+   "min": 2280,
+   "act": "goSell:Sat · Süt",
+   "cash": 3079469.3555091727
+  },
+  {
+   "min": 2300,
+   "act": "nav:Arsam",
+   "cash": 3079469.3555091727
+  },
+  {
+   "min": 2300,
+   "act": "goSell:Sat · Süt",
+   "cash": 3079469.3555091727
+  },
+  {
+   "min": 2300,
+   "act": "nav:Arsam",
+   "cash": 3079469.3555091727
+  },
+  {
+   "min": 2320,
+   "act": "goSell:Sat · Süt",
+   "cash": 3063869.3555091727
+  },
+  {
+   "min": 2320,
+   "act": "nav:Arsam",
+   "cash": 3063869.3555091727
+  },
+  {
+   "min": 2320,
+   "act": "goSell:Sat · Süt",
+   "cash": 3063869.3555091727
+  },
+  {
+   "min": 2340,
+   "act": "nav:Arsam",
+   "cash": 3048269.3555091727
+  },
+  {
+   "min": 2340,
+   "act": "goSell:Sat · Süt",
+   "cash": 3048269.3555091727
+  },
+  {
+   "min": 2340,
+   "act": "nav:Arsam",
+   "cash": 3048269.3555091727
+  },
+  {
+   "min": 2360,
+   "act": "goSell:Sat · Süt",
+   "cash": 3048269.3555091727
+  },
+  {
+   "min": 2360,
+   "act": "nav:Arsam",
+   "cash": 3048269.3555091727
+  },
+  {
+   "min": 2360,
+   "act": "goSell:Sat · Süt",
+   "cash": 3048269.3555091727
+  },
+  {
+   "min": 2380,
+   "act": "nav:Arsam",
+   "cash": 3032669.3555091727
+  },
+  {
+   "min": 2380,
+   "act": "goSell:Sat · Süt",
+   "cash": 3032669.3555091727
+  },
+  {
+   "min": 2380,
+   "act": "nav:Arsam",
+   "cash": 3032669.3555091727
+  },
+  {
+   "min": 2400,
+   "act": "goSell:Sat · Süt",
+   "cash": 3017069.3555091727
+  },
+  {
+   "min": 2400,
+   "act": "nav:Arsam",
+   "cash": 3017069.3555091727
+  },
+  {
+   "min": 2400,
+   "act": "goSell:Sat · Süt",
+   "cash": 3017069.3555091727
+  },
+  {
+   "min": 2420,
+   "act": "nav:Arsam",
+   "cash": 3017069.3555091727
+  },
+  {
+   "min": 2420,
+   "act": "goSell:Sat · Süt",
+   "cash": 3017069.3555091727
+  },
+  {
+   "min": 2420,
+   "act": "nav:Arsam",
+   "cash": 3017069.3555091727
+  },
+  {
+   "min": 2460,
+   "act": "goSell:Sat · Süt",
+   "cash": 3346320.499945429
+  },
+  {
+   "min": 2460,
+   "act": "nav:Arsam",
+   "cash": 3346320.499945429
+  },
+  {
+   "min": 2460,
+   "act": "goSell:Sat · Süt",
+   "cash": 3346320.499945429
+  },
+  {
+   "min": 2480,
+   "act": "nav:Arsam",
+   "cash": 3346320.499945429
+  },
+  {
+   "min": 2480,
+   "act": "goSell:Sat · Süt",
+   "cash": 3346320.499945429
+  },
+  {
+   "min": 2480,
+   "act": "nav:Arsam",
+   "cash": 3346320.499945429
+  },
+  {
+   "min": 2500,
+   "act": "goSell:Sat · Süt",
+   "cash": 3330720.499945429
+  },
+  {
+   "min": 2500,
+   "act": "nav:Arsam",
+   "cash": 3330720.499945429
+  },
+  {
+   "min": 2500,
+   "act": "goSell:Sat · Süt",
+   "cash": 3330720.499945429
+  },
+  {
+   "min": 2520,
+   "act": "nav:Arsam",
+   "cash": 3315120.499945429
+  },
+  {
+   "min": 2520,
+   "act": "goSell:Sat · Süt",
+   "cash": 3315120.499945429
+  },
+  {
+   "min": 2520,
+   "act": "nav:Arsam",
+   "cash": 3315120.499945429
+  },
+  {
+   "min": 2540,
+   "act": "goSell:Sat · Süt",
+   "cash": 3315120.499945429
+  },
+  {
+   "min": 2540,
+   "act": "nav:Arsam",
+   "cash": 3315120.499945429
+  },
+  {
+   "min": 2540,
+   "act": "goSell:Sat · Süt",
+   "cash": 3315120.499945429
+  },
+  {
+   "min": 2560,
+   "act": "nav:Arsam",
+   "cash": 3299520.499945429
+  },
+  {
+   "min": 2560,
+   "act": "goSell:Sat · Süt",
+   "cash": 3299520.499945429
+  },
+  {
+   "min": 2560,
+   "act": "nav:Arsam",
+   "cash": 3299520.499945429
+  },
+  {
+   "min": 2580,
+   "act": "goSell:Sat · Süt",
+   "cash": 3283920.499945429
+  },
+  {
+   "min": 2580,
+   "act": "nav:Arsam",
+   "cash": 3283920.499945429
+  },
+  {
+   "min": 2580,
+   "act": "goSell:Sat · Süt",
+   "cash": 3283920.499945429
+  },
+  {
+   "min": 2600,
+   "act": "nav:Arsam",
+   "cash": 3283920.499945429
+  },
+  {
+   "min": 2600,
+   "act": "goSell:Sat · Süt",
+   "cash": 3283920.499945429
+  },
+  {
+   "min": 2600,
+   "act": "nav:Arsam",
+   "cash": 3283920.499945429
+  },
+  {
+   "min": 2620,
+   "act": "goSell:Sat · Süt",
+   "cash": 3268320.499945429
+  },
+  {
+   "min": 2620,
+   "act": "nav:Arsam",
+   "cash": 3268320.499945429
+  },
+  {
+   "min": 2620,
+   "act": "goSell:Sat · Süt",
+   "cash": 3268320.499945429
+  },
+  {
+   "min": 2640,
+   "act": "nav:Arsam",
+   "cash": 3252720.499945429
+  },
+  {
+   "min": 2640,
+   "act": "goSell:Sat · Süt",
+   "cash": 3252720.499945429
+  },
+  {
+   "min": 2640,
+   "act": "nav:Arsam",
+   "cash": 3252720.499945429
+  },
+  {
+   "min": 2660,
+   "act": "goSell:Sat · Süt",
+   "cash": 3252720.499945429
+  },
+  {
+   "min": 2660,
+   "act": "nav:Arsam",
+   "cash": 3252720.499945429
+  },
+  {
+   "min": 2660,
+   "act": "goSell:Sat · Süt",
+   "cash": 3252720.499945429
+  },
+  {
+   "min": 2680,
+   "act": "nav:Arsam",
+   "cash": 3237120.499945429
+  },
+  {
+   "min": 2680,
+   "act": "goSell:Sat · Süt",
+   "cash": 3237120.499945429
+  },
+  {
+   "min": 2680,
+   "act": "nav:Arsam",
+   "cash": 3237120.499945429
+  },
+  {
+   "min": 2700,
+   "act": "goSell:Sat · Süt",
+   "cash": 3221520.499945429
+  },
+  {
+   "min": 2700,
+   "act": "nav:Arsam",
+   "cash": 3221520.499945429
+  },
+  {
+   "min": 2700,
+   "act": "goSell:Sat · Süt",
+   "cash": 3221520.499945429
+  },
+  {
+   "min": 2720,
+   "act": "nav:Arsam",
+   "cash": 3221520.499945429
+  },
+  {
+   "min": 2720,
+   "act": "goSell:Sat · Süt",
+   "cash": 3221520.499945429
+  },
+  {
+   "min": 2720,
+   "act": "nav:Arsam",
+   "cash": 3221520.499945429
+  },
+  {
+   "min": 2740,
+   "act": "goSell:Sat · Süt",
+   "cash": 3205920.499945429
+  },
+  {
+   "min": 2740,
+   "act": "nav:Arsam",
+   "cash": 3205920.499945429
+  },
+  {
+   "min": 2740,
+   "act": "goSell:Sat · Süt",
+   "cash": 3205920.499945429
+  },
+  {
+   "min": 2760,
+   "act": "nav:Arsam",
+   "cash": 3190320.499945429
+  },
+  {
+   "min": 2760,
+   "act": "goSell:Sat · Süt",
+   "cash": 3190320.499945429
+  },
+  {
+   "min": 2760,
+   "act": "nav:Arsam",
+   "cash": 3190320.499945429
+  },
+  {
+   "min": 2780,
+   "act": "goSell:Sat · Süt",
+   "cash": 3190320.499945429
+  },
+  {
+   "min": 2780,
+   "act": "nav:Arsam",
+   "cash": 3190320.499945429
+  },
+  {
+   "min": 2780,
+   "act": "goSell:Sat · Süt",
+   "cash": 3190320.499945429
+  },
+  {
+   "min": 2800,
+   "act": "nav:Arsam",
+   "cash": 3174720.499945429
+  },
+  {
+   "min": 2800,
+   "act": "goSell:Sat · Süt",
+   "cash": 3174720.499945429
+  },
+  {
+   "min": 2800,
+   "act": "nav:Arsam",
+   "cash": 3174720.499945429
+  },
+  {
+   "min": 2860,
+   "act": "goSell:Sat · Süt",
+   "cash": 3498329.386394933
+  },
+  {
+   "min": 2860,
+   "act": "nav:Arsam",
+   "cash": 3498329.386394933
+  },
+  {
+   "min": 2860,
+   "act": "goSell:Sat · Süt",
+   "cash": 3498329.386394933
+  },
+  {
+   "min": 2880,
+   "act": "nav:Arsam",
+   "cash": 3482729.386394933
+  },
+  {
+   "min": 2880,
+   "act": "goSell:Sat · Süt",
+   "cash": 3482729.386394933
+  },
+  {
+   "min": 2880,
+   "act": "nav:Arsam",
+   "cash": 3482729.386394933
+  },
+  {
+   "min": 2900,
+   "act": "goSell:Sat · Süt",
+   "cash": 3482729.386394933
+  },
+  {
+   "min": 2900,
+   "act": "nav:Arsam",
+   "cash": 3482729.386394933
+  },
+  {
+   "min": 2900,
+   "act": "goSell:Sat · Süt",
+   "cash": 3482729.386394933
+  },
+  {
+   "min": 2920,
+   "act": "nav:Arsam",
+   "cash": 3467129.386394933
+  },
+  {
+   "min": 2920,
+   "act": "goSell:Sat · Süt",
+   "cash": 3467129.386394933
+  },
+  {
+   "min": 2920,
+   "act": "nav:Arsam",
+   "cash": 3467129.386394933
+  },
+  {
+   "min": 2940,
+   "act": "goSell:Sat · Süt",
+   "cash": 3451529.386394933
+  },
+  {
+   "min": 2940,
+   "act": "nav:Arsam",
+   "cash": 3451529.386394933
+  },
+  {
+   "min": 2940,
+   "act": "goSell:Sat · Süt",
+   "cash": 3451529.386394933
+  },
+  {
+   "min": 2960,
+   "act": "nav:Arsam",
+   "cash": 3451529.386394933
+  },
+  {
+   "min": 2960,
+   "act": "goSell:Sat · Süt",
+   "cash": 3451529.386394933
+  },
+  {
+   "min": 2960,
+   "act": "nav:Arsam",
+   "cash": 3451529.386394933
+  },
+  {
+   "min": 2980,
+   "act": "goSell:Sat · Süt",
+   "cash": 3435929.386394933
+  },
+  {
+   "min": 2980,
+   "act": "nav:Arsam",
+   "cash": 3435929.386394933
+  },
+  {
+   "min": 2980,
+   "act": "goSell:Sat · Süt",
+   "cash": 3435929.386394933
+  },
+  {
+   "min": 3000,
+   "act": "nav:Arsam",
+   "cash": 3420329.386394933
+  },
+  {
+   "min": 3000,
+   "act": "goSell:Sat · Süt",
+   "cash": 3420329.386394933
+  },
+  {
+   "min": 3000,
+   "act": "nav:Arsam",
+   "cash": 3420329.386394933
+  },
+  {
+   "min": 3020,
+   "act": "goSell:Sat · Süt",
+   "cash": 3420329.386394933
+  },
+  {
+   "min": 3020,
+   "act": "nav:Arsam",
+   "cash": 3420329.386394933
+  },
+  {
+   "min": 3020,
+   "act": "goSell:Sat · Süt",
+   "cash": 3420329.386394933
+  },
+  {
+   "min": 3040,
+   "act": "nav:Arsam",
+   "cash": 3404729.386394933
+  },
+  {
+   "min": 3040,
+   "act": "goSell:Sat · Süt",
+   "cash": 3404729.386394933
+  },
+  {
+   "min": 3040,
+   "act": "nav:Arsam",
+   "cash": 3404729.386394933
+  },
+  {
+   "min": 3060,
+   "act": "goSell:Sat · Süt",
+   "cash": 3389129.386394933
+  },
+  {
+   "min": 3060,
+   "act": "nav:Arsam",
+   "cash": 3389129.386394933
+  },
+  {
+   "min": 3060,
+   "act": "goSell:Sat · Süt",
+   "cash": 3389129.386394933
+  },
+  {
+   "min": 3080,
+   "act": "nav:Arsam",
+   "cash": 3389129.386394933
+  },
+  {
+   "min": 3080,
+   "act": "goSell:Sat · Süt",
+   "cash": 3389129.386394933
+  },
+  {
+   "min": 3080,
+   "act": "nav:Arsam",
+   "cash": 3389129.386394933
+  },
+  {
+   "min": 3100,
+   "act": "goSell:Sat · Süt",
+   "cash": 3373529.386394933
+  },
+  {
+   "min": 3100,
+   "act": "nav:Arsam",
+   "cash": 3373529.386394933
+  },
+  {
+   "min": 3100,
+   "act": "goSell:Sat · Süt",
+   "cash": 3373529.386394933
+  },
+  {
+   "min": 3120,
+   "act": "nav:Arsam",
+   "cash": 3357929.386394933
+  },
+  {
+   "min": 3120,
+   "act": "goSell:Sat · Süt",
+   "cash": 3357929.386394933
+  },
+  {
+   "min": 3120,
+   "act": "nav:Arsam",
+   "cash": 3357929.386394933
+  },
+  {
+   "min": 3140,
+   "act": "goSell:Sat · Süt",
+   "cash": 3357929.386394933
+  },
+  {
+   "min": 3140,
+   "act": "nav:Arsam",
+   "cash": 3357929.386394933
+  },
+  {
+   "min": 3140,
+   "act": "goSell:Sat · Süt",
+   "cash": 3357929.386394933
+  },
+  {
+   "min": 3160,
+   "act": "nav:Arsam",
+   "cash": 3342329.386394933
+  },
+  {
+   "min": 3160,
+   "act": "goSell:Sat · Süt",
+   "cash": 3342329.386394933
+  },
+  {
+   "min": 3160,
+   "act": "nav:Arsam",
+   "cash": 3342329.386394933
+  },
+  {
+   "min": 3180,
+   "act": "goSell:Sat · Süt",
+   "cash": 3326729.386394933
+  },
+  {
+   "min": 3180,
+   "act": "nav:Arsam",
+   "cash": 3326729.386394933
+  },
+  {
+   "min": 3180,
+   "act": "goSell:Sat · Süt",
+   "cash": 3326729.386394933
+  },
+  {
+   "min": 3200,
+   "act": "nav:Arsam",
+   "cash": 3326729.386394933
+  },
+  {
+   "min": 3200,
+   "act": "goSell:Sat · Süt",
+   "cash": 3326729.386394933
+  },
+  {
+   "min": 3200,
+   "act": "nav:Arsam",
+   "cash": 3326729.386394933
+  },
+  {
+   "min": 3240,
+   "act": "goSell:Sat · Süt",
+   "cash": 3653248.0455500544
+  },
+  {
+   "min": 3240,
+   "act": "nav:Arsam",
+   "cash": 3653248.0455500544
+  },
+  {
+   "min": 3240,
+   "act": "goSell:Sat · Süt",
+   "cash": 3653248.0455500544
+  },
+  {
+   "min": 3260,
+   "act": "nav:Arsam",
+   "cash": 3653248.0455500544
+  },
+  {
+   "min": 3260,
+   "act": "goSell:Sat · Süt",
+   "cash": 3653248.0455500544
+  },
+  {
+   "min": 3260,
+   "act": "nav:Arsam",
+   "cash": 3653248.0455500544
+  },
+  {
+   "min": 3280,
+   "act": "goSell:Sat · Süt",
+   "cash": 3637648.0455500544
+  },
+  {
+   "min": 3280,
+   "act": "nav:Arsam",
+   "cash": 3637648.0455500544
+  },
+  {
+   "min": 3280,
+   "act": "goSell:Sat · Süt",
+   "cash": 3637648.0455500544
+  },
+  {
+   "min": 3300,
+   "act": "nav:Arsam",
+   "cash": 3622048.0455500544
+  },
+  {
+   "min": 3300,
+   "act": "goSell:Sat · Süt",
+   "cash": 3622048.0455500544
+  },
+  {
+   "min": 3300,
+   "act": "nav:Arsam",
+   "cash": 3622048.0455500544
+  },
+  {
+   "min": 3320,
+   "act": "goSell:Sat · Süt",
+   "cash": 3622048.0455500544
+  },
+  {
+   "min": 3320,
+   "act": "nav:Arsam",
+   "cash": 3622048.0455500544
+  },
+  {
+   "min": 3320,
+   "act": "goSell:Sat · Süt",
+   "cash": 3622048.0455500544
+  },
+  {
+   "min": 3340,
+   "act": "nav:Arsam",
+   "cash": 3606448.0455500544
+  },
+  {
+   "min": 3340,
+   "act": "goSell:Sat · Süt",
+   "cash": 3606448.0455500544
+  },
+  {
+   "min": 3340,
+   "act": "nav:Arsam",
+   "cash": 3606448.0455500544
+  },
+  {
+   "min": 3360,
+   "act": "goSell:Sat · Süt",
+   "cash": 3590848.0455500544
+  },
+  {
+   "min": 3360,
+   "act": "nav:Arsam",
+   "cash": 3590848.0455500544
+  },
+  {
+   "min": 3360,
+   "act": "goSell:Sat · Süt",
+   "cash": 3590848.0455500544
+  },
+  {
+   "min": 3380,
+   "act": "nav:Arsam",
+   "cash": 3590848.0455500544
+  },
+  {
+   "min": 3380,
+   "act": "goSell:Sat · Süt",
+   "cash": 3590848.0455500544
+  },
+  {
+   "min": 3380,
+   "act": "nav:Arsam",
+   "cash": 3590848.0455500544
+  },
+  {
+   "min": 3400,
+   "act": "goSell:Sat · Süt",
+   "cash": 3575248.0455500544
+  },
+  {
+   "min": 3400,
+   "act": "nav:Arsam",
+   "cash": 3575248.0455500544
+  },
+  {
+   "min": 3400,
+   "act": "goSell:Sat · Süt",
+   "cash": 3575248.0455500544
+  },
+  {
+   "min": 3420,
+   "act": "nav:Arsam",
+   "cash": 3559648.0455500544
+  },
+  {
+   "min": 3420,
+   "act": "goSell:Sat · Süt",
+   "cash": 3559648.0455500544
+  },
+  {
+   "min": 3420,
+   "act": "nav:Arsam",
+   "cash": 3559648.0455500544
+  },
+  {
+   "min": 3440,
+   "act": "goSell:Sat · Süt",
+   "cash": 3559648.0455500544
+  },
+  {
+   "min": 3440,
+   "act": "nav:Arsam",
+   "cash": 3559648.0455500544
+  },
+  {
+   "min": 3440,
+   "act": "goSell:Sat · Süt",
+   "cash": 3559648.0455500544
+  },
+  {
+   "min": 3460,
+   "act": "nav:Arsam",
+   "cash": 3544048.0455500544
+  },
+  {
+   "min": 3460,
+   "act": "goSell:Sat · Süt",
+   "cash": 3544048.0455500544
+  },
+  {
+   "min": 3460,
+   "act": "nav:Arsam",
+   "cash": 3544048.0455500544
+  },
+  {
+   "min": 3480,
+   "act": "goSell:Sat · Süt",
+   "cash": 3528448.0455500544
+  },
+  {
+   "min": 3480,
+   "act": "nav:Arsam",
+   "cash": 3528448.0455500544
+  },
+  {
+   "min": 3480,
+   "act": "goSell:Sat · Süt",
+   "cash": 3528448.0455500544
+  },
+  {
+   "min": 3500,
+   "act": "nav:Arsam",
+   "cash": 3528448.0455500544
+  },
+  {
+   "min": 3500,
+   "act": "goSell:Sat · Süt",
+   "cash": 3528448.0455500544
+  },
+  {
+   "min": 3500,
+   "act": "nav:Arsam",
+   "cash": 3528448.0455500544
+  },
+  {
+   "min": 3520,
+   "act": "goSell:Sat · Süt",
+   "cash": 3512848.0455500544
+  },
+  {
+   "min": 3520,
+   "act": "nav:Arsam",
+   "cash": 3512848.0455500544
+  },
+  {
+   "min": 3520,
+   "act": "goSell:Sat · Süt",
+   "cash": 3512848.0455500544
+  },
+  {
+   "min": 3540,
+   "act": "nav:Arsam",
+   "cash": 3497248.0455500544
+  },
+  {
+   "min": 3540,
+   "act": "goSell:Sat · Süt",
+   "cash": 3497248.0455500544
+  },
+  {
+   "min": 3540,
+   "act": "nav:Arsam",
+   "cash": 3497248.0455500544
+  },
+  {
+   "min": 3560,
+   "act": "goSell:Sat · Süt",
+   "cash": 3497248.0455500544
+  },
+  {
+   "min": 3560,
+   "act": "nav:Arsam",
+   "cash": 3497248.0455500544
+  },
+  {
+   "min": 3560,
+   "act": "goSell:Sat · Süt",
+   "cash": 3497248.0455500544
+  },
+  {
+   "min": 3580,
+   "act": "nav:Arsam",
+   "cash": 3481648.0455500544
+  },
+  {
+   "min": 3580,
+   "act": "goSell:Sat · Süt",
+   "cash": 3481648.0455500544
+  },
+  {
+   "min": 3580,
+   "act": "nav:Arsam",
+   "cash": 3481648.0455500544
+  },
+  {
+   "min": 3640,
+   "act": "goSell:Sat · Süt",
+   "cash": 3807635.7323008594
+  },
+  {
+   "min": 3640,
+   "act": "nav:Arsam",
+   "cash": 3807635.7323008594
+  },
+  {
+   "min": 3640,
+   "act": "goSell:Sat · Süt",
+   "cash": 3807635.7323008594
+  },
+  {
+   "min": 3660,
+   "act": "nav:Arsam",
+   "cash": 3792035.7323008594
+  },
+  {
+   "min": 3660,
+   "act": "goSell:Sat · Süt",
+   "cash": 3792035.7323008594
+  },
+  {
+   "min": 3660,
+   "act": "nav:Arsam",
+   "cash": 3792035.7323008594
+  },
+  {
+   "min": 3680,
+   "act": "goSell:Sat · Süt",
+   "cash": 3792035.7323008594
+  },
+  {
+   "min": 3680,
+   "act": "nav:Arsam",
+   "cash": 3792035.7323008594
+  },
+  {
+   "min": 3680,
+   "act": "goSell:Sat · Süt",
+   "cash": 3792035.7323008594
+  },
+  {
+   "min": 3700,
+   "act": "nav:Arsam",
+   "cash": 3776435.7323008594
+  },
+  {
+   "min": 3700,
+   "act": "goSell:Sat · Süt",
+   "cash": 3776435.7323008594
+  },
+  {
+   "min": 3700,
+   "act": "nav:Arsam",
+   "cash": 3776435.7323008594
+  },
+  {
+   "min": 3720,
+   "act": "goSell:Sat · Süt",
+   "cash": 3760835.7323008594
+  },
+  {
+   "min": 3720,
+   "act": "nav:Arsam",
+   "cash": 3760835.7323008594
+  },
+  {
+   "min": 3720,
+   "act": "goSell:Sat · Süt",
+   "cash": 3760835.7323008594
+  },
+  {
+   "min": 3740,
+   "act": "nav:Arsam",
+   "cash": 3760835.7323008594
+  },
+  {
+   "min": 3740,
+   "act": "goSell:Sat · Süt",
+   "cash": 3760835.7323008594
+  },
+  {
+   "min": 3740,
+   "act": "nav:Arsam",
+   "cash": 3760835.7323008594
+  },
+  {
+   "min": 3760,
+   "act": "goSell:Sat · Süt",
+   "cash": 3745235.7323008594
+  },
+  {
+   "min": 3760,
+   "act": "nav:Arsam",
+   "cash": 3745235.7323008594
+  },
+  {
+   "min": 3760,
+   "act": "goSell:Sat · Süt",
+   "cash": 3745235.7323008594
+  },
+  {
+   "min": 3780,
+   "act": "nav:Arsam",
+   "cash": 3729635.7323008594
+  },
+  {
+   "min": 3780,
+   "act": "goSell:Sat · Süt",
+   "cash": 3729635.7323008594
+  },
+  {
+   "min": 3780,
+   "act": "nav:Arsam",
+   "cash": 3729635.7323008594
+  },
+  {
+   "min": 3800,
+   "act": "goSell:Sat · Süt",
+   "cash": 3729635.7323008594
+  },
+  {
+   "min": 3800,
+   "act": "nav:Arsam",
+   "cash": 3729635.7323008594
+  },
+  {
+   "min": 3800,
+   "act": "goSell:Sat · Süt",
+   "cash": 3729635.7323008594
+  },
+  {
+   "min": 3820,
+   "act": "nav:Arsam",
+   "cash": 3714035.7323008594
+  },
+  {
+   "min": 3820,
+   "act": "goSell:Sat · Süt",
+   "cash": 3714035.7323008594
+  },
+  {
+   "min": 3820,
+   "act": "nav:Arsam",
+   "cash": 3714035.7323008594
+  },
+  {
+   "min": 3840,
+   "act": "goSell:Sat · Süt",
+   "cash": 3698435.7323008594
+  },
+  {
+   "min": 3840,
+   "act": "nav:Arsam",
+   "cash": 3698435.7323008594
+  },
+  {
+   "min": 3840,
+   "act": "goSell:Sat · Süt",
+   "cash": 3698435.7323008594
+  },
+  {
+   "min": 3860,
+   "act": "nav:Arsam",
+   "cash": 3698435.7323008594
+  },
+  {
+   "min": 3860,
+   "act": "goSell:Sat · Süt",
+   "cash": 3698435.7323008594
+  },
+  {
+   "min": 3860,
+   "act": "nav:Arsam",
+   "cash": 3698435.7323008594
+  },
+  {
+   "min": 3880,
+   "act": "goSell:Sat · Süt",
+   "cash": 3682835.7323008594
+  },
+  {
+   "min": 3880,
+   "act": "nav:Arsam",
+   "cash": 3682835.7323008594
+  },
+  {
+   "min": 3880,
+   "act": "goSell:Sat · Süt",
+   "cash": 3682835.7323008594
+  },
+  {
+   "min": 3900,
+   "act": "nav:Arsam",
+   "cash": 3667235.7323008594
+  },
+  {
+   "min": 3900,
+   "act": "goSell:Sat · Süt",
+   "cash": 3667235.7323008594
+  },
+  {
+   "min": 3900,
+   "act": "nav:Arsam",
+   "cash": 3667235.7323008594
+  },
+  {
+   "min": 3920,
+   "act": "goSell:Sat · Süt",
+   "cash": 3667235.7323008594
+  },
+  {
+   "min": 3920,
+   "act": "nav:Arsam",
+   "cash": 3667235.7323008594
+  },
+  {
+   "min": 3920,
+   "act": "goSell:Sat · Süt",
+   "cash": 3667235.7323008594
+  },
+  {
+   "min": 3940,
+   "act": "nav:Arsam",
+   "cash": 3651635.7323008594
+  },
+  {
+   "min": 3940,
+   "act": "goSell:Sat · Süt",
+   "cash": 3651635.7323008594
+  },
+  {
+   "min": 3940,
+   "act": "nav:Arsam",
+   "cash": 3651635.7323008594
+  },
+  {
+   "min": 3960,
+   "act": "goSell:Sat · Süt",
+   "cash": 3636035.7323008594
+  },
+  {
+   "min": 3960,
+   "act": "nav:Arsam",
+   "cash": 3636035.7323008594
+  },
+  {
+   "min": 3960,
+   "act": "goSell:Sat · Süt",
+   "cash": 3636035.7323008594
+  },
+  {
+   "min": 3980,
+   "act": "nav:Arsam",
+   "cash": 3636035.7323008594
+  },
+  {
+   "min": 3980,
+   "act": "goSell:Sat · Süt",
+   "cash": 3636035.7323008594
+  },
+  {
+   "min": 3980,
+   "act": "nav:Arsam",
+   "cash": 3636035.7323008594
+  },
+  {
+   "min": 4020,
+   "act": "goSell:Sat · Süt",
+   "cash": 3949458.9439231697
+  },
+  {
+   "min": 4020,
+   "act": "nav:Arsam",
+   "cash": 3949458.9439231697
+  },
+  {
+   "min": 4020,
+   "act": "goSell:Sat · Süt",
+   "cash": 3949458.9439231697
+  },
+  {
+   "min": 4040,
+   "act": "nav:Arsam",
+   "cash": 3949458.9439231697
+  },
+  {
+   "min": 4040,
+   "act": "goSell:Sat · Süt",
+   "cash": 3949458.9439231697
+  },
+  {
+   "min": 4040,
+   "act": "nav:Arsam",
+   "cash": 3949458.9439231697
+  },
+  {
+   "min": 4060,
+   "act": "goSell:Sat · Süt",
+   "cash": 3933858.9439231697
+  },
+  {
+   "min": 4060,
+   "act": "nav:Arsam",
+   "cash": 3933858.9439231697
+  },
+  {
+   "min": 4060,
+   "act": "goSell:Sat · Süt",
+   "cash": 3933858.9439231697
+  },
+  {
+   "min": 4080,
+   "act": "nav:Arsam",
+   "cash": 3918258.9439231697
+  },
+  {
+   "min": 4080,
+   "act": "goSell:Sat · Süt",
+   "cash": 3918258.9439231697
+  },
+  {
+   "min": 4080,
+   "act": "nav:Arsam",
+   "cash": 3918258.9439231697
+  },
+  {
+   "min": 4100,
+   "act": "goSell:Sat · Süt",
+   "cash": 3918258.9439231697
+  },
+  {
+   "min": 4100,
+   "act": "nav:Arsam",
+   "cash": 3918258.9439231697
+  },
+  {
+   "min": 4100,
+   "act": "goSell:Sat · Süt",
+   "cash": 3918258.9439231697
+  },
+  {
+   "min": 4120,
+   "act": "nav:Arsam",
+   "cash": 3902658.9439231697
+  },
+  {
+   "min": 4120,
+   "act": "goSell:Sat · Süt",
+   "cash": 3902658.9439231697
+  },
+  {
+   "min": 4120,
+   "act": "nav:Arsam",
+   "cash": 3902658.9439231697
+  },
+  {
+   "min": 4140,
+   "act": "goSell:Sat · Süt",
+   "cash": 3887058.9439231697
+  },
+  {
+   "min": 4140,
+   "act": "nav:Arsam",
+   "cash": 3887058.9439231697
+  },
+  {
+   "min": 4140,
+   "act": "goSell:Sat · Süt",
+   "cash": 3887058.9439231697
+  },
+  {
+   "min": 4160,
+   "act": "nav:Arsam",
+   "cash": 3887058.9439231697
+  },
+  {
+   "min": 4160,
+   "act": "goSell:Sat · Süt",
+   "cash": 3887058.9439231697
+  },
+  {
+   "min": 4160,
+   "act": "nav:Arsam",
+   "cash": 3887058.9439231697
+  },
+  {
+   "min": 4180,
+   "act": "goSell:Sat · Süt",
+   "cash": 3871458.9439231697
+  },
+  {
+   "min": 4180,
+   "act": "nav:Arsam",
+   "cash": 3871458.9439231697
+  },
+  {
+   "min": 4180,
+   "act": "goSell:Sat · Süt",
+   "cash": 3871458.9439231697
+  },
+  {
+   "min": 4200,
+   "act": "nav:Arsam",
+   "cash": 3855858.9439231697
+  },
+  {
+   "min": 4200,
+   "act": "goSell:Sat · Süt",
+   "cash": 3855858.9439231697
+  },
+  {
+   "min": 4200,
+   "act": "nav:Arsam",
+   "cash": 3855858.9439231697
+  },
+  {
+   "min": 4220,
+   "act": "goSell:Sat · Süt",
+   "cash": 3855858.9439231697
+  },
+  {
+   "min": 4220,
+   "act": "nav:Arsam",
+   "cash": 3855858.9439231697
+  },
+  {
+   "min": 4220,
+   "act": "goSell:Sat · Süt",
+   "cash": 3855858.9439231697
+  },
+  {
+   "min": 4240,
+   "act": "nav:Arsam",
+   "cash": 3840258.9439231697
+  },
+  {
+   "min": 4240,
+   "act": "goSell:Sat · Süt",
+   "cash": 3840258.9439231697
+  },
+  {
+   "min": 4240,
+   "act": "nav:Arsam",
+   "cash": 3840258.9439231697
+  },
+  {
+   "min": 4260,
+   "act": "goSell:Sat · Süt",
+   "cash": 3824658.9439231697
+  },
+  {
+   "min": 4260,
+   "act": "nav:Arsam",
+   "cash": 3824658.9439231697
+  },
+  {
+   "min": 4260,
+   "act": "goSell:Sat · Süt",
+   "cash": 3824658.9439231697
+  },
+  {
+   "min": 4280,
+   "act": "nav:Arsam",
+   "cash": 3824658.9439231697
+  },
+  {
+   "min": 4280,
+   "act": "goSell:Sat · Süt",
+   "cash": 3824658.9439231697
+  },
+  {
+   "min": 4280,
+   "act": "nav:Arsam",
+   "cash": 3824658.9439231697
+  },
+  {
+   "min": 4300,
+   "act": "goSell:Sat · Süt",
+   "cash": 3809058.9439231697
+  },
+  {
+   "min": 4300,
+   "act": "nav:Arsam",
+   "cash": 3809058.9439231697
+  },
+  {
+   "min": 4300,
+   "act": "goSell:Sat · Süt",
+   "cash": 3809058.9439231697
+  }
+ ],
+ "probe": {
+  "ilk": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [
+    "Satışta"
+   ]
+  },
+  "plots": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "depo": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "market": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "sell": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "auction": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "company": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "crew": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "invest": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "bank": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "report": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "compete": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "news": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "club": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "genis": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": []
+  }
+ },
+ "nw": [
+  [
+   360,
+   2655568,
+   1578305
+  ],
+  [
+   720,
+   3196273,
+   2149995
+  ],
+  [
+   1080,
+   3388546,
+   2369506
+  ],
+  [
+   1440,
+   3717377,
+   2734073
+  ],
+  [
+   1800,
+   3886037,
+   2935747
+  ],
+  [
+   2160,
+   4059705,
+   3141869
+  ],
+  [
+   2520,
+   4203177,
+   3315120
+  ],
+  [
+   2880,
+   4339964,
+   3482729
+  ],
+  [
+   3240,
+   4482032,
+   3653248
+  ],
+  [
+   3600,
+   4623236,
+   3823236
+  ],
+  [
+   3960,
+   4769474,
+   3636036
+  ],
+  [
+   4320,
+   4900751,
+   3793459
+  ]
+ ],
+ "loadSec": 0.81,
+ "fps": {
+  "fps": 60.52141527193793,
+  "worst": 16.800000000000182
+ },
+ "state": {
+  "tut": 7,
+  "goals": [
+   "bina",
+   "satis",
+   "pazar",
+   "soz"
+  ],
+  "ach": [
+   "hasat",
+   "tezgah"
+  ],
+  "plots": 1,
+  "builds": [
+   "tarla"
+  ],
+  "deals": 1,
+  "income": 3986291.857260748
+ },
+ "start": 2500000,
+ "end": 4900750.781051854,
+ "saveOk": true
+}

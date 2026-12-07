@@ -17,12 +17,13 @@
     kumas: '#4d6fa8', celik: '#6f7f8e', ekmek: '#c07a33', peynir: '#d6a52c', giysi: '#4f9471', alet: '#7d6250',
     dukkan: '#c25b44', tarla: '#5e9640', maden: '#7b6a57', fabrika: '#4f6474',
   };
-  let gid = 0;
+  // Degrade kimliği simge türüne bağlı ve sabit: her çizimde artan sayaç HTML'i değiştirip kartları saniyede 4 kez
+  // yeniden kuruyordu (dokunuşlar kayboluyordu). Aynı kimlikli tanımlar aynı degradeyi taşıdığı için çakışma zararsız.
   function icon(k, size = 24, cls = '') {
     if (ASSET(k)) return `<img class="ic ${cls}" src="${ASSET(k)}" width="${size}" height="${size}" alt="">`;
     const g = GLYPH()[k], c = BADGE[k];
     if (!g || !c) return '';
-    const id = 'bg' + (++gid);
+    const id = 'bg-' + k;
     return `<svg class="ic gbadge ${cls}" viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lite(c, 0.18)}"/><stop offset="1" stop-color="${dark(c, 0.12)}"/></linearGradient></defs>`
       + `<rect x="2" y="2.5" width="60" height="60" rx="16" fill="${dark(c, 0.22)}"/><rect x="2" y="1" width="60" height="59.5" rx="16" fill="url(#${id})"/>`
       + `<rect x="5" y="3.5" width="54" height="22" rx="12" fill="#fff" opacity=".12"/>`
