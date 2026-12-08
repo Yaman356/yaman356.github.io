@@ -571,3 +571,25 @@ details.help[open] > summary::before { content: "×"; }
 .board tr.me .nwb i { background: var(--gold, var(--accent)); }
 .medal { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: 12px; font-weight: 700; color: #1b1408; }
 .medal.m1 { background: linear-gradient(#ffe08a, #d4a017); } .medal.m2 { background: linear-gradient(#f2f2f2, #a8adb3); } .medal.m3 { background: linear-gradient(#f0b58a, #b06a35); }
+/* Tur 4: olay kararı satırı */
+.evdec { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; padding: 10px; margin: 8px 0; border-radius: 12px; background: var(--soft); border-left: 4px solid var(--good); }
+.evdec.down { border-left-color: var(--bad); }
+.evdec > .btn, .evdec > button { margin-left: auto; }
+/* Tur 4: yatırım dağılımı, kredi ilerlemesi, gazete */
+.flow .fd { background: #5fb7a8; } .flow .fx { background: #6f9bd1; } .flow .fs { background: #8f7ad1; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 2px 0 6px; color: var(--muted); }
+.legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: 0; }
+.legend .fk { background: var(--gold, var(--accent)); } .legend .fd { background: #5fb7a8; } .legend .fx { background: #6f9bd1; } .legend .fs { background: #8f7ad1; } .legend .fe { background: var(--bad); }
+.loanbar { margin-top: 10px; }
+.newsday { font-size: 15px; margin: 14px 0 2px; color: var(--muted); letter-spacing: .02em; }
+.news { flex-direction: row; gap: 12px; align-items: flex-start; padding: 12px 12px 12px 10px; border-left: 4px solid var(--line); border-bottom: 1px solid var(--line); }
+.news .nic { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--soft); font-size: 20px; }
+.news h3 { margin: 0 0 2px; }
+.news.nk-odul { border-left-color: var(--gold, #d4a017); } .news.nk-sezon { border-left-color: #c9a0ff; } .news.nk-piyasa { border-left-color: var(--good); }
+.news.nk-banka { border-left-color: var(--bad); } .news.nk-olay { border-left-color: #6f9bd1; } .news.nk-isci { border-left-color: #d9822b; }
+.news.lead h3 { font-size: 20px; } .news.lead .nic { width: 46px; height: 46px; font-size: 24px; }
+/* Kullanım kolaylığı (Tur 4): telefonda başlık görseli ince şerit; ilk bakışta içerik ve düğme görünsün */
+@media (max-width: 899px) {
+  .hero img { height: 76px; object-position: 50% 50%; }
+  .hero .ribbon { transform: scale(.86); }
+}

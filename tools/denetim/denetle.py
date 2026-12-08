@@ -16,6 +16,24 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 GAME = (ROOT / 'demo' / 'index.html').as_uri()
 TABS = ['plots', 'depo', 'market', 'sell', 'auction', 'company', 'crew', 'invest', 'bank', 'report', 'compete', 'news', 'club']
 
+# Kullanım kolaylığı: ilk ekranda (kaydırmadan) ne görünüyor? Üst çubuk ile alt gezinme arasındaki alanda
+# okunması gereken kelime sayısı ve sekmeler dışında basılabilir bir eylem düğmesi var mı, ne kadar aşağıda.
+FOLD = r"""
+() => {
+  const hud = document.getElementById('hud'), nav = document.getElementById('nav');
+  const top = hud ? hud.getBoundingClientRect().bottom : 0, bot = nav ? nav.getBoundingClientRect().top : innerHeight;
+  const vis = el => { const cs = getComputedStyle(el); return cs.visibility !== 'hidden' && cs.display !== 'none' && +cs.opacity > 0.05; };
+  let words = 0;
+  const w = document.createTreeWalker(document.getElementById('main'), NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) { const t = w.currentNode, el = t.parentElement; if (!t.textContent.trim() || !el || !vis(el) || el.closest('details:not([open]) > :not(summary)')) continue;
+    const r = el.getBoundingClientRect(); if (r.bottom <= top || r.top >= bot || r.height === 0) continue; words += t.textContent.trim().split(/\s+/).length; }
+  const all = [...document.querySelectorAll('#main [data-a]')].filter(el => !/^(tab|nav|fold)$/.test(el.dataset.a) && vis(el)).map(el => el.getBoundingClientRect()).filter(r => r.height > 0);
+  const acts = all.filter(r => r.top >= top && r.bottom <= bot);
+  // Sayfada hiç eylem yoksa (ör. artırmada öndesin, bekliyorsun) aşağıda saklanan düğme de yoktur: eksik sayılmaz
+  return { words, action: acts.length > 0 || all.length === 0, firstAt: acts.length ? Math.round(Math.min(...acts.map(r => r.top)) - top) : null };
+}
+"""
+
 # Sayfada çalışan ölçümler: taşma, küçük yazı, örtülen düğmeler, küçük dokunma hedefleri, kırpılan yazı
 PROBE = r"""
 () => {
@@ -74,6 +92,8 @@ NEXT = r"""
   if (!el && s.tut === 4) el = pick('[data-a="sellList"]') || pick('[data-a="goSell"]');
   if (!el && s.tut === 5) el = pick('[data-a="dealAcc"]') || (ui.tab !== 'company' && pick('[data-a="nav"][data-v="company"]'));
   if (!el && s.tut === 6) el = pick('[data-a="tab"][data-v="auction"]') || (ui.tab !== 'market' && pick('[data-a="nav"][data-v="market"]'));
+  // Ana ekrandaki "Yapılacaklar" şeridi aynı işi yerinde sunuyorsa (ör. siparişi yolla) sekme değiştirme
+  if (!el && ui.tab === 'plots' && s.tut >= 7) el = pick('.todo [data-a="dealGive"]');
   if (!el && ui.tab !== 'company') el = q('[data-a="nav"][data-v="company"] .badge').length ? pick('[data-a="nav"][data-v="company"]') : null;
   // Şirket sekmesindeyken önce elindeki malı sözleşmeye yolla; yeni teklifi ancak açık sözleşme yoksa kabul et
   if (!el) el = pick('[data-a="dealGive"]');
@@ -139,7 +159,7 @@ def main():
             idle = 0
             page.evaluate('window.__tezgah.advance(20)'); minutes += 20
             if minutes % 360 == 0: M['nw'].append([minutes, round(page.evaluate('window.__tezgah.dbg.netWorth()')), round(page.evaluate('window.__tezgah.state.money'))])
-        st = page.evaluate('(() => { const s = window.__tezgah.state; return { tut: s.tut, goals: Object.keys(s.goalK || {}), ach: Object.keys(s.ach || {}), plots: s.plots.length, builds: s.plots.map(p => p.b && p.b.type), deals: s.deals && s.deals.done, income: s.totalIncome }; })()')
+        st = page.evaluate('(() => { const s = window.__tezgah.state; return { tut: s.tut, goals: Object.keys(s.goalK || {}), ach: Object.keys(s.ach || {}), plots: s.plots.length, builds: s.plots.map(p => p.b && p.b.type), deals: s.deals && s.deals.done, failed: s.deals && s.deals.failed, income: s.totalIncome }; })()')
         M['state'] = st; M['start'] = start; M['end'] = page.evaluate('window.__tezgah.dbg.netWorth()')
         # Her sekme: ekran görüntüsü ve ölçüm. Ekranda bildirim varken de ölçülür (bildirim düğme örtüyor mu)
         page.evaluate('window.__tezgah.state.tutOff = true')
@@ -147,7 +167,7 @@ def main():
             page.evaluate(f'window.__tezgah.dbg.A.tab({{v: "{k}"}}); window.__tezgah.advance(0); scrollTo(0, 0)')
             page.wait_for_timeout(150)
             snap(page, out, f'2{i:01d}-{k}' if i < 10 else f'3{i - 10}-{k}')
-            p1 = page.evaluate(PROBE)
+            p1 = page.evaluate(PROBE); M.setdefault('fold', {})[k] = page.evaluate(FOLD)
             page.evaluate('scrollTo(0, document.body.scrollHeight / 2)'); page.wait_for_timeout(80)
             p2 = page.evaluate(PROBE)
             page.evaluate("(() => { const el = document.getElementById('toast'); el.textContent = '🏅 Başarım: Örnek bildirim metni'; el.hidden = false; })()")
@@ -177,10 +197,20 @@ def write(out, M):
     tek = 10 - min(4, len(M['errors'])) - (1 if M['fps']['fps'] < 50 else 0) - (0.5 if M['fps']['worst'] > 100 else 0) - (0.5 if M['loadSec'] > 2 else 0) - (2 if not M['saveOk'] else 0) - 0.5 * len(M['probe'].get('tiklanamayan', []))
     # Teknik görsel (otomatik kısım): çakışma, küçük yazı, taşma, kırpılma, küçük dokunma hedefi
     tg = 10 - min(2.5, 0.4 * len(toast) + 0.4 * len(covered)) - min(2, 0.1 * len(small)) - min(1.5, 0.75 * len(overflow) + 0.25 * len(offs)) - min(1.5, 0.15 * len(clipped)) - min(1.5, 0.05 * len(tiny))
-    M['score'] = {'teknik': round(max(0, tek), 1), 'teknikGorsel': round(max(0, tg), 1)}
+    # Arayüz kullanım kolaylığı (otomatik kısım): ilk ekranda eylem, yazı yükü, ilk işlere kaç dokunuşta varılıyor, boşa gezinme
+    F = M.get('fold', {}); INFO = {'report', 'news', 'compete', 'club', 'bank'}  # bilgi ekranlarında ilk ekranda eylem şart değil
+    noAct = [k for k, v in F.items() if k not in INFO and not v['action']]
+    avgW = sum(v['words'] for v in F.values()) / max(1, len(F)); heavy = [k for k, v in F.items() if v['words'] > 90]
+    acts = [x['act'].split(':')[0] for x in M['log'] if 'fail' not in x]
+    tapTo = lambda names: next((i + 1 for i, a in enumerate(acts) if a in names), None)
+    tSale, tDeal = tapTo({'sellw', 'sellList', 'sellAll', 'quickList'}), tapTo({'dealAcc'})
+    navR = sum(a in ('nav', 'tab') for a in acts) / max(1, len(acts)); conf = sum(a == 'confirmOk' for a in acts)
+    ku = 10 - min(2, 0.5 * len(noAct)) - min(1.5, max(0, avgW - 60) / 30) - min(1, 0.25 * len(heavy))         - min(1.5, 0.25 * max(0, (tSale or 30) - 6)) - min(1, 0.1 * max(0, (tDeal or 40) - 12)) - min(1.5, max(0, navR - 0.3) * 5) - min(0.5, 0.1 * max(0, conf - 3))
+    M['kullanim'] = {'ilkEkranEylemsiz': noAct, 'ortKelime': round(avgW), 'yogunEkran': heavy, 'ilkSatisDokunus': tSale, 'ilkSozlesmeDokunus': tDeal, 'gezinmeOrani': round(navR, 2), 'onay': conf}
+    M['score'] = {'teknik': round(max(0, tek), 1), 'teknikGorsel': round(max(0, tg), 1), 'kullanim': round(max(0, ku), 1)}
     nw = M['nw']; neg = sum(1 for i in range(1, len(nw)) if nw[i][1] < nw[i - 1][1])
     L = [f"# Denetim ölçümleri\n",
-         f"Otomatik puan: **Teknik {M['score']['teknik']}**, **Teknik görsel (otomatik kısım) {M['score']['teknikGorsel']}**\n",
+         f"Otomatik puan: **Teknik {M['score']['teknik']}**, **Teknik görsel (otomatik kısım) {M['score']['teknikGorsel']}**, **Kullanım kolaylığı (otomatik kısım) {M['score']['kullanim']}**\n",
          '## Teknik', f"- Açılış {M['loadSec']} sn · {M['fps']['fps']:.0f} fps (en uzun kare {M['fps']['worst']:.0f} ms) · kayıt {'korunuyor' if M['saveOk'] else 'BOZUK'}",
          f"- Hatalar ({len(M['errors'])}): " + ('; '.join(M['errors'][:5]) or 'yok'),
          f"- Tıklanamayan önerilen düğme: {M['probe'].get('tiklanamayan', []) or 'yok'}",
@@ -191,6 +221,12 @@ def write(out, M):
          f"- Yatay taşma olan ekran: {overflow or 'yok'} · ekrandan taşan düğme: {len(offs)}",
          f"- Kırpılan yazı ({len(clipped)}): " + ', '.join(json.loads(x) for x in clipped[:8]),
          f"- 32 pikselden küçük dokunma hedefi ({len(tiny)}): " + ', '.join(json.loads(x)['t'] for x in tiny[:10]),
+         '## Arayüz kullanım kolaylığı', 
+         f"- İlk ekranda (kaydırmadan) eylem düğmesi olmayan ekran: {', '.join(M['kullanim']['ilkEkranEylemsiz']) or 'yok'}",
+         f"- İlk ekranda ortalama {M['kullanim']['ortKelime']} kelime · 90'dan fazla olan: {', '.join(M['kullanim']['yogunEkran']) or 'yok'}",
+         '- İlk ekran (kelime / ilk eylemin üst çubuğa uzaklığı px): ' + ' · '.join(f"{k} {v['words']}/{v['firstAt']}" for k, v in M.get('fold', {}).items()),
+         f"- Yeni oyuncu ilk satışa {M['kullanim']['ilkSatisDokunus']}. dokunuşta, ilk sözleşmeye {M['kullanim']['ilkSozlesmeDokunus']}. dokunuşta vardı",
+         f"- Dokunuşların %{M['kullanim']['gezinmeOrani'] * 100:.0f}'i sekme değiştirmek · onay penceresi {M['kullanim']['onay']} kez",
          '## Yeni oyuncu (oyunun önerdiği düğmelere basan bot)',
          f"- Net değer: {M['start']:,.0f} → {M['end']:,.0f} ({(M['end'] / M['start'] - 1) * 100:+.0f}%) · düşen 6 saatlik dilim {neg}/{max(1, len(nw) - 1)}",
          f"- Rehber adımı {M['state']['tut']} · tamamlanan hedef {len(M['state']['goals'])}: {', '.join(M['state']['goals'])} · başarım {len(M['state']['ach'])}",
