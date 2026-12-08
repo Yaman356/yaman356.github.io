@@ -666,8 +666,38 @@
     checkGoals();
   }
   // Rehber ve hedefler oyun duraklatılmışken de ilerler (render her çizimde çağırır)
+  // Günün işi: rehber bittikten sonra her gün küçük ve ödüllü bir iş. Oyuncunun o günkü durumuna göre seçilir;
+  // ölçüt, iş verildiği andaki sayaca göre artış olarak sayılır ve gün bitince iş yenilenir.
+  const DTASK = {
+    pazar: { t: () => 'Bugün pazarda 3 kez mal sat', v: () => cnt('Pazar') + cnt('Perakende'), n: () => 3, tab: 'sell' },
+    soz: { t: () => 'Bugün bir sözleşmeyi tamamla', v: () => (s.deals && s.deals.done) || 0, n: () => 1, tab: 'company', can: () => !!(s.deals && (s.deals.active.length || s.deals.offers.length)) },
+    ciro: { t: n => 'Bugün ' + fmt(n) + ' ciro yap', v: () => Object.entries(s.today.inc).filter(([k]) => k !== 'Hedef ödülü').reduce((a, x) => a + x[1], 0), n: () => Math.max(3e5, Math.round(Object.values(s.prev.inc).reduce((a, b) => a + b, 0) * 1.15 / 1e4) * 1e4), abs: true, tab: 'report' },
+    iki: { t: () => 'Bugün iki farklı ürün üret', v: () => prodsNow().size, n: () => 2, abs: true, tab: 'plots', can: () => s.plots.filter(p => p.b).length >= 2 },
+  };
+  const DQ_REP = 3;
+  function newDayTask(day) {
+    if (tutOn()) { s.dq = null; return; }
+    const ks = Object.keys(DTASK).filter(k => !DTASK[k].can || DTASK[k].can());
+    const k = ks[(day || dayNo()) % ks.length], d = DTASK[k], n = d.n();
+    s.dq = { k, n, base: d.abs ? 0 : d.v(), day: day || dayNo(), done: false };
+  }
+  const dqProg = q => clamp((DTASK[q.k].v() - q.base) / q.n, 0, 1);
+  function checkDayTask() {
+    if (tutOn()) return;
+    if (!s.dq || !DTASK[s.dq.k]) newDayTask();
+    const q = s.dq; if (q.done || dqProg(q) < 1) return;
+    // Ödül para değil güvenilirlik: nakit ödül denge testinde sezon sonu servetini %17–117 şişirdi (bileşik büyüme)
+    q.done = true; s.deals.rep = Math.min(100, s.deals.rep + DQ_REP); s.dqN = (s.dqN || 0) + 1;
+    news('Günün işi tamamlandı', DTASK[q.k].t(q.n) + '. Ödül: güvenilirlik +' + DQ_REP + ' (sözleşme teklifleri daha iyi fiyat verir). Yarın yeni bir iş var.', true);
+  }
+  function dayTaskCard() {
+    const q = s.dq; if (!q || !DTASK[q.k]) return '';
+    const f = dqProg(q), d = DTASK[q.k];
+    return `<div class="goal dq ${q.done ? 'ok' : ''}"><span class="small">Günün işi · ödül güvenilirlik +${DQ_REP}${s.dqN ? ' · bugüne dek ' + s.dqN + ' iş' : ''}</span><b>${q.done ? '✓ ' : ''}${d.t(q.n)}</b><div class="bar"><i style="width:${(f * 100).toFixed(0)}%"></i></div>${q.done ? '<span class="small muted">Tamam. Yarın yeni iş gelecek.</span>' : `<span class="small muted num">%${Math.round(f * 100)}</span>`}</div>`;
+  }
   function checkGoals() {
     checkTut();
+    checkDayTask();
     if (!s.goalK) { s.goalK = {}; if ((s.goals || []).some(Boolean)) for (const g of GOALS) if (g[2](s)) s.goalK[g[0]] = true; }  // eski kayıt: tutmuş hedefler ödülsüz sayılır
     for (let i = 0; i < GOALS.length; i++) if (!goalDone(i) && GOALS[i][2](s)) {
       s.goalK[GOALS[i][0]] = true; reward(GOALS[i][3]);
@@ -704,6 +734,8 @@
 
   function daily(day) {
     s.nwDay = netWorth(); s.invDay = 0;
+    s.nwH = (s.nwH || []).concat([s.nwDay]).slice(-14);
+    newDayTask(day);
     if (s.t >= FREE_UNTIL) for (const pl of s.plots) { const tx = dailyTax(pl); if (tx > 0) exp('Vergi', tx); }
     { const T = s.today, sum = o => Object.values(o).reduce((a, b) => a + b, 0), inv = ['İnşaat', 'Makine', 'Arsa'].reduce((a, k) => a + (T.exp[k] || 0), 0); s.bestDay = Math.max(s.bestDay || 0, sum(T.inc) - sum(T.exp) + inv - (T.inc['Arsa satışı'] || 0)); }
     s.prev = s.today; s.today = emptyStats();
@@ -1105,6 +1137,9 @@
     // Elde malı olan sözleşme en önce: yoksa malı toptancıya satıp sözleşmeyi cezaya düşürmek kolaydı
     for (const x of (s.deals.active || [])) { const n = Math.min(haveAll(x.p), x.qty - x.got); if (n > 0) list.unshift([x.p, 'Sipariş: ' + x.from, qtyTxt(x.p, n) + ' ' + P[x.p].n.toLocaleLowerCase('tr-TR') + ' hazır · ' + x.got + '/' + x.qty, 'Yolla', 'dealGive', { id: x.id }, 'warn']); }
     if (g.length && gv >= 1000) list.unshift([g[0].p, 'Hazır mal ≈ ' + fmt(gv), g.length > 1 ? g.length + ' kalem, kira düşülmüş' : qtyTxt(g[0].p, g[0].q) + ' ' + P[g[0].p].n.toLocaleLowerCase('tr-TR') + ', kira düşülmüş', 'Hepsini sat', 'sellAll', {}, s.plots.some(pl => pl.fullNote) ? 'warn' : '']);
+    // Orta oyun köprüsü: bütün arsalar doluysa ve kasa yeni arsa + bina kaldırıyorsa artırmaya yönlendir (denetim: bot 5 gün tek tarlada kaldı)
+    if (!tutOn() && s.plots.every(pl => pl.b || pl.part) && !s.auctions.some(a => a.bidder === 'me')) { const av = s.auctions.filter(a => !a.plot && a.bidder !== 'me' && Math.max(a.start, a.bid * 1.05) + B.tarla.cost <= s.money).sort((x, y) => Math.max(x.start, x.bid) - Math.max(y.start, y.bid))[0];
+      if (av) list.push(['', 'Yeni arsa al', R[av.region].n + ' · teklif ' + fmt(Math.ceil(Math.max(av.start, av.bid * 1.05))), 'Artırmaya bak', 'tab', { v: 'auction' }, '']); }
     if (!list.length) return `<div class="todo empty"><span class="small muted">Her şey yolunda; üretim sürüyor.</span></div>`;
     return `<div class="todo" role="list" aria-label="Şimdi yapılacaklar">${list.map(([k, t, sub, bl, a, d, cls]) => `<div class="tdi ${cls}" role="listitem"><span class="tdic">${k ? ic(k, 30) : '<b>+</b>'}</span><span class="tdt"><b>${esc(t)}</b><small>${esc(sub)}</small></span><button type="button" class="btn ${cls === 'warn' ? 'warnbtn' : ''}" data-a="${a}" ${dataAttrs(d)}>${bl}</button></div>`).join('')}</div>`;
   }
@@ -1317,6 +1352,7 @@
     if (worldOk()) { out.push(['world', worldMap()]); out.push(['todo', todoStrip()]); }
     if (worldOk() && wide() && plot(ui.open)) out.push(['qp', quickPanel(plot(ui.open))]);
     if (!tutOn()) out.push(['goal', next < 0 ? `<div class="goal"><span class="small">Sıradaki unvan</span><b>${RANKS[rankNow() + 1] ? RANKS[rankNow() + 1].n + ' ol: net değer ' + fmt(RANKS[rankNow() + 1].at) : 'En üst unvandasın. Büyümeye devam et'}</b></div>` : `<div class="goal"><span class="small">Sıradaki hedef ${next + 1}/${GOALS.length} · ödül ${fmt(GOALS[next][3])}</span><b>${goalText(next)}</b>${goalBar(next)}</div>`]);
+    if (!tutOn() && s.dq) out.push(['dq', dayTaskCard()]);
     if (!tutOn()) out.push(['gundem', gundemCard()]);
     const hint = '<p class="muted small maphint">Haritada bir binaya dokununca kartına gidersin. Ünlem işareti, binanın ilgilenilmesi gereken bir durumu olduğunu gösterir.</p>';
     // PixiJS haritası kendi tuvallerini yönetir; buradaki kutu sabit kalır ve render() içinde doldurulur
@@ -1390,12 +1426,25 @@
     return out;
   }
 
+  // Günlük net değer eğrisi: alanı dolu, son değer noktalı; gün sayısı az ise çizilmez
+  function nwChart(h) {
+    if (h.length < 2) return '<p class="muted small">Net değer grafiği ikinci günden itibaren çizilir.</p>';
+    const W = 300, H = 70, lo = Math.min(...h) * 0.97, hi = Math.max(...h) * 1.01, r = hi - lo || 1;
+    const xy = h.map((v, i) => [(i / (h.length - 1) * (W - 8) + 4).toFixed(1), (H - 4 - (v - lo) / r * (H - 10)).toFixed(1)]);
+    const line = xy.map(p => p.join(',')).join(' '), last = xy[xy.length - 1], up = h[h.length - 1] >= h[0];
+    return `<svg class="nwc ${up ? 'up' : 'down'}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Son ${h.length - 1} günde net değer ${up ? 'arttı' : 'azaldı'}"><polygon points="4,${H} ${line} ${last[0]},${H}" class="ar"/><polyline points="${line}" class="ln"/><circle cx="${last[0]}" cy="${last[1]}" r="3.5" class="pt"/></svg><div class="row small muted"><span>${h.length - 1} gün önce ${fmt(h[0])}</span><span>şimdi</span></div>`;
+  }
   function viewReport() {
     const out = [];
-    const tbl = (st, title) => { const i = Object.entries(st.inc), e = Object.entries(st.exp); const ti = i.reduce((a, x) => a + x[1], 0), te = e.reduce((a, x) => a + x[1], 0); return `<div class="card"><h3>${title}</h3><table class="t">${i.map(([k, v]) => `<tr><td>${k}</td><td class="up">${fmt(v)}</td></tr>`).join('')}${e.map(([k, v]) => `<tr><td>${k}</td><td class="down">${fmt(-v)}</td></tr>`).join('')}<tr><th>Net</th><th>${fmt(ti - te)}</th></tr></table></div>`; };
-    out.push(['nw', `<div class="card"><div class="row"><span>Net değer</span><b class="num">${fmt(netWorth())}</b></div><div class="row"><span>Kasa</span><span class="num">${fmt(s.money)}</span></div><div class="row"><span>Arsa değeri</span><span class="num">${fmt(landValue())}</span></div>${s.t < FREE_UNTIL ? '<p class="muted small">İlk iki gün kira ve vergi alınmıyor.</p>' : ''}</div>`]);
+    const tbl = (st, title) => { const i = Object.entries(st.inc).sort((a, b) => b[1] - a[1]), e = Object.entries(st.exp).sort((a, b) => b[1] - a[1]); const ti = i.reduce((a, x) => a + x[1], 0), te = e.reduce((a, x) => a + x[1], 0), mx = Math.max(ti, te, 1);
+      // Gelir ve gider oranı tek şeritte; her satırın yanında payı kadar çubuk (yazı yığını yerine bir bakışta okunur)
+      const strip = ti + te > 0 ? `<div class="flow" aria-hidden="true"><i class="fi" style="flex:${ti}"></i><i class="fe" style="flex:${te}"></i></div><div class="row small"><span class="up">Gelir ${fmt(ti)}</span><span class="down">Gider ${fmt(te)}</span></div>` : '<p class="muted small">Henüz hareket yok.</p>';
+      const rowF = (k, v, c) => `<tr><td>${k}<span class="vb ${c}" style="width:${(v / mx * 100).toFixed(1)}%"></span></td><td class="${c === 'fi' ? 'up' : 'down'}">${fmt(c === 'fi' ? v : -v)}</td></tr>`;
+      return `<div class="card"><div class="row head"><h3>${title}</h3><b class="num ${ti - te >= 0 ? 'up' : 'down'}">${ti - te >= 0 ? '+' : '−'}${fmt(Math.abs(ti - te))}</b></div>${strip}<table class="t flowt">${i.map(([k, v]) => rowF(k, v, 'fi')).join('')}${e.map(([k, v]) => rowF(k, v, 'fe')).join('')}</table></div>`; };
+    const nwH = (s.nwH || []).concat([netWorth()]), lv = landValue();
+    out.push(['nw', `<div class="card"><div class="row"><span>Net değer</span><b class="num">${fmt(netWorth())}</b></div>${nwChart(nwH)}${lv > 0 ? `<div class="flow" aria-hidden="true"><i class="fk" style="flex:${Math.max(0, s.money)}"></i><i class="fl" style="flex:${lv}"></i></div>` : ''}<div class="row"><span>Kasa</span><span class="num">${fmt(s.money)}</span></div><div class="row"><span>Arsa değeri</span><span class="num">${fmt(landValue())}</span></div>${s.t < FREE_UNTIL ? '<p class="muted small">İlk iki gün kira ve vergi alınmıyor.</p>' : ''}</div>`]);
     out.push(['td', tbl(s.today, 'Bugün')]); out.push(['pv', tbl(s.prev, 'Dün')]);
-    out.push(['pr', '<div class="card"><h3>Fiyatlar</h3><div class="scroll"><table class="t prices">' + PK.map(k => `<tr><td>${P[k].n}</td><td>${fmt1(price(k))}</td><td>${trend(k)}</td><td>${spark(k)}</td></tr>`).join('') + '</table></div></div>']);
+    out.push(['pr', '<div class="card"><h3>Fiyatlar</h3><div class="scroll"><table class="t prices">' + PK.map(k => `<tr><td><span class="named">${ic(k, 22)}${P[k].n}</span></td><td>${fmt1(price(k))}</td><td>${trend(k)}</td><td>${spark(k)}</td></tr>`).join('') + '</table></div></div>']);
     out.push(['rk', '<div class="card"><h3>Servet basamakları</h3><p class="muted small">Net değerin her eşiği geçtiğinde unvanın kalıcı olarak yükselir ve bir ayrıcalık açılır. Oyunun sonu yok; unvanın diğer oyunculara görünür.</p>' + RANKS.map((r, i) => `<div class="row"><span class="${i <= rankNow() ? 'done' : ''}"><b>${r.n}</b><br><span class="small muted">${r.perk}</span></span><span class="num small ${i <= rankNow() ? 'muted' : ''}">${i <= rankNow() ? '✓ ' : ''}${fmt(r.at)}</span></div>`).join('') + '</div>']);
     out.push(['gl', '<div class="card"><h3>Hedefler</h3>' + GOALS.map((g, i) => `<div class="row"><span class="${goalDone(i) ? 'done' : ''}">${goalText(i)}</span><span class="num small ${goalDone(i) ? 'muted' : ''}">${goalDone(i) ? '✓ ' : ''}${fmt(g[3])}</span></div>`).join('') + '</div>']);
     out.push(['credit', '<p class="muted small">Bina, harita ve ürün görselleri bu oyun için üretildi. Bina türü rozetleri: game-icons.net (Lorc, Delapouite ve katkıda bulunanlar), CC BY 3.0. Harita çizimi: PixiJS (MIT).</p>']);
@@ -1590,13 +1639,16 @@
     news('Sezon ' + badge.season + ' bitti: ' + place + '. oldun', (place <= 3 ? MEDAL[place - 1] + ' rozet kazandın. ' : '') + 'Net değerin ' + fmt(nw) + ', unvanın ' + badge.rank + ' idi. Yeni sezonda paran, arsaların ve binaların sıfırlanır; herkes ' + fmt(START_MONEY) + ' ile başlar. Rozetlerin, holding üyeliğin ve kooperatifin (ayrıcalıklarıyla birlikte) yeni sezona taşınır.', true);
   }
 
+  // Sıralamada şirket adından sabit renkli baş harf rozeti (görsel yok, ad değişmedikçe rengi aynı kalır)
+  const avHue = n => [...String(n)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
+  const avIni = n => String(n).split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toLocaleUpperCase('tr-TR')).join('');
   function viewCompete() {
     ensureComp();
     const c = s.comp, out = [], b = board(), myPlace = b.findIndex(x => x.me) + 1, left = SEASON_DAYS - seasonDay() + 1;
     const got = ACH.filter(a => s.ach && s.ach[a[0]]).length;
     out.push(['ach', `<div class="card"><div class="row head"><h3>Başarımlar <span class="tag ${got ? 'own' : ''}">${got} / ${ACH.length}</span></h3>${btn(ui.fold && ui.fold.ach ? 'Yalnız kazandıklarım' : 'Tümü', 'fold', { k: 'ach' }, 'ghost')}</div>${!got && !(ui.fold && ui.fold.ach) ? '<p class="muted small">Henüz rozetin yok. İlk partini üretince ilkini kazanırsın.</p>' : ''}<div class="achs">${ACH.filter(a => (ui.fold && ui.fold.ach) || (s.ach && s.ach[a[0]])).map(([k, n, d]) => `<div class="ach ${s.ach && s.ach[k] ? 'on' : ''}"><b>${s.ach && s.ach[k] ? '🏅' : '○'} ${n}</b><small>${typeof d === 'function' ? d() : d}</small></div>`).join('')}</div></div>`]);
-    out.push(['ss', `<div class="card"><div class="row head"><h3>Sezon ${c.season}</h3><span class="tag own">${myPlace}. / ${b.length}</span></div><p class="muted small">${left} oyun günü kaldı. Sezon sonunda net değere göre sıralanır; ilk üçe altın, gümüş ve bronz rozet verilir. Sonra para, arsa ve binalar sıfırlanır, herkes ${fmt(START_MONEY)} ile başlar. Rozetler, holding üyeliği ve kooperatif (ayrıcalıklarıyla) yeni sezona taşınır.</p><div class="bar"><i style="width:${(Math.min(1, seasonDay() / SEASON_DAYS) * 100).toFixed(1)}%"></i></div>
-      <table class="t board">${b.map((x, i) => `<tr class="${x.me ? 'me' : ''}"><td class="num">${i + 1}</td><td>${esc(x.n)}${x.h ? ` <span class="small muted">${HOLDINGS.find(h => h.id === x.h).n}</span>` : ''}</td><td class="num">${fmt(x.nw)}</td></tr>`).join('')}</table></div>`]);
+    out.push(['ss', `<div class="card"><div class="row head"><h3>Sezon ${c.season}</h3><span class="tag own">${myPlace}. sıradasın / ${b.length}</span></div><p class="small"><b>${left} oyun günü kaldı.</b></p><details class="help"><summary>Sezon nasıl biter?</summary><p class="muted small">Sezon sonunda net değere göre sıralanır; ilk üçe altın, gümüş ve bronz rozet verilir. Sonra para, arsa ve binalar sıfırlanır, herkes ${fmt(START_MONEY)} ile başlar. Rozetler, holding üyeliği ve kooperatif (ayrıcalıklarıyla) yeni sezona taşınır.</p></details><div class="bar"><i style="width:${(Math.min(1, seasonDay() / SEASON_DAYS) * 100).toFixed(1)}%"></i></div>
+      <table class="t board">${b.map((x, i) => `<tr class="${x.me ? 'me' : ''}"><td class="num">${i < 3 ? `<span class="medal m${i + 1}">${i + 1}</span>` : i + 1}</td><td><span class="who"><span class="av" style="--h:${avHue(x.n)}">${x.me ? 'Sen' : esc(avIni(x.n))}</span><span class="grow">${esc(x.n)}${x.h ? ` <span class="small muted">${HOLDINGS.find(h => h.id === x.h).n}</span>` : ''}<span class="nwb"><i style="width:${(x.nw / Math.max(1, b[0].nw) * 100).toFixed(1)}%"></i></span></span></span></td><td class="num">${fmt(x.nw)}</td></tr>`).join('')}</table></div>`]);
     // Haftalık görevler
     const w = c.week, dl = Math.max(0, Math.ceil((w.end - s.t) / 1440));
     out.push(['wq', `<div class="card"><div class="row head"><h3>Haftalık görevler</h3><span class="small muted">${dl} gün kaldı</span></div><p class="muted small">Her görev ${fmt(w.reward)}; üçü de bitince zincir ödülü ${fmt(w.reward * 2)}.</p>${w.q.map(q => { const f = questProgress(q); return `<div class="quest"><div class="row small"><span class="${q.done ? 'done' : ''}">${esc(q.t)}</span><span class="num muted">${q.done ? '✓' : '%' + Math.floor(f * 100)}</span></div><div class="bar"><i style="width:${(f * 100).toFixed(1)}%"></i></div></div>`; }).join('')}${w.chain ? '<p class="small up">Zincir tamamlandı.</p>' : ''}</div>`]);
@@ -1881,21 +1933,21 @@
     const out = [], D = s.deals;
     if (tutOn()) { const m = myProds().find(p => !Object.keys(P[p].in).length); if (m && !D.offers.some(o => o.p === m) && !D.active.some(x => x.p === m)) { const o = genOffer(m); D.offers.pop(); D.offers.unshift(o); } }  // rehberin istediği teklif en üstte: yeni oyuncu ilk gördüğünü kabul ediyor
     // Sözleşmeler
-    let h = `<div class="card"><div class="row head"><h3>Sözleşmeler</h3><span class="tag ${D.rep >= 60 ? 'own' : ''}">güvenilirlik ${Math.round(D.rep)}</span></div><p class="muted small">Şirketler sabit fiyatlı sipariş verir ve piyasanın üstünde öder. Süresinde teslim etmediğin kısmın bedelinin %${DEAL_PEN * 100}’i kadar ceza ödersin. Güvenilirliğin arttıkça teklif fiyatları yükselir. Mal depona gelince “Ürünü yolla” ile sen gönderirsin; taşıma ücreti senden.</p>`;
+    let h = `<div class="card"><div class="row head"><h3>Sözleşmeler</h3><span class="tag ${D.rep >= 60 ? 'own' : ''}">güvenilirlik ${Math.round(D.rep)}</span></div><details class="help"><summary>Sözleşme nasıl çalışır?</summary><p class="muted small">Şirketler sabit fiyatlı sipariş verir ve piyasanın üstünde öder. Süresinde teslim etmediğin kısmın bedelinin %${DEAL_PEN * 100}’i kadar ceza ödersin. Güvenilirliğin arttıkça teklif fiyatları yükselir. Mal depona gelince “Ürünü yolla” ile sen gönderirsin; taşıma ücreti senden.</p></details>`;
     for (const x of D.active) {
       const f = x.got / x.qty;
-      h += `<div class="item"><div class="row"><span><b>${esc(x.from)}</b> · ${P[x.p].n} ${qtyTxt(x.p, x.qty)}<br><span class="small muted">${ek(R[x.region].n, 'e')} teslim · birimi ${fmt1(x.unit)} / ${P[x.p].u} · toplam ${fmt(x.qty * x.unit)} · <span class="${x.due - s.t < 1440 ? 'warn' : ''}">kalan ${dleft(x.due)}</span></span></span><span class="num small">${x.got}/${x.qty}</span></div><div class="bar"><i style="width:${(f * 100).toFixed(1)}%"></i></div>
+      h += `<div class="item deal"><div class="row"><span class="dico">${ic(x.p, 34)}</span><span class="grow"><b>${esc(x.from)}</b> · ${P[x.p].n} ${qtyTxt(x.p, x.qty)}<br><span class="small muted">${ek(R[x.region].n, 'e')} teslim · birimi ${fmt1(x.unit)} / ${P[x.p].u} · toplam ${fmt(x.qty * x.unit)} · <span class="${x.due - s.t < 1440 ? 'warn' : ''}">kalan ${dleft(x.due)}</span></span></span><span class="num small">${x.got}/${x.qty}</span></div><div class="bar"><i style="width:${(f * 100).toFixed(1)}%"></i></div>
         <div class="row wrap small">${haveAll(x.p) > 0 ? btn('Ürünü yolla · ' + qtyTxt(x.p, Math.min(haveAll(x.p), x.qty - x.got)), 'dealGive', { id: x.id }) : `<span class="muted">Depolarında ${P[x.p].n.toLocaleLowerCase('tr-TR')} yok; üret ya da Piyasa › Al’dan al.</span>`}</div><p class="small muted">${dealPlanTxt(x)}</p></div>`;
     }
     h += `<h3 class="small">Teklifler ${D.active.length >= DEAL_MAX ? '<span class="muted">· en fazla ' + DEAL_MAX + ' sözleşme yürütebilirsin</span>' : ''}</h3>`;
     // Ürettiğin ya da deposunda olan malın teklifleri önce ve etiketli: yeni oyuncu yapamayacağı siparişi kabul edip ceza ödüyordu
     const mine = new Set(myProds()), canDo = o => mine.has(o.p) || haveAll(o.p) > 0;
-    h += [...D.offers].sort((a, c) => canDo(c) - canDo(a)).map(o => `<div class="row"><span>${canDo(o) ? '<span class="tag own">Senin ürünün</span> ' : ''}<b>${esc(o.from)}</b> · ${P[o.p].n} ${qtyTxt(o.p, o.qty)} · ${o.days} günde<br><span class="small muted">${ek(R[o.region].n, 'e')} teslim · birimi ${fmt1(o.unit)} / ${P[o.p].u} (piyasa ${fmt1(price(o.p))}, <span class="up">+%${Math.round((o.unit / price(o.p) - 1) * 100)}</span>) · toplam ${fmt(o.qty * o.unit)}<br>${dealPlanTxt(o)}</span></span>${D.active.length < DEAL_MAX ? btn('Kabul et', 'dealAcc', { id: o.id }) : ''}</div>`).join('');
+    h += [...D.offers].sort((a, c) => canDo(c) - canDo(a)).map(o => `<div class="row offer ${canDo(o) ? 'mine' : ''}"><span class="dico">${ic(o.p, 34)}</span><span class="grow">${canDo(o) ? '<span class="tag own">Senin ürünün</span> ' : ''}<b>${esc(o.from)}</b> · ${P[o.p].n} ${qtyTxt(o.p, o.qty)} · ${o.days} günde<br><span class="small muted">${ek(R[o.region].n, 'e')} teslim · birimi ${fmt1(o.unit)} / ${P[o.p].u} (piyasa ${fmt1(price(o.p))}, <span class="up">+%${Math.round((o.unit / price(o.p) - 1) * 100)}</span>) · toplam ${fmt(o.qty * o.unit)}<br>${dealPlanTxt(o)}</span></span>${D.active.length < DEAL_MAX ? btn('Kabul et', 'dealAcc', { id: o.id }) : ''}</div>`).join('');
     h += `<p class="muted small">Teklifler her gün yenilenir. Tamamlanan ${D.done} · cezalı ${D.failed}</p></div>`;
     out.push(['deals', h]);
     // Banka kredisi
     const lim = loanLimit(), r = loanRate(), amt = Math.min(ui.loanTL, lim);
-    let b = `<div class="card"><h3>Banka kredisi</h3><p class="muted small">Arsaların ve binaların teminat sayılır: limit ${fmt(LOAN_BASE)} + teminatın %${LTV * 100}’ı. Yıllık faiz %${Math.round(r * 100)} (unvan ve kredi kooperatifi indirir). Taksit her oyun günü (bir hafta) kasadan alınır. Üç taksit üst üste ödenmezse banka en değerli arsana el koyar.</p>
+    let b = `<div class="card"><h3>Banka kredisi</h3><details class="help"><summary>Kredi nasıl çalışır?</summary><p class="muted small">Arsaların ve binaların teminat sayılır: limit ${fmt(LOAN_BASE)} + teminatın %${LTV * 100}’ı. Yıllık faiz %${Math.round(r * 100)} (unvan ve kredi kooperatifi indirir). Taksit her oyun günü (bir hafta) kasadan alınır. Üç taksit üst üste ödenmezse banka en değerli arsana el koyar.</p></details>
       <div class="row"><span>Kullanılabilir limit</span><b class="num">${fmt(lim)}</b></div><div class="row"><span>Kalan kredi borcu</span><span class="num">${fmt(loanDebt())}</span></div>
       <div class="row wrap small"><label for="loanAmt">Tutar (${sym()})</label><input id="loanAmt" class="price" inputmode="decimal" data-c="loanAmt" value="${+disp(ui.loanTL).toFixed(s.cur === 'TRY' ? 0 : 2)}"></div>`;
     b += amt >= 1e5 ? LOAN_TERMS.map(n => { const i = installment(amt, n, r / 52); return `<div class="row small"><span>${fmt(amt)} · ${n} hafta vade<br><span class="muted">taksit ${fmt(i)}/gün · toplam faiz ${fmt(i * n - amt)}</span></span>${btn('Kredi çek', 'loanTake', { v: n })}</div>`; }).join('') : '<p class="small warn">Limitin şu an kredi için yetersiz.</p>';

@@ -1,0 +1,4324 @@
+{
+ "errors": [],
+ "log": [
+  {
+   "min": 0,
+   "act": "wopen:Bina kur",
+   "cash": 2500000
+  },
+  {
+   "min": 0,
+   "act": "build:Tarla ₺1,6 mn ≈ ₺664.002/gün",
+   "cash": 1100000
+  },
+  {
+   "min": 0,
+   "act": "recipePick:Süt her 30 dk · günde ~72.000 L",
+   "cash": 1100000
+  },
+  {
+   "min": 20,
+   "act": "lineGo:Üretime başla",
+   "cash": 1100000
+  },
+  {
+   "min": 60,
+   "act": "goSell:Sat · Süt",
+   "cash": 1068800
+  },
+  {
+   "min": 60,
+   "act": "sellList:Pazara koy",
+   "cash": 1068800
+  },
+  {
+   "min": 80,
+   "act": "nav:Şirket",
+   "cash": 1678242.3680000007
+  },
+  {
+   "min": 80,
+   "act": "dealAcc:Kabul et",
+   "cash": 1678242.3680000007
+  },
+  {
+   "min": 80,
+   "act": "nav:Piyasa",
+   "cash": 1678242.3680000007
+  },
+  {
+   "min": 100,
+   "act": "tab:Arsa artırması",
+   "cash": 1674445.3280000011
+  },
+  {
+   "min": 100,
+   "act": "nav:Şirket 1",
+   "cash": 1674445.3280000011
+  },
+  {
+   "min": 100,
+   "act": "dealGive:Ürünü yolla · 1.500 L",
+   "cash": 1712828.8280000011
+  },
+  {
+   "min": 120,
+   "act": "dealGive:Ürünü yolla · 1.500 L",
+   "cash": 1747415.2880000016
+  },
+  {
+   "min": 120,
+   "act": "nav:Arsam",
+   "cash": 1747415.2880000016
+  },
+  {
+   "min": 160,
+   "act": "goSell:Sat · Süt",
+   "cash": 1734175.8800000018
+  },
+  {
+   "min": 160,
+   "act": "nav:Şirket 1",
+   "cash": 1734175.8800000018
+  },
+  {
+   "min": 160,
+   "act": "dealGive:Ürünü yolla · 1.500 L",
+   "cash": 1772559.3800000018
+  },
+  {
+   "min": 180,
+   "act": "dealGive:Ürünü yolla · 1.500 L",
+   "cash": 1795342.8800000018
+  },
+  {
+   "min": 180,
+   "act": "nav:Arsam",
+   "cash": 1795342.8800000018
+  },
+  {
+   "min": 220,
+   "act": "goSell:Sat · Süt",
+   "cash": 1779742.8800000018
+  },
+  {
+   "min": 220,
+   "act": "nav:Şirket 1",
+   "cash": 1779742.8800000018
+  },
+  {
+   "min": 220,
+   "act": "dealGive:Ürünü yolla · 1.500 L",
+   "cash": 1818126.3800000018
+  },
+  {
+   "min": 240,
+   "act": "dealGive:Ürünü yolla · 1.500 L",
+   "cash": 1840909.8800000018
+  },
+  {
+   "min": 240,
+   "act": "nav:Arsam",
+   "cash": 1840909.8800000018
+  },
+  {
+   "min": 280,
+   "act": "goSell:Sat · Süt",
+   "cash": 1825309.8800000018
+  },
+  {
+   "min": 280,
+   "act": "nav:Şirket 1",
+   "cash": 1825309.8800000018
+  },
+  {
+   "min": 280,
+   "act": "dealGive:Ürünü yolla · 1.500 L",
+   "cash": 1863693.3800000018
+  },
+  {
+   "min": 300,
+   "act": "dealGive:Ürünü yolla · 1.500 L",
+   "cash": 2186476.8800000018
+  },
+  {
+   "min": 300,
+   "act": "dealAcc:Kabul et",
+   "cash": 2186476.8800000018
+  },
+  {
+   "min": 300,
+   "act": "confirmOk:Yine de kabul et",
+   "cash": 2186476.8800000018
+  },
+  {
+   "min": 320,
+   "act": "nav:Arsam",
+   "cash": 2186476.8800000018
+  },
+  {
+   "min": 340,
+   "act": "goSell:Sat · Süt",
+   "cash": 2170876.8800000018
+  },
+  {
+   "min": 340,
+   "act": "sellList:Pazara koy",
+   "cash": 2170876.8800000018
+  },
+  {
+   "min": 340,
+   "act": "nav:Arsalara git",
+   "cash": 2170876.8800000018
+  },
+  {
+   "min": 360,
+   "act": "goSell:Sat · Süt",
+   "cash": 2164798.7880000016
+  },
+  {
+   "min": 360,
+   "act": "sellList:Pazara koy",
+   "cash": 2164798.7880000016
+  },
+  {
+   "min": 360,
+   "act": "nav:Arsalara git",
+   "cash": 2164798.7880000016
+  },
+  {
+   "min": 400,
+   "act": "goSell:Sat · Süt",
+   "cash": 2173000.648
+  },
+  {
+   "min": 400,
+   "act": "sellList:Pazara koy",
+   "cash": 2173000.648
+  },
+  {
+   "min": 400,
+   "act": "nav:Arsalara git",
+   "cash": 2173000.648
+  },
+  {
+   "min": 420,
+   "act": "goSell:Sat · Süt",
+   "cash": 2169217.6729999995
+  },
+  {
+   "min": 420,
+   "act": "sellList:Pazara koy",
+   "cash": 2169217.6729999995
+  },
+  {
+   "min": 420,
+   "act": "nav:Arsalara git",
+   "cash": 2169217.6729999995
+  },
+  {
+   "min": 460,
+   "act": "goSell:Sat · Süt",
+   "cash": 2177247.8429999994
+  },
+  {
+   "min": 460,
+   "act": "sellList:Pazara koy",
+   "cash": 2177247.8429999994
+  },
+  {
+   "min": 460,
+   "act": "nav:Arsalara git",
+   "cash": 2177247.8429999994
+  },
+  {
+   "min": 480,
+   "act": "goSell:Sat · Süt",
+   "cash": 2173462.9279999994
+  },
+  {
+   "min": 480,
+   "act": "sellList:Pazara koy",
+   "cash": 2173462.9279999994
+  },
+  {
+   "min": 480,
+   "act": "nav:Arsalara git",
+   "cash": 2173462.9279999994
+  },
+  {
+   "min": 520,
+   "act": "goSell:Sat · Süt",
+   "cash": 2183865.523999998
+  },
+  {
+   "min": 520,
+   "act": "sellList:Pazara koy",
+   "cash": 2183865.523999998
+  },
+  {
+   "min": 520,
+   "act": "nav:Arsalara git",
+   "cash": 2183865.523999998
+  },
+  {
+   "min": 540,
+   "act": "goSell:Sat · Süt",
+   "cash": 2180108.253999997
+  },
+  {
+   "min": 540,
+   "act": "sellList:Pazara koy",
+   "cash": 2180108.253999997
+  },
+  {
+   "min": 540,
+   "act": "nav:Arsalara git",
+   "cash": 2180108.253999997
+  },
+  {
+   "min": 580,
+   "act": "goSell:Sat · Süt",
+   "cash": 2188194.0049999957
+  },
+  {
+   "min": 580,
+   "act": "sellList:Pazara koy",
+   "cash": 2188194.0049999957
+  },
+  {
+   "min": 580,
+   "act": "nav:Arsalara git",
+   "cash": 2188194.0049999957
+  },
+  {
+   "min": 600,
+   "act": "goSell:Sat · Süt",
+   "cash": 2184438.1899999967
+  },
+  {
+   "min": 600,
+   "act": "sellList:Pazara koy",
+   "cash": 2184438.1899999967
+  },
+  {
+   "min": 600,
+   "act": "nav:Arsalara git",
+   "cash": 2184438.1899999967
+  },
+  {
+   "min": 640,
+   "act": "goSell:Sat · Süt",
+   "cash": 2192537.908999998
+  },
+  {
+   "min": 640,
+   "act": "sellList:Pazara koy",
+   "cash": 2192537.908999998
+  },
+  {
+   "min": 640,
+   "act": "nav:Arsalara git",
+   "cash": 2192537.908999998
+  },
+  {
+   "min": 660,
+   "act": "goSell:Sat · Süt",
+   "cash": 2188839.1299999976
+  },
+  {
+   "min": 660,
+   "act": "sellList:Pazara koy",
+   "cash": 2188839.1299999976
+  },
+  {
+   "min": 660,
+   "act": "nav:Arsalara git",
+   "cash": 2188839.1299999976
+  },
+  {
+   "min": 700,
+   "act": "goSell:Sat · Süt",
+   "cash": 2197043.899999998
+  },
+  {
+   "min": 700,
+   "act": "sellList:Pazara koy",
+   "cash": 2197043.899999998
+  },
+  {
+   "min": 700,
+   "act": "nav:Arsalara git",
+   "cash": 2197043.899999998
+  },
+  {
+   "min": 720,
+   "act": "goSell:Sat · Süt",
+   "cash": 2193373.929999997
+  },
+  {
+   "min": 720,
+   "act": "sellList:Pazara koy",
+   "cash": 2193373.929999997
+  },
+  {
+   "min": 720,
+   "act": "nav:Arsalara git",
+   "cash": 2193373.929999997
+  },
+  {
+   "min": 760,
+   "act": "goSell:Sat · Süt",
+   "cash": 2201631.0799999963
+  },
+  {
+   "min": 760,
+   "act": "sellList:Pazara koy",
+   "cash": 2201631.0799999963
+  },
+  {
+   "min": 760,
+   "act": "nav:Arsalara git",
+   "cash": 2201631.0799999963
+  },
+  {
+   "min": 780,
+   "act": "goSell:Sat · Süt",
+   "cash": 2197959.654999996
+  },
+  {
+   "min": 780,
+   "act": "sellList:Pazara koy",
+   "cash": 2197959.654999996
+  },
+  {
+   "min": 780,
+   "act": "nav:Arsalara git",
+   "cash": 2197959.654999996
+  },
+  {
+   "min": 820,
+   "act": "goSell:Sat · Süt",
+   "cash": 2206219.714999994
+  },
+  {
+   "min": 820,
+   "act": "sellList:Pazara koy",
+   "cash": 2206219.714999994
+  },
+  {
+   "min": 820,
+   "act": "nav:Arsalara git",
+   "cash": 2206219.714999994
+  },
+  {
+   "min": 840,
+   "act": "goSell:Sat · Süt",
+   "cash": 2202473.5999999945
+  },
+  {
+   "min": 840,
+   "act": "sellList:Pazara koy",
+   "cash": 2202473.5999999945
+  },
+  {
+   "min": 840,
+   "act": "nav:Arsalara git",
+   "cash": 2202473.5999999945
+  },
+  {
+   "min": 880,
+   "act": "goSell:Sat · Süt",
+   "cash": 2210577.489999994
+  },
+  {
+   "min": 880,
+   "act": "sellList:Pazara koy",
+   "cash": 2210577.489999994
+  },
+  {
+   "min": 880,
+   "act": "nav:Arsalara git",
+   "cash": 2210577.489999994
+  },
+  {
+   "min": 900,
+   "act": "goSell:Sat · Süt",
+   "cash": 2206829.434999994
+  },
+  {
+   "min": 900,
+   "act": "sellList:Pazara koy",
+   "cash": 2206829.434999994
+  },
+  {
+   "min": 900,
+   "act": "nav:Arsalara git",
+   "cash": 2206829.434999994
+  },
+  {
+   "min": 940,
+   "act": "goSell:Sat · Süt",
+   "cash": 2217315.6449999954
+  },
+  {
+   "min": 940,
+   "act": "sellList:Pazara koy",
+   "cash": 2217315.6449999954
+  },
+  {
+   "min": 940,
+   "act": "nav:Arsalara git",
+   "cash": 2217315.6449999954
+  },
+  {
+   "min": 960,
+   "act": "goSell:Sat · Süt",
+   "cash": 2213607.844999995
+  },
+  {
+   "min": 960,
+   "act": "sellList:Pazara koy",
+   "cash": 2213607.844999995
+  },
+  {
+   "min": 960,
+   "act": "nav:Arsalara git",
+   "cash": 2213607.844999995
+  },
+  {
+   "min": 1000,
+   "act": "goSell:Sat · Süt",
+   "cash": 2221792.6329999943
+  },
+  {
+   "min": 1000,
+   "act": "sellList:Pazara koy",
+   "cash": 2221792.6329999943
+  },
+  {
+   "min": 1000,
+   "act": "nav:Arsalara git",
+   "cash": 2221792.6329999943
+  },
+  {
+   "min": 1020,
+   "act": "goSell:Sat · Süt",
+   "cash": 2218086.7729999935
+  },
+  {
+   "min": 1020,
+   "act": "sellList:Pazara koy",
+   "cash": 2218086.7729999935
+  },
+  {
+   "min": 1020,
+   "act": "nav:Arsalara git",
+   "cash": 2218086.7729999935
+  },
+  {
+   "min": 1060,
+   "act": "goSell:Sat · Süt",
+   "cash": 2226282.3279999923
+  },
+  {
+   "min": 1060,
+   "act": "sellList:Pazara koy",
+   "cash": 2226282.3279999923
+  },
+  {
+   "min": 1060,
+   "act": "nav:Arsalara git",
+   "cash": 2226282.3279999923
+  },
+  {
+   "min": 1080,
+   "act": "goSell:Sat · Süt",
+   "cash": 2222612.8429999924
+  },
+  {
+   "min": 1080,
+   "act": "sellList:Pazara koy",
+   "cash": 2222612.8429999924
+  },
+  {
+   "min": 1080,
+   "act": "nav:Arsalara git",
+   "cash": 2222612.8429999924
+  },
+  {
+   "min": 1120,
+   "act": "goSell:Sat · Süt",
+   "cash": 2233260.751999993
+  },
+  {
+   "min": 1120,
+   "act": "sellList:Pazara koy",
+   "cash": 2233260.751999993
+  },
+  {
+   "min": 1120,
+   "act": "nav:Arsalara git",
+   "cash": 2233260.751999993
+  },
+  {
+   "min": 1140,
+   "act": "goSell:Sat · Süt",
+   "cash": 2229593.206999993
+  },
+  {
+   "min": 1140,
+   "act": "sellList:Pazara koy",
+   "cash": 2229593.206999993
+  },
+  {
+   "min": 1140,
+   "act": "nav:Arsalara git",
+   "cash": 2229593.206999993
+  },
+  {
+   "min": 1180,
+   "act": "goSell:Sat · Süt",
+   "cash": 2237858.8929999936
+  },
+  {
+   "min": 1180,
+   "act": "sellList:Pazara koy",
+   "cash": 2237858.8929999936
+  },
+  {
+   "min": 1180,
+   "act": "nav:Arsalara git",
+   "cash": 2237858.8929999936
+  },
+  {
+   "min": 1200,
+   "act": "goSell:Sat · Süt",
+   "cash": 2234193.287999994
+  },
+  {
+   "min": 1200,
+   "act": "sellList:Pazara koy",
+   "cash": 2234193.287999994
+  },
+  {
+   "min": 1200,
+   "act": "nav:Arsalara git",
+   "cash": 2234193.287999994
+  },
+  {
+   "min": 1240,
+   "act": "goSell:Sat · Süt",
+   "cash": 2242462.8539999947
+  },
+  {
+   "min": 1240,
+   "act": "sellList:Pazara koy",
+   "cash": 2242462.8539999947
+  },
+  {
+   "min": 1240,
+   "act": "nav:Arsalara git",
+   "cash": 2242462.8539999947
+  },
+  {
+   "min": 1260,
+   "act": "goSell:Sat · Süt",
+   "cash": 2238740.503999994
+  },
+  {
+   "min": 1260,
+   "act": "sellList:Pazara koy",
+   "cash": 2238740.503999994
+  },
+  {
+   "min": 1260,
+   "act": "nav:Arsalara git",
+   "cash": 2238740.503999994
+  },
+  {
+   "min": 1300,
+   "act": "goSell:Sat · Süt",
+   "cash": 2246892.8939999947
+  },
+  {
+   "min": 1300,
+   "act": "sellList:Pazara koy",
+   "cash": 2246892.8939999947
+  },
+  {
+   "min": 1300,
+   "act": "nav:Arsalara git",
+   "cash": 2246892.8939999947
+  },
+  {
+   "min": 1320,
+   "act": "goSell:Sat · Süt",
+   "cash": 2245544.618999995
+  },
+  {
+   "min": 1320,
+   "act": "sellList:Pazara koy",
+   "cash": 2245544.618999995
+  },
+  {
+   "min": 1320,
+   "act": "nav:Arsalara git",
+   "cash": 2245544.618999995
+  },
+  {
+   "min": 1360,
+   "act": "goSell:Sat · Süt",
+   "cash": 2253711.6559999934
+  },
+  {
+   "min": 1360,
+   "act": "sellList:Pazara koy",
+   "cash": 2253711.6559999934
+  },
+  {
+   "min": 1360,
+   "act": "nav:Arsalara git",
+   "cash": 2253711.6559999934
+  },
+  {
+   "min": 1380,
+   "act": "goSell:Sat · Süt",
+   "cash": 2249890.365999994
+  },
+  {
+   "min": 1380,
+   "act": "sellList:Pazara koy",
+   "cash": 2249890.365999994
+  },
+  {
+   "min": 1380,
+   "act": "nav:Arsalara git",
+   "cash": 2249890.365999994
+  },
+  {
+   "min": 1420,
+   "act": "goSell:Sat · Süt",
+   "cash": 2257844.8759999936
+  },
+  {
+   "min": 1420,
+   "act": "sellList:Pazara koy",
+   "cash": 2257844.8759999936
+  },
+  {
+   "min": 1420,
+   "act": "nav:Arsalara git",
+   "cash": 2257844.8759999936
+  },
+  {
+   "min": 1440,
+   "act": "goSell:Sat · Süt",
+   "cash": 2254022.1309999935
+  },
+  {
+   "min": 1440,
+   "act": "sellList:Pazara koy",
+   "cash": 2254022.1309999935
+  },
+  {
+   "min": 1440,
+   "act": "nav:Arsalara git",
+   "cash": 2254022.1309999935
+  },
+  {
+   "min": 1480,
+   "act": "goSell:Sat · Süt",
+   "cash": 2261979.5509999944
+  },
+  {
+   "min": 1480,
+   "act": "sellList:Pazara koy",
+   "cash": 2261979.5509999944
+  },
+  {
+   "min": 1480,
+   "act": "nav:Arsalara git",
+   "cash": 2261979.5509999944
+  },
+  {
+   "min": 1500,
+   "act": "goSell:Sat · Süt",
+   "cash": 2258186.390999994
+  },
+  {
+   "min": 1500,
+   "act": "sellList:Pazara koy",
+   "cash": 2258186.390999994
+  },
+  {
+   "min": 1500,
+   "act": "nav:Arsalara git",
+   "cash": 2258186.390999994
+  },
+  {
+   "min": 1540,
+   "act": "goSell:Sat · Süt",
+   "cash": 2266200.0709999925
+  },
+  {
+   "min": 1540,
+   "act": "sellList:Pazara koy",
+   "cash": 2266200.0709999925
+  },
+  {
+   "min": 1540,
+   "act": "nav:Arsalara git",
+   "cash": 2266200.0709999925
+  },
+  {
+   "min": 1560,
+   "act": "goSell:Sat · Süt",
+   "cash": 2262408.8509999914
+  },
+  {
+   "min": 1560,
+   "act": "sellList:Pazara koy",
+   "cash": 2262408.8509999914
+  },
+  {
+   "min": 1560,
+   "act": "nav:Arsalara git",
+   "cash": 2262408.8509999914
+  },
+  {
+   "min": 1600,
+   "act": "goSell:Sat · Süt",
+   "cash": 2272798.351999989
+  },
+  {
+   "min": 1600,
+   "act": "sellList:Pazara koy",
+   "cash": 2272798.351999989
+  },
+  {
+   "min": 1600,
+   "act": "nav:Arsalara git",
+   "cash": 2272798.351999989
+  },
+  {
+   "min": 1620,
+   "act": "goSell:Sat · Süt",
+   "cash": 2269058.056999988
+  },
+  {
+   "min": 1620,
+   "act": "sellList:Pazara koy",
+   "cash": 2269058.056999988
+  },
+  {
+   "min": 1620,
+   "act": "nav:Arsalara git",
+   "cash": 2269058.056999988
+  },
+  {
+   "min": 1660,
+   "act": "goSell:Sat · Süt",
+   "cash": 2277177.854999987
+  },
+  {
+   "min": 1660,
+   "act": "sellList:Pazara koy",
+   "cash": 2277177.854999987
+  },
+  {
+   "min": 1660,
+   "act": "nav:Arsalara git",
+   "cash": 2277177.854999987
+  },
+  {
+   "min": 1680,
+   "act": "goSell:Sat · Süt",
+   "cash": 2273439.499999988
+  },
+  {
+   "min": 1680,
+   "act": "sellList:Pazara koy",
+   "cash": 2273439.499999988
+  },
+  {
+   "min": 1680,
+   "act": "nav:Arsalara git",
+   "cash": 2273439.499999988
+  },
+  {
+   "min": 1720,
+   "act": "goSell:Sat · Süt",
+   "cash": 2283964.9949999894
+  },
+  {
+   "min": 1720,
+   "act": "sellList:Pazara koy",
+   "cash": 2283964.9949999894
+  },
+  {
+   "min": 1720,
+   "act": "nav:Arsalara git",
+   "cash": 2283964.9949999894
+  },
+  {
+   "min": 1740,
+   "act": "goSell:Sat · Süt",
+   "cash": 2280301.3299999894
+  },
+  {
+   "min": 1740,
+   "act": "sellList:Pazara koy",
+   "cash": 2280301.3299999894
+  },
+  {
+   "min": 1740,
+   "act": "nav:Arsalara git",
+   "cash": 2280301.3299999894
+  },
+  {
+   "min": 1780,
+   "act": "goSell:Sat · Süt",
+   "cash": 2288579.33499999
+  },
+  {
+   "min": 1780,
+   "act": "sellList:Pazara koy",
+   "cash": 2288579.33499999
+  },
+  {
+   "min": 1780,
+   "act": "nav:Arsalara git",
+   "cash": 2288579.33499999
+  },
+  {
+   "min": 1800,
+   "act": "goSell:Sat · Süt",
+   "cash": 2284921.004999991
+  },
+  {
+   "min": 1800,
+   "act": "sellList:Pazara koy",
+   "cash": 2284921.004999991
+  },
+  {
+   "min": 1800,
+   "act": "nav:Arsalara git",
+   "cash": 2284921.004999991
+  },
+  {
+   "min": 1840,
+   "act": "goSell:Sat · Süt",
+   "cash": 2293206.284999992
+  },
+  {
+   "min": 1840,
+   "act": "sellList:Pazara koy",
+   "cash": 2293206.284999992
+  },
+  {
+   "min": 1840,
+   "act": "nav:Arsalara git",
+   "cash": 2293206.284999992
+  },
+  {
+   "min": 1860,
+   "act": "goSell:Sat · Süt",
+   "cash": 2289549.8949999926
+  },
+  {
+   "min": 1860,
+   "act": "sellList:Pazara koy",
+   "cash": 2289549.8949999926
+  },
+  {
+   "min": 1860,
+   "act": "nav:Arsalara git",
+   "cash": 2289549.8949999926
+  },
+  {
+   "min": 1900,
+   "act": "goSell:Sat · Süt",
+   "cash": 2447839.539999993
+  },
+  {
+   "min": 1900,
+   "act": "sellList:Pazara koy",
+   "cash": 2447839.539999993
+  },
+  {
+   "min": 1900,
+   "act": "nav:Arsalara git",
+   "cash": 2447839.539999993
+  },
+  {
+   "min": 1920,
+   "act": "goSell:Sat · Süt",
+   "cash": 2446557.903999993
+  },
+  {
+   "min": 1920,
+   "act": "sellList:Pazara koy",
+   "cash": 2446557.903999993
+  },
+  {
+   "min": 1920,
+   "act": "nav:Arsalara git",
+   "cash": 2446557.903999993
+  },
+  {
+   "min": 1960,
+   "act": "goSell:Sat · Süt",
+   "cash": 2454816.993999993
+  },
+  {
+   "min": 1960,
+   "act": "sellList:Pazara koy",
+   "cash": 2454816.993999993
+  },
+  {
+   "min": 1960,
+   "act": "nav:Arsalara git",
+   "cash": 2454816.993999993
+  },
+  {
+   "min": 1980,
+   "act": "goSell:Sat · Süt",
+   "cash": 2451146.538999993
+  },
+  {
+   "min": 1980,
+   "act": "sellList:Pazara koy",
+   "cash": 2451146.538999993
+  },
+  {
+   "min": 1980,
+   "act": "nav:Arsalara git",
+   "cash": 2451146.538999993
+  },
+  {
+   "min": 2020,
+   "act": "goSell:Sat · Süt",
+   "cash": 2459413.291999994
+  },
+  {
+   "min": 2020,
+   "act": "sellList:Pazara koy",
+   "cash": 2459413.291999994
+  },
+  {
+   "min": 2020,
+   "act": "nav:Arsalara git",
+   "cash": 2459413.291999994
+  },
+  {
+   "min": 2040,
+   "act": "goSell:Sat · Süt",
+   "cash": 2455759.326999994
+  },
+  {
+   "min": 2040,
+   "act": "sellList:Pazara koy",
+   "cash": 2455759.326999994
+  },
+  {
+   "min": 2040,
+   "act": "nav:Arsalara git",
+   "cash": 2455759.326999994
+  },
+  {
+   "min": 2080,
+   "act": "goSell:Sat · Süt",
+   "cash": 2466441.9619999933
+  },
+  {
+   "min": 2080,
+   "act": "sellList:Pazara koy",
+   "cash": 2466441.9619999933
+  },
+  {
+   "min": 2080,
+   "act": "nav:Arsalara git",
+   "cash": 2466441.9619999933
+  },
+  {
+   "min": 2100,
+   "act": "goSell:Sat · Süt",
+   "cash": 2462788.9669999923
+  },
+  {
+   "min": 2100,
+   "act": "sellList:Pazara koy",
+   "cash": 2462788.9669999923
+  },
+  {
+   "min": 2100,
+   "act": "nav:Arsalara git",
+   "cash": 2462788.9669999923
+  },
+  {
+   "min": 2140,
+   "act": "goSell:Sat · Süt",
+   "cash": 2471084.3349999916
+  },
+  {
+   "min": 2140,
+   "act": "sellList:Pazara koy",
+   "cash": 2471084.3349999916
+  },
+  {
+   "min": 2140,
+   "act": "nav:Arsalara git",
+   "cash": 2471084.3349999916
+  },
+  {
+   "min": 2160,
+   "act": "goSell:Sat · Süt",
+   "cash": 2467432.309999992
+  },
+  {
+   "min": 2160,
+   "act": "sellList:Pazara koy",
+   "cash": 2467432.309999992
+  },
+  {
+   "min": 2160,
+   "act": "nav:Arsalara git",
+   "cash": 2467432.309999992
+  },
+  {
+   "min": 2200,
+   "act": "goSell:Sat · Süt",
+   "cash": 2475726.31999999
+  },
+  {
+   "min": 2200,
+   "act": "sellList:Pazara koy",
+   "cash": 2475726.31999999
+  },
+  {
+   "min": 2200,
+   "act": "nav:Arsalara git",
+   "cash": 2475726.31999999
+  },
+  {
+   "min": 2220,
+   "act": "goSell:Sat · Süt",
+   "cash": 2472073.324999989
+  },
+  {
+   "min": 2220,
+   "act": "sellList:Pazara koy",
+   "cash": 2472073.324999989
+  },
+  {
+   "min": 2220,
+   "act": "nav:Arsalara git",
+   "cash": 2472073.324999989
+  },
+  {
+   "min": 2260,
+   "act": "goSell:Sat · Süt",
+   "cash": 2480370.6329999906
+  },
+  {
+   "min": 2260,
+   "act": "sellList:Pazara koy",
+   "cash": 2480370.6329999906
+  },
+  {
+   "min": 2260,
+   "act": "nav:Arsalara git",
+   "cash": 2480370.6329999906
+  },
+  {
+   "min": 2280,
+   "act": "goSell:Sat · Süt",
+   "cash": 2476719.5779999914
+  },
+  {
+   "min": 2280,
+   "act": "sellList:Pazara koy",
+   "cash": 2476719.5779999914
+  },
+  {
+   "min": 2280,
+   "act": "nav:Arsalara git",
+   "cash": 2476719.5779999914
+  },
+  {
+   "min": 2320,
+   "act": "goSell:Sat · Süt",
+   "cash": 2487407.2569999923
+  },
+  {
+   "min": 2320,
+   "act": "sellList:Pazara koy",
+   "cash": 2487407.2569999923
+  },
+  {
+   "min": 2320,
+   "act": "nav:Arsalara git",
+   "cash": 2487407.2569999923
+  },
+  {
+   "min": 2340,
+   "act": "goSell:Sat · Süt",
+   "cash": 2483756.201999993
+  },
+  {
+   "min": 2340,
+   "act": "sellList:Pazara koy",
+   "cash": 2483756.201999993
+  },
+  {
+   "min": 2340,
+   "act": "nav:Arsalara git",
+   "cash": 2483756.201999993
+  },
+  {
+   "min": 2380,
+   "act": "goSell:Sat · Süt",
+   "cash": 2491076.707999992
+  },
+  {
+   "min": 2380,
+   "act": "sellList:Pazara koy",
+   "cash": 2491076.707999992
+  },
+  {
+   "min": 2380,
+   "act": "nav:Arsalara git",
+   "cash": 2491076.707999992
+  },
+  {
+   "min": 2400,
+   "act": "goSell:Sat · Süt",
+   "cash": 2486770.6279999935
+  },
+  {
+   "min": 2400,
+   "act": "sellList:Pazara koy",
+   "cash": 2486770.6279999935
+  },
+  {
+   "min": 2400,
+   "act": "nav:Arsalara git",
+   "cash": 2486770.6279999935
+  },
+  {
+   "min": 2440,
+   "act": "goSell:Sat · Süt",
+   "cash": 2493754.787999992
+  },
+  {
+   "min": 2440,
+   "act": "sellList:Pazara koy",
+   "cash": 2493754.787999992
+  },
+  {
+   "min": 2440,
+   "act": "nav:Arsalara git",
+   "cash": 2493754.787999992
+  },
+  {
+   "min": 2460,
+   "act": "goSell:Sat · Süt",
+   "cash": 2489388.907999993
+  },
+  {
+   "min": 2460,
+   "act": "sellList:Pazara koy",
+   "cash": 2489388.907999993
+  },
+  {
+   "min": 2460,
+   "act": "nav:Arsalara git",
+   "cash": 2489388.907999993
+  },
+  {
+   "min": 2500,
+   "act": "goSell:Sat · Süt",
+   "cash": 2496253.4679999915
+  },
+  {
+   "min": 2500,
+   "act": "sellList:Pazara koy",
+   "cash": 2496253.4679999915
+  },
+  {
+   "min": 2500,
+   "act": "nav:Arsalara git",
+   "cash": 2496253.4679999915
+  },
+  {
+   "min": 2520,
+   "act": "goSell:Sat · Süt",
+   "cash": 2491885.747999991
+  },
+  {
+   "min": 2520,
+   "act": "sellList:Pazara koy",
+   "cash": 2491885.747999991
+  },
+  {
+   "min": 2520,
+   "act": "nav:Arsalara git",
+   "cash": 2491885.747999991
+  },
+  {
+   "min": 2560,
+   "act": "goSell:Sat · Süt",
+   "cash": 2498753.987999993
+  },
+  {
+   "min": 2560,
+   "act": "sellList:Pazara koy",
+   "cash": 2498753.987999993
+  },
+  {
+   "min": 2560,
+   "act": "nav:Arsalara git",
+   "cash": 2498753.987999993
+  },
+  {
+   "min": 2580,
+   "act": "goSell:Sat · Süt",
+   "cash": 2496622.7879999927
+  },
+  {
+   "min": 2580,
+   "act": "sellList:Pazara koy",
+   "cash": 2496622.7879999927
+  },
+  {
+   "min": 2580,
+   "act": "nav:Arsalara git",
+   "cash": 2496622.7879999927
+  },
+  {
+   "min": 2620,
+   "act": "goSell:Sat · Süt",
+   "cash": 2503466.1879999912
+  },
+  {
+   "min": 2620,
+   "act": "sellList:Pazara koy",
+   "cash": 2503466.1879999912
+  },
+  {
+   "min": 2620,
+   "act": "nav:Arsalara git",
+   "cash": 2503466.1879999912
+  },
+  {
+   "min": 2640,
+   "act": "goSell:Sat · Süt",
+   "cash": 2499014.2879999913
+  },
+  {
+   "min": 2640,
+   "act": "sellList:Pazara koy",
+   "cash": 2499014.2879999913
+  },
+  {
+   "min": 2640,
+   "act": "nav:Arsalara git",
+   "cash": 2499014.2879999913
+  },
+  {
+   "min": 2680,
+   "act": "goSell:Sat · Süt",
+   "cash": 2505706.8079999937
+  },
+  {
+   "min": 2680,
+   "act": "sellList:Pazara koy",
+   "cash": 2505706.8079999937
+  },
+  {
+   "min": 2680,
+   "act": "nav:Arsalara git",
+   "cash": 2505706.8079999937
+  },
+  {
+   "min": 2700,
+   "act": "goSell:Sat · Süt",
+   "cash": 2501224.547999992
+  },
+  {
+   "min": 2700,
+   "act": "sellList:Pazara koy",
+   "cash": 2501224.547999992
+  },
+  {
+   "min": 2700,
+   "act": "nav:Arsalara git",
+   "cash": 2501224.547999992
+  },
+  {
+   "min": 2740,
+   "act": "goSell:Sat · Süt",
+   "cash": 2507857.267999992
+  },
+  {
+   "min": 2740,
+   "act": "sellList:Pazara koy",
+   "cash": 2507857.267999992
+  },
+  {
+   "min": 2740,
+   "act": "nav:Arsalara git",
+   "cash": 2507857.267999992
+  },
+  {
+   "min": 2760,
+   "act": "goSell:Sat · Süt",
+   "cash": 2503373.6279999916
+  },
+  {
+   "min": 2760,
+   "act": "sellList:Pazara koy",
+   "cash": 2503373.6279999916
+  },
+  {
+   "min": 2760,
+   "act": "nav:Arsalara git",
+   "cash": 2503373.6279999916
+  },
+  {
+   "min": 2800,
+   "act": "goSell:Sat · Süt",
+   "cash": 2512238.3599999887
+  },
+  {
+   "min": 2800,
+   "act": "sellList:Pazara koy",
+   "cash": 2512238.3599999887
+  },
+  {
+   "min": 2800,
+   "act": "nav:Arsalara git",
+   "cash": 2512238.3599999887
+  },
+  {
+   "min": 2820,
+   "act": "goSell:Sat · Süt",
+   "cash": 2507784.98799999
+  },
+  {
+   "min": 2820,
+   "act": "sellList:Pazara koy",
+   "cash": 2507784.98799999
+  },
+  {
+   "min": 2820,
+   "act": "nav:Arsalara git",
+   "cash": 2507784.98799999
+  },
+  {
+   "min": 2860,
+   "act": "goSell:Sat · Süt",
+   "cash": 2514490.84799999
+  },
+  {
+   "min": 2860,
+   "act": "sellList:Pazara koy",
+   "cash": 2514490.84799999
+  },
+  {
+   "min": 2860,
+   "act": "nav:Arsalara git",
+   "cash": 2514490.84799999
+  },
+  {
+   "min": 2880,
+   "act": "goSell:Sat · Süt",
+   "cash": 2510087.2479999894
+  },
+  {
+   "min": 2880,
+   "act": "sellList:Pazara koy",
+   "cash": 2510087.2479999894
+  },
+  {
+   "min": 2880,
+   "act": "nav:Arsalara git",
+   "cash": 2510087.2479999894
+  },
+  {
+   "min": 2920,
+   "act": "goSell:Sat · Süt",
+   "cash": 2516880.3239999884
+  },
+  {
+   "min": 2920,
+   "act": "sellList:Pazara koy",
+   "cash": 2516880.3239999884
+  },
+  {
+   "min": 2920,
+   "act": "nav:Arsalara git",
+   "cash": 2516880.3239999884
+  },
+  {
+   "min": 2940,
+   "act": "goSell:Sat · Süt",
+   "cash": 2514717.6599999876
+  },
+  {
+   "min": 2940,
+   "act": "sellList:Pazara koy",
+   "cash": 2514717.6599999876
+  },
+  {
+   "min": 2940,
+   "act": "nav:Arsalara git",
+   "cash": 2514717.6599999876
+  },
+  {
+   "min": 2980,
+   "act": "goSell:Sat · Süt",
+   "cash": 2521522.603999986
+  },
+  {
+   "min": 2980,
+   "act": "sellList:Pazara koy",
+   "cash": 2521522.603999986
+  },
+  {
+   "min": 2980,
+   "act": "nav:Arsalara git",
+   "cash": 2521522.603999986
+  },
+  {
+   "min": 3000,
+   "act": "goSell:Sat · Süt",
+   "cash": 2517143.8439999847
+  },
+  {
+   "min": 3000,
+   "act": "sellList:Pazara koy",
+   "cash": 2517143.8439999847
+  },
+  {
+   "min": 3000,
+   "act": "nav:Arsalara git",
+   "cash": 2517143.8439999847
+  },
+  {
+   "min": 3040,
+   "act": "goSell:Sat · Süt",
+   "cash": 2523986.5079999827
+  },
+  {
+   "min": 3040,
+   "act": "sellList:Pazara koy",
+   "cash": 2523986.5079999827
+  },
+  {
+   "min": 3040,
+   "act": "nav:Arsalara git",
+   "cash": 2523986.5079999827
+  },
+  {
+   "min": 3060,
+   "act": "goSell:Sat · Süt",
+   "cash": 2519573.247999982
+  },
+  {
+   "min": 3060,
+   "act": "sellList:Pazara koy",
+   "cash": 2519573.247999982
+  },
+  {
+   "min": 3060,
+   "act": "nav:Arsalara git",
+   "cash": 2519573.247999982
+  },
+  {
+   "min": 3100,
+   "act": "goSell:Sat · Süt",
+   "cash": 2526343.047999982
+  },
+  {
+   "min": 3100,
+   "act": "sellList:Pazara koy",
+   "cash": 2526343.047999982
+  },
+  {
+   "min": 3100,
+   "act": "nav:Arsalara git",
+   "cash": 2526343.047999982
+  },
+  {
+   "min": 3120,
+   "act": "goSell:Sat · Süt",
+   "cash": 2521904.027999982
+  },
+  {
+   "min": 3120,
+   "act": "sellList:Pazara koy",
+   "cash": 2521904.027999982
+  },
+  {
+   "min": 3120,
+   "act": "nav:Arsalara git",
+   "cash": 2521904.027999982
+  },
+  {
+   "min": 3160,
+   "act": "goSell:Sat · Süt",
+   "cash": 2528623.227999984
+  },
+  {
+   "min": 3160,
+   "act": "sellList:Pazara koy",
+   "cash": 2528623.227999984
+  },
+  {
+   "min": 3160,
+   "act": "nav:Arsalara git",
+   "cash": 2528623.227999984
+  },
+  {
+   "min": 3180,
+   "act": "goSell:Sat · Süt",
+   "cash": 2526256.875999983
+  },
+  {
+   "min": 3180,
+   "act": "sellList:Pazara koy",
+   "cash": 2526256.875999983
+  },
+  {
+   "min": 3180,
+   "act": "nav:Arsalara git",
+   "cash": 2526256.875999983
+  },
+  {
+   "min": 3200,
+   "act": "nav:Şirket 1",
+   "cash": 2537283.075999982
+  },
+  {
+   "min": 3200,
+   "act": "nav:Arsam",
+   "cash": 2537283.075999982
+  },
+  {
+   "min": 3200,
+   "act": "nav:Şirket 1",
+   "cash": 2537283.075999982
+  },
+  {
+   "min": 3220,
+   "act": "nav:Arsam",
+   "cash": 2532709.2759999814
+  },
+  {
+   "min": 3220,
+   "act": "goSell:Sat · Süt",
+   "cash": 2532709.2759999814
+  },
+  {
+   "min": 3220,
+   "act": "nav:Şirket 1",
+   "cash": 2532709.2759999814
+  },
+  {
+   "min": 3240,
+   "act": "nav:Arsam",
+   "cash": 2528135.4759999807
+  },
+  {
+   "min": 3240,
+   "act": "goSell:Sat · Süt",
+   "cash": 2528135.4759999807
+  },
+  {
+   "min": 3240,
+   "act": "nav:Şirket 1",
+   "cash": 2528135.4759999807
+  },
+  {
+   "min": 3260,
+   "act": "nav:Arsam",
+   "cash": 2539163.5159999803
+  },
+  {
+   "min": 3260,
+   "act": "goSell:Sat · Süt",
+   "cash": 2539163.5159999803
+  },
+  {
+   "min": 3260,
+   "act": "nav:Şirket 1",
+   "cash": 2539163.5159999803
+  },
+  {
+   "min": 3280,
+   "act": "nav:Arsam",
+   "cash": 2534617.86799998
+  },
+  {
+   "min": 3280,
+   "act": "goSell:Sat · Süt",
+   "cash": 2534617.86799998
+  },
+  {
+   "min": 3280,
+   "act": "nav:Şirket 1",
+   "cash": 2534617.86799998
+  },
+  {
+   "min": 3300,
+   "act": "nav:Arsam",
+   "cash": 2530177.743999981
+  },
+  {
+   "min": 3300,
+   "act": "goSell:Sat · Süt",
+   "cash": 2530177.743999981
+  },
+  {
+   "min": 3300,
+   "act": "nav:Şirket 1",
+   "cash": 2530177.743999981
+  },
+  {
+   "min": 3320,
+   "act": "nav:Arsam",
+   "cash": 2541338.723999981
+  },
+  {
+   "min": 3320,
+   "act": "goSell:Sat · Süt",
+   "cash": 2541338.723999981
+  },
+  {
+   "min": 3320,
+   "act": "nav:Şirket 1",
+   "cash": 2541338.723999981
+  },
+  {
+   "min": 3340,
+   "act": "nav:Arsam",
+   "cash": 2536904.487999981
+  },
+  {
+   "min": 3340,
+   "act": "goSell:Sat · Süt",
+   "cash": 2536904.487999981
+  },
+  {
+   "min": 3340,
+   "act": "nav:Şirket 1",
+   "cash": 2536904.487999981
+  },
+  {
+   "min": 3360,
+   "act": "nav:Arsam",
+   "cash": 2530252.4079999807
+  },
+  {
+   "min": 3360,
+   "act": "goSell:Sat · Süt",
+   "cash": 2530252.4079999807
+  },
+  {
+   "min": 3360,
+   "act": "nav:Şirket 1",
+   "cash": 2530252.4079999807
+  },
+  {
+   "min": 3380,
+   "act": "nav:Arsam",
+   "cash": 2541439.14799998
+  },
+  {
+   "min": 3380,
+   "act": "goSell:Sat · Süt",
+   "cash": 2541439.14799998
+  },
+  {
+   "min": 3380,
+   "act": "nav:Şirket 1",
+   "cash": 2541439.14799998
+  },
+  {
+   "min": 3400,
+   "act": "nav:Arsam",
+   "cash": 2537025.8879999793
+  },
+  {
+   "min": 3400,
+   "act": "goSell:Sat · Süt",
+   "cash": 2537025.8879999793
+  },
+  {
+   "min": 3400,
+   "act": "nav:Şirket 1",
+   "cash": 2537025.8879999793
+  },
+  {
+   "min": 3420,
+   "act": "nav:Arsam",
+   "cash": 2532648.139999978
+  },
+  {
+   "min": 3420,
+   "act": "goSell:Sat · Süt",
+   "cash": 2532648.139999978
+  },
+  {
+   "min": 3420,
+   "act": "nav:Şirket 1",
+   "cash": 2532648.139999978
+  },
+  {
+   "min": 3440,
+   "act": "nav:Arsam",
+   "cash": 2543871.2199999765
+  },
+  {
+   "min": 3440,
+   "act": "goSell:Sat · Süt",
+   "cash": 2543871.2199999765
+  },
+  {
+   "min": 3440,
+   "act": "nav:Şirket 1",
+   "cash": 2543871.2199999765
+  },
+  {
+   "min": 3460,
+   "act": "nav:Arsam",
+   "cash": 2539494.299999975
+  },
+  {
+   "min": 3460,
+   "act": "goSell:Sat · Süt",
+   "cash": 2539494.299999975
+  },
+  {
+   "min": 3460,
+   "act": "nav:Şirket 1",
+   "cash": 2539494.299999975
+  },
+  {
+   "min": 3480,
+   "act": "nav:Arsam",
+   "cash": 2535117.7479999736
+  },
+  {
+   "min": 3480,
+   "act": "goSell:Sat · Süt",
+   "cash": 2535117.7479999736
+  },
+  {
+   "min": 3480,
+   "act": "nav:Şirket 1",
+   "cash": 2535117.7479999736
+  },
+  {
+   "min": 3500,
+   "act": "nav:Arsam",
+   "cash": 2546341.747999973
+  },
+  {
+   "min": 3500,
+   "act": "goSell:Sat · Süt",
+   "cash": 2546341.747999973
+  },
+  {
+   "min": 3500,
+   "act": "nav:Şirket 1",
+   "cash": 2546341.747999973
+  },
+  {
+   "min": 3520,
+   "act": "nav:Arsam",
+   "cash": 2541974.027999973
+  },
+  {
+   "min": 3520,
+   "act": "goSell:Sat · Süt",
+   "cash": 2541974.027999973
+  },
+  {
+   "min": 3520,
+   "act": "nav:Şirket 1",
+   "cash": 2541974.027999973
+  },
+  {
+   "min": 3540,
+   "act": "nav:Arsam",
+   "cash": 2537611.827999973
+  },
+  {
+   "min": 3540,
+   "act": "goSell:Sat · Süt",
+   "cash": 2537611.827999973
+  },
+  {
+   "min": 3540,
+   "act": "nav:Şirket 1",
+   "cash": 2537611.827999973
+  },
+  {
+   "min": 3560,
+   "act": "nav:Arsam",
+   "cash": 2548849.6279999735
+  },
+  {
+   "min": 3560,
+   "act": "goSell:Sat · Süt",
+   "cash": 2548849.6279999735
+  },
+  {
+   "min": 3560,
+   "act": "nav:Şirket 1",
+   "cash": 2548849.6279999735
+  },
+  {
+   "min": 3580,
+   "act": "nav:Arsam",
+   "cash": 2929534.820560063
+  },
+  {
+   "min": 3580,
+   "act": "nav:Şirket 1",
+   "cash": 2929534.820560063
+  },
+  {
+   "min": 3580,
+   "act": "nav:Arsam",
+   "cash": 2929534.820560063
+  },
+  {
+   "min": 3600,
+   "act": "goSell:Sat · Süt",
+   "cash": 2925174.4605600624
+  },
+  {
+   "min": 3600,
+   "act": "nav:Şirket 1",
+   "cash": 2925174.4605600624
+  },
+  {
+   "min": 3600,
+   "act": "nav:Arsam",
+   "cash": 2925174.4605600624
+  },
+  {
+   "min": 3620,
+   "act": "goSell:Sat · Süt",
+   "cash": 2936414.100560062
+  },
+  {
+   "min": 3620,
+   "act": "nav:Şirket 1",
+   "cash": 2936414.100560062
+  },
+  {
+   "min": 3620,
+   "act": "nav:Arsam",
+   "cash": 2936414.100560062
+  },
+  {
+   "min": 3640,
+   "act": "goSell:Sat · Süt",
+   "cash": 2932063.952560062
+  },
+  {
+   "min": 3640,
+   "act": "nav:Şirket 1",
+   "cash": 2932063.952560062
+  },
+  {
+   "min": 3640,
+   "act": "nav:Arsam",
+   "cash": 2932063.952560062
+  },
+  {
+   "min": 3660,
+   "act": "goSell:Sat · Süt",
+   "cash": 2927720.612560062
+  },
+  {
+   "min": 3660,
+   "act": "nav:Şirket 1",
+   "cash": 2927720.612560062
+  },
+  {
+   "min": 3660,
+   "act": "nav:Arsam",
+   "cash": 2927720.612560062
+  },
+  {
+   "min": 3680,
+   "act": "goSell:Sat · Süt",
+   "cash": 2938977.2725600624
+  },
+  {
+   "min": 3680,
+   "act": "nav:Şirket 1",
+   "cash": 2938977.2725600624
+  },
+  {
+   "min": 3680,
+   "act": "nav:Arsam",
+   "cash": 2938977.2725600624
+  },
+  {
+   "min": 3700,
+   "act": "goSell:Sat · Süt",
+   "cash": 2934635.312560063
+  },
+  {
+   "min": 3700,
+   "act": "nav:Şirket 1",
+   "cash": 2934635.312560063
+  },
+  {
+   "min": 3700,
+   "act": "nav:Arsam",
+   "cash": 2934635.312560063
+  },
+  {
+   "min": 3720,
+   "act": "goSell:Sat · Süt",
+   "cash": 2930294.272560064
+  },
+  {
+   "min": 3720,
+   "act": "nav:Şirket 1",
+   "cash": 2930294.272560064
+  },
+  {
+   "min": 3720,
+   "act": "nav:Arsam",
+   "cash": 2930294.272560064
+  },
+  {
+   "min": 3740,
+   "act": "goSell:Sat · Süt",
+   "cash": 2941553.2325600656
+  },
+  {
+   "min": 3740,
+   "act": "nav:Şirket 1",
+   "cash": 2941553.2325600656
+  },
+  {
+   "min": 3740,
+   "act": "nav:Arsam",
+   "cash": 2941553.2325600656
+  },
+  {
+   "min": 3760,
+   "act": "goSell:Sat · Süt",
+   "cash": 2937232.0645600655
+  },
+  {
+   "min": 3760,
+   "act": "nav:Şirket 1",
+   "cash": 2937232.0645600655
+  },
+  {
+   "min": 3760,
+   "act": "nav:Arsam",
+   "cash": 2937232.0645600655
+  },
+  {
+   "min": 3780,
+   "act": "goSell:Sat · Süt",
+   "cash": 2932925.2485600663
+  },
+  {
+   "min": 3780,
+   "act": "nav:Şirket 1",
+   "cash": 2932925.2485600663
+  },
+  {
+   "min": 3780,
+   "act": "nav:Arsam",
+   "cash": 2932925.2485600663
+  },
+  {
+   "min": 3800,
+   "act": "goSell:Sat · Süt",
+   "cash": 2944219.1685600677
+  },
+  {
+   "min": 3800,
+   "act": "nav:Şirket 1",
+   "cash": 2944219.1685600677
+  },
+  {
+   "min": 3800,
+   "act": "nav:Arsam",
+   "cash": 2944219.1685600677
+  },
+  {
+   "min": 3820,
+   "act": "goSell:Sat · Süt",
+   "cash": 2939923.0245600673
+  },
+  {
+   "min": 3820,
+   "act": "nav:Şirket 1",
+   "cash": 2939923.0245600673
+  },
+  {
+   "min": 3820,
+   "act": "nav:Arsam",
+   "cash": 2939923.0245600673
+  },
+  {
+   "min": 3840,
+   "act": "goSell:Sat · Süt",
+   "cash": 2937895.6005600677
+  },
+  {
+   "min": 3840,
+   "act": "nav:Şirket 1",
+   "cash": 2937895.6005600677
+  },
+  {
+   "min": 3840,
+   "act": "nav:Arsam",
+   "cash": 2937895.6005600677
+  },
+  {
+   "min": 3860,
+   "act": "goSell:Sat · Süt",
+   "cash": 2949206.0805600677
+  },
+  {
+   "min": 3860,
+   "act": "nav:Şirket 1",
+   "cash": 2949206.0805600677
+  },
+  {
+   "min": 3860,
+   "act": "nav:Arsam",
+   "cash": 2949206.0805600677
+  },
+  {
+   "min": 3880,
+   "act": "goSell:Sat · Süt",
+   "cash": 2944918.0325600677
+  },
+  {
+   "min": 3880,
+   "act": "nav:Şirket 1",
+   "cash": 2944918.0325600677
+  },
+  {
+   "min": 3880,
+   "act": "nav:Arsam",
+   "cash": 2944918.0325600677
+  },
+  {
+   "min": 3900,
+   "act": "goSell:Sat · Süt",
+   "cash": 2940630.352560068
+  },
+  {
+   "min": 3900,
+   "act": "nav:Şirket 1",
+   "cash": 2940630.352560068
+  },
+  {
+   "min": 3900,
+   "act": "nav:Arsam",
+   "cash": 2940630.352560068
+  },
+  {
+   "min": 3920,
+   "act": "goSell:Sat · Süt",
+   "cash": 2951942.6725600683
+  },
+  {
+   "min": 3920,
+   "act": "nav:Şirket 1",
+   "cash": 2951942.6725600683
+  },
+  {
+   "min": 3920,
+   "act": "nav:Arsam",
+   "cash": 2951942.6725600683
+  },
+  {
+   "min": 3940,
+   "act": "goSell:Sat · Süt",
+   "cash": 2947667.872560069
+  },
+  {
+   "min": 3940,
+   "act": "nav:Şirket 1",
+   "cash": 2947667.872560069
+  },
+  {
+   "min": 3940,
+   "act": "nav:Arsam",
+   "cash": 2947667.872560069
+  },
+  {
+   "min": 3960,
+   "act": "nav:Şirket 1",
+   "cash": 3333725.2427147115
+  },
+  {
+   "min": 3960,
+   "act": "nav:Arsam",
+   "cash": 3333725.2427147115
+  },
+  {
+   "min": 3960,
+   "act": "nav:Şirket 1",
+   "cash": 3333725.2427147115
+  },
+  {
+   "min": 3980,
+   "act": "nav:Arsam",
+   "cash": 3347319.3467147117
+  },
+  {
+   "min": 3980,
+   "act": "nav:Şirket 1",
+   "cash": 3347319.3467147117
+  },
+  {
+   "min": 3980,
+   "act": "nav:Arsam",
+   "cash": 3347319.3467147117
+  },
+  {
+   "min": 4000,
+   "act": "goSell:Sat · Süt",
+   "cash": 3343049.146714712
+  },
+  {
+   "min": 4000,
+   "act": "nav:Şirket 1",
+   "cash": 3343049.146714712
+  },
+  {
+   "min": 4000,
+   "act": "nav:Arsam",
+   "cash": 3343049.146714712
+  },
+  {
+   "min": 4020,
+   "act": "goSell:Sat · Süt",
+   "cash": 3338778.9467147123
+  },
+  {
+   "min": 4020,
+   "act": "nav:Şirket 1",
+   "cash": 3338778.9467147123
+  },
+  {
+   "min": 4020,
+   "act": "nav:Arsam",
+   "cash": 3338778.9467147123
+  },
+  {
+   "min": 4040,
+   "act": "goSell:Sat · Süt",
+   "cash": 3350108.7467147126
+  },
+  {
+   "min": 4040,
+   "act": "nav:Şirket 1",
+   "cash": 3350108.7467147126
+  },
+  {
+   "min": 4040,
+   "act": "nav:Arsam",
+   "cash": 3350108.7467147126
+  },
+  {
+   "min": 4060,
+   "act": "goSell:Sat · Süt",
+   "cash": 3345846.8267147113
+  },
+  {
+   "min": 4060,
+   "act": "nav:Şirket 1",
+   "cash": 3345846.8267147113
+  },
+  {
+   "min": 4060,
+   "act": "nav:Arsam",
+   "cash": 3345846.8267147113
+  },
+  {
+   "min": 4080,
+   "act": "goSell:Sat · Süt",
+   "cash": 3341586.0107147107
+  },
+  {
+   "min": 4080,
+   "act": "nav:Şirket 1",
+   "cash": 3341586.0107147107
+  },
+  {
+   "min": 4080,
+   "act": "nav:Arsam",
+   "cash": 3341586.0107147107
+  },
+  {
+   "min": 4100,
+   "act": "goSell:Sat · Süt",
+   "cash": 3352925.9307147125
+  },
+  {
+   "min": 4100,
+   "act": "nav:Şirket 1",
+   "cash": 3352925.9307147125
+  },
+  {
+   "min": 4100,
+   "act": "nav:Arsam",
+   "cash": 3352925.9307147125
+  },
+  {
+   "min": 4120,
+   "act": "goSell:Sat · Süt",
+   "cash": 3348665.8507147143
+  },
+  {
+   "min": 4120,
+   "act": "nav:Şirket 1",
+   "cash": 3348665.8507147143
+  },
+  {
+   "min": 4120,
+   "act": "nav:Arsam",
+   "cash": 3348665.8507147143
+  },
+  {
+   "min": 4140,
+   "act": "goSell:Sat · Süt",
+   "cash": 3342137.786714717
+  },
+  {
+   "min": 4140,
+   "act": "nav:Şirket 1",
+   "cash": 3342137.786714717
+  },
+  {
+   "min": 4140,
+   "act": "nav:Arsam",
+   "cash": 3342137.786714717
+  },
+  {
+   "min": 4160,
+   "act": "goSell:Sat · Süt",
+   "cash": 3353477.7067147186
+  },
+  {
+   "min": 4160,
+   "act": "nav:Şirket 1",
+   "cash": 3353477.7067147186
+  },
+  {
+   "min": 4160,
+   "act": "nav:Arsam",
+   "cash": 3353477.7067147186
+  },
+  {
+   "min": 4180,
+   "act": "goSell:Sat · Süt",
+   "cash": 3349217.6267147204
+  },
+  {
+   "min": 4180,
+   "act": "nav:Şirket 1",
+   "cash": 3349217.6267147204
+  },
+  {
+   "min": 4180,
+   "act": "nav:Arsam",
+   "cash": 3349217.6267147204
+  },
+  {
+   "min": 4200,
+   "act": "goSell:Sat · Süt",
+   "cash": 3344958.2827147217
+  },
+  {
+   "min": 4200,
+   "act": "nav:Şirket 1",
+   "cash": 3344958.2827147217
+  },
+  {
+   "min": 4200,
+   "act": "nav:Arsam",
+   "cash": 3344958.2827147217
+  },
+  {
+   "min": 4220,
+   "act": "goSell:Sat · Süt",
+   "cash": 3356300.042714723
+  },
+  {
+   "min": 4220,
+   "act": "nav:Şirket 1",
+   "cash": 3356300.042714723
+  },
+  {
+   "min": 4220,
+   "act": "nav:Arsam",
+   "cash": 3356300.042714723
+  },
+  {
+   "min": 4240,
+   "act": "goSell:Sat · Süt",
+   "cash": 3349773.4507147246
+  },
+  {
+   "min": 4240,
+   "act": "nav:Şirket 1",
+   "cash": 3349773.4507147246
+  },
+  {
+   "min": 4240,
+   "act": "nav:Arsam",
+   "cash": 3349773.4507147246
+  },
+  {
+   "min": 4260,
+   "act": "goSell:Sat · Süt",
+   "cash": 3345517.970714725
+  },
+  {
+   "min": 4260,
+   "act": "nav:Şirket 1",
+   "cash": 3345517.970714725
+  },
+  {
+   "min": 4260,
+   "act": "nav:Arsam",
+   "cash": 3345517.970714725
+  },
+  {
+   "min": 4280,
+   "act": "goSell:Sat · Süt",
+   "cash": 3356873.5307147247
+  },
+  {
+   "min": 4280,
+   "act": "nav:Şirket 1",
+   "cash": 3356873.5307147247
+  },
+  {
+   "min": 4280,
+   "act": "nav:Arsam",
+   "cash": 3356873.5307147247
+  },
+  {
+   "min": 4300,
+   "act": "goSell:Sat · Süt",
+   "cash": 3352629.0907147243
+  },
+  {
+   "min": 4300,
+   "act": "nav:Şirket 1",
+   "cash": 3352629.0907147243
+  },
+  {
+   "min": 4300,
+   "act": "nav:Arsam",
+   "cash": 3352629.0907147243
+  },
+  {
+   "min": 4320,
+   "act": "goSell:Sat · Süt",
+   "cash": 3346113.538714723
+  },
+  {
+   "min": 4320,
+   "act": "nav:Şirket 1",
+   "cash": 3346113.538714723
+  },
+  {
+   "min": 4320,
+   "act": "nav:Arsam",
+   "cash": 3346113.538714723
+  },
+  {
+   "min": 4340,
+   "act": "goSell:Sat · Süt",
+   "cash": 3357470.938714723
+  },
+  {
+   "min": 4340,
+   "act": "nav:Şirket 1",
+   "cash": 3357470.938714723
+  },
+  {
+   "min": 4340,
+   "act": "nav:Arsam",
+   "cash": 3357470.938714723
+  },
+  {
+   "min": 4360,
+   "act": "nav:Şirket 1",
+   "cash": 3728568.6683549685
+  },
+  {
+   "min": 4360,
+   "act": "nav:Arsam",
+   "cash": 3728568.6683549685
+  },
+  {
+   "min": 4360,
+   "act": "nav:Şirket 1",
+   "cash": 3728568.6683549685
+  },
+  {
+   "min": 4380,
+   "act": "nav:Arsam",
+   "cash": 3722054.5883549685
+  },
+  {
+   "min": 4380,
+   "act": "goSell:Sat · Süt",
+   "cash": 3722054.5883549685
+  },
+  {
+   "min": 4380,
+   "act": "nav:Şirket 1",
+   "cash": 3722054.5883549685
+  },
+  {
+   "min": 4400,
+   "act": "nav:Arsam",
+   "cash": 3733417.1403549677
+  },
+  {
+   "min": 4400,
+   "act": "goSell:Sat · Süt",
+   "cash": 3733417.1403549677
+  },
+  {
+   "min": 4400,
+   "act": "nav:Şirket 1",
+   "cash": 3733417.1403549677
+  },
+  {
+   "min": 4420,
+   "act": "nav:Arsam",
+   "cash": 3726908.2123549664
+  },
+  {
+   "min": 4420,
+   "act": "goSell:Sat · Süt",
+   "cash": 3726908.2123549664
+  },
+  {
+   "min": 4420,
+   "act": "nav:Şirket 1",
+   "cash": 3726908.2123549664
+  },
+  {
+   "min": 4440,
+   "act": "nav:Arsam",
+   "cash": 3722672.0523549654
+  },
+  {
+   "min": 4440,
+   "act": "goSell:Sat · Süt",
+   "cash": 3722672.0523549654
+  },
+  {
+   "min": 4440,
+   "act": "nav:Şirket 1",
+   "cash": 3722672.0523549654
+  },
+  {
+   "min": 4460,
+   "act": "nav:Arsam",
+   "cash": 3734036.9963549646
+  },
+  {
+   "min": 4460,
+   "act": "goSell:Sat · Süt",
+   "cash": 3734036.9963549646
+  },
+  {
+   "min": 4460,
+   "act": "nav:Şirket 1",
+   "cash": 3734036.9963549646
+  },
+  {
+   "min": 4480,
+   "act": "nav:Arsam",
+   "cash": 3727529.5403549643
+  },
+  {
+   "min": 4480,
+   "act": "goSell:Sat · Süt",
+   "cash": 3727529.5403549643
+  },
+  {
+   "min": 4480,
+   "act": "nav:Şirket 1",
+   "cash": 3727529.5403549643
+  },
+  {
+   "min": 4500,
+   "act": "nav:Arsam",
+   "cash": 3723295.220354964
+  },
+  {
+   "min": 4500,
+   "act": "goSell:Sat · Süt",
+   "cash": 3723295.220354964
+  },
+  {
+   "min": 4500,
+   "act": "nav:Şirket 1",
+   "cash": 3723295.220354964
+  },
+  {
+   "min": 4520,
+   "act": "nav:Arsam",
+   "cash": 3732388.316354964
+  },
+  {
+   "min": 4520,
+   "act": "goSell:Sat · Süt",
+   "cash": 3732388.316354964
+  },
+  {
+   "min": 4520,
+   "act": "nav:Şirket 1",
+   "cash": 3732388.316354964
+  },
+  {
+   "min": 4540,
+   "act": "nav:Arsam",
+   "cash": 3725883.0683549643
+  },
+  {
+   "min": 4540,
+   "act": "goSell:Sat · Süt",
+   "cash": 3725883.0683549643
+  },
+  {
+   "min": 4540,
+   "act": "nav:Şirket 1",
+   "cash": 3725883.0683549643
+  },
+  {
+   "min": 4560,
+   "act": "nav:Arsam",
+   "cash": 3721651.508354964
+  },
+  {
+   "min": 4560,
+   "act": "goSell:Sat · Süt",
+   "cash": 3721651.508354964
+  },
+  {
+   "min": 4560,
+   "act": "nav:Şirket 1",
+   "cash": 3721651.508354964
+  },
+  {
+   "min": 4580,
+   "act": "nav:Arsam",
+   "cash": 3730746.2603549645
+  },
+  {
+   "min": 4580,
+   "act": "goSell:Sat · Süt",
+   "cash": 3730746.2603549645
+  },
+  {
+   "min": 4580,
+   "act": "nav:Şirket 1",
+   "cash": 3730746.2603549645
+  },
+  {
+   "min": 4600,
+   "act": "nav:Arsam",
+   "cash": 3724242.116354964
+  },
+  {
+   "min": 4600,
+   "act": "goSell:Sat · Süt",
+   "cash": 3724242.116354964
+  },
+  {
+   "min": 4600,
+   "act": "nav:Şirket 1",
+   "cash": 3724242.116354964
+  },
+  {
+   "min": 4620,
+   "act": "nav:Arsam",
+   "cash": 3720012.3963549635
+  },
+  {
+   "min": 4620,
+   "act": "goSell:Sat · Süt",
+   "cash": 3720012.3963549635
+  },
+  {
+   "min": 4620,
+   "act": "nav:Şirket 1",
+   "cash": 3720012.3963549635
+  },
+  {
+   "min": 4640,
+   "act": "dealAcc:Kabul et",
+   "cash": 3653016.870354963
+  },
+  {
+   "min": 4640,
+   "act": "dealGive:Ürünü yolla · 12.000 L",
+   "cash": 3946094.070354963
+  },
+  {
+   "min": 4640,
+   "act": "dealAcc:Kabul et",
+   "cash": 3946094.070354963
+  },
+  {
+   "min": 4660,
+   "act": "confirmOk:Yine de kabul et",
+   "cash": 3939592.2263549627
+  },
+  {
+   "min": 4660,
+   "act": "nav:Arsam",
+   "cash": 3939592.2263549627
+  },
+  {
+   "min": 4660,
+   "act": "goSell:Sat · Süt",
+   "cash": 3939592.2263549627
+  },
+  {
+   "min": 4680,
+   "act": "sellList:Pazara koy",
+   "cash": 3933096.1783549623
+  },
+  {
+   "min": 4680,
+   "act": "sellList:Pazara koy",
+   "cash": 3933096.1783549623
+  },
+  {
+   "min": 4680,
+   "act": "nav:Arsalara git",
+   "cash": 3933096.1783549623
+  },
+  {
+   "min": 4720,
+   "act": "goSell:Sat · Süt",
+   "cash": 3938344.2983549624
+  },
+  {
+   "min": 4720,
+   "act": "sellList:Pazara koy",
+   "cash": 3938344.2983549624
+  },
+  {
+   "min": 4720,
+   "act": "nav:Arsalara git",
+   "cash": 3938344.2983549624
+  },
+  {
+   "min": 4740,
+   "act": "goSell:Sat · Süt",
+   "cash": 3935193.002354963
+  },
+  {
+   "min": 4740,
+   "act": "sellList:Pazara koy",
+   "cash": 3935193.002354963
+  },
+  {
+   "min": 4740,
+   "act": "nav:Arsalara git",
+   "cash": 3935193.002354963
+  },
+  {
+   "min": 4780,
+   "act": "goSell:Sat · Süt",
+   "cash": 3940337.1623549615
+  },
+  {
+   "min": 4780,
+   "act": "sellList:Pazara koy",
+   "cash": 3940337.1623549615
+  },
+  {
+   "min": 4780,
+   "act": "nav:Arsalara git",
+   "cash": 3940337.1623549615
+  },
+  {
+   "min": 4800,
+   "act": "goSell:Sat · Süt",
+   "cash": 3935109.2423549606
+  },
+  {
+   "min": 4800,
+   "act": "sellList:Pazara koy",
+   "cash": 3935109.2423549606
+  },
+  {
+   "min": 4800,
+   "act": "nav:Arsalara git",
+   "cash": 3935109.2423549606
+  },
+  {
+   "min": 4840,
+   "act": "goSell:Sat · Süt",
+   "cash": 3942351.922354963
+  },
+  {
+   "min": 4840,
+   "act": "sellList:Pazara koy",
+   "cash": 3942351.922354963
+  },
+  {
+   "min": 4840,
+   "act": "nav:Arsalara git",
+   "cash": 3942351.922354963
+  },
+  {
+   "min": 4860,
+   "act": "goSell:Sat · Süt",
+   "cash": 3937175.982354963
+  },
+  {
+   "min": 4860,
+   "act": "sellList:Pazara koy",
+   "cash": 3937175.982354963
+  },
+  {
+   "min": 4860,
+   "act": "nav:Arsalara git",
+   "cash": 3937175.982354963
+  },
+  {
+   "min": 4900,
+   "act": "goSell:Sat · Süt",
+   "cash": 3942424.1023549633
+  },
+  {
+   "min": 4900,
+   "act": "sellList:Pazara koy",
+   "cash": 3942424.1023549633
+  },
+  {
+   "min": 4900,
+   "act": "nav:Arsalara git",
+   "cash": 3942424.1023549633
+  },
+  {
+   "min": 4920,
+   "act": "goSell:Sat · Süt",
+   "cash": 3939332.9743549637
+  },
+  {
+   "min": 4920,
+   "act": "sellList:Pazara koy",
+   "cash": 3939332.9743549637
+  },
+  {
+   "min": 4920,
+   "act": "nav:Arsalara git",
+   "cash": 3939332.9743549637
+  },
+  {
+   "min": 4960,
+   "act": "goSell:Sat · Süt",
+   "cash": 3944581.094354964
+  },
+  {
+   "min": 4960,
+   "act": "sellList:Pazara koy",
+   "cash": 3944581.094354964
+  },
+  {
+   "min": 4960,
+   "act": "nav:Arsalara git",
+   "cash": 3944581.094354964
+  },
+  {
+   "min": 4980,
+   "act": "goSell:Sat · Süt",
+   "cash": 3939360.994354964
+  },
+  {
+   "min": 4980,
+   "act": "sellList:Pazara koy",
+   "cash": 3939360.994354964
+  },
+  {
+   "min": 4980,
+   "act": "nav:Arsalara git",
+   "cash": 3939360.994354964
+  },
+  {
+   "min": 5020,
+   "act": "goSell:Sat · Süt",
+   "cash": 3944517.114354963
+  },
+  {
+   "min": 5020,
+   "act": "sellList:Pazara koy",
+   "cash": 3944517.114354963
+  },
+  {
+   "min": 5020,
+   "act": "nav:Arsalara git",
+   "cash": 3944517.114354963
+  },
+  {
+   "min": 5040,
+   "act": "goSell:Sat · Süt",
+   "cash": 3939295.1743549625
+  },
+  {
+   "min": 5040,
+   "act": "sellList:Pazara koy",
+   "cash": 3939295.1743549625
+  },
+  {
+   "min": 5040,
+   "act": "nav:Arsalara git",
+   "cash": 3939295.1743549625
+  },
+  {
+   "min": 5080,
+   "act": "goSell:Sat · Süt",
+   "cash": 3946522.858354962
+  },
+  {
+   "min": 5080,
+   "act": "sellList:Pazara koy",
+   "cash": 3946522.858354962
+  },
+  {
+   "min": 5080,
+   "act": "nav:Arsalara git",
+   "cash": 3946522.858354962
+  },
+  {
+   "min": 5100,
+   "act": "goSell:Sat · Süt",
+   "cash": 3941299.4463549615
+  },
+  {
+   "min": 5100,
+   "act": "sellList:Pazara koy",
+   "cash": 3941299.4463549615
+  },
+  {
+   "min": 5100,
+   "act": "nav:Arsalara git",
+   "cash": 3941299.4463549615
+  },
+  {
+   "min": 5140,
+   "act": "goSell:Sat · Süt",
+   "cash": 3946455.5663549607
+  },
+  {
+   "min": 5140,
+   "act": "sellList:Pazara koy",
+   "cash": 3946455.5663549607
+  },
+  {
+   "min": 5140,
+   "act": "nav:Arsalara git",
+   "cash": 3946455.5663549607
+  },
+  {
+   "min": 5160,
+   "act": "goSell:Sat · Süt",
+   "cash": 3941233.9943549605
+  },
+  {
+   "min": 5160,
+   "act": "sellList:Pazara koy",
+   "cash": 3941233.9943549605
+  },
+  {
+   "min": 5160,
+   "act": "nav:Arsalara git",
+   "cash": 3941233.9943549605
+  },
+  {
+   "min": 5200,
+   "act": "goSell:Sat · Süt",
+   "cash": 3948487.43835496
+  },
+  {
+   "min": 5200,
+   "act": "sellList:Pazara koy",
+   "cash": 3948487.43835496
+  },
+  {
+   "min": 5200,
+   "act": "nav:Arsalara git",
+   "cash": 3948487.43835496
+  },
+  {
+   "min": 5220,
+   "act": "goSell:Sat · Süt",
+   "cash": 3943355.198354961
+  },
+  {
+   "min": 5220,
+   "act": "sellList:Pazara koy",
+   "cash": 3943355.198354961
+  },
+  {
+   "min": 5220,
+   "act": "nav:Arsalara git",
+   "cash": 3943355.198354961
+  },
+  {
+   "min": 5260,
+   "act": "goSell:Sat · Süt",
+   "cash": 3950784.6383549627
+  },
+  {
+   "min": 5260,
+   "act": "sellList:Pazara koy",
+   "cash": 3950784.6383549627
+  },
+  {
+   "min": 5260,
+   "act": "nav:Arsalara git",
+   "cash": 3950784.6383549627
+  },
+  {
+   "min": 5280,
+   "act": "goSell:Sat · Süt",
+   "cash": 3945654.2383549637
+  },
+  {
+   "min": 5280,
+   "act": "sellList:Pazara koy",
+   "cash": 3945654.2383549637
+  },
+  {
+   "min": 5280,
+   "act": "nav:Arsalara git",
+   "cash": 3945654.2383549637
+  },
+  {
+   "min": 5320,
+   "act": "goSell:Sat · Süt",
+   "cash": 3953089.566354965
+  },
+  {
+   "min": 5320,
+   "act": "sellList:Pazara koy",
+   "cash": 3953089.566354965
+  },
+  {
+   "min": 5320,
+   "act": "nav:Arsalara git",
+   "cash": 3953089.566354965
+  },
+  {
+   "min": 5340,
+   "act": "goSell:Sat · Süt",
+   "cash": 3947964.686354965
+  },
+  {
+   "min": 5340,
+   "act": "sellList:Pazara koy",
+   "cash": 3947964.686354965
+  },
+  {
+   "min": 5340,
+   "act": "nav:Arsalara git",
+   "cash": 3947964.686354965
+  },
+  {
+   "min": 5380,
+   "act": "goSell:Sat · Süt",
+   "cash": 3955411.0543549648
+  },
+  {
+   "min": 5380,
+   "act": "sellList:Pazara koy",
+   "cash": 3955411.0543549648
+  },
+  {
+   "min": 5380,
+   "act": "nav:Arsalara git",
+   "cash": 3955411.0543549648
+  },
+  {
+   "min": 5400,
+   "act": "goSell:Sat · Süt",
+   "cash": 3952383.4063549656
+  },
+  {
+   "min": 5400,
+   "act": "sellList:Pazara koy",
+   "cash": 3952383.4063549656
+  },
+  {
+   "min": 5400,
+   "act": "nav:Arsalara git",
+   "cash": 3952383.4063549656
+  },
+  {
+   "min": 5440,
+   "act": "goSell:Sat · Süt",
+   "cash": 3959841.4583549662
+  },
+  {
+   "min": 5440,
+   "act": "sellList:Pazara koy",
+   "cash": 3959841.4583549662
+  },
+  {
+   "min": 5440,
+   "act": "nav:Arsalara git",
+   "cash": 3959841.4583549662
+  },
+  {
+   "min": 5460,
+   "act": "goSell:Sat · Süt",
+   "cash": 3954727.1583549664
+  },
+  {
+   "min": 5460,
+   "act": "sellList:Pazara koy",
+   "cash": 3954727.1583549664
+  },
+  {
+   "min": 5460,
+   "act": "nav:Arsalara git",
+   "cash": 3954727.1583549664
+  },
+  {
+   "min": 5500,
+   "act": "goSell:Sat · Süt",
+   "cash": 3962198.458354967
+  },
+  {
+   "min": 5500,
+   "act": "sellList:Pazara koy",
+   "cash": 3962198.458354967
+  },
+  {
+   "min": 5500,
+   "act": "nav:Arsalara git",
+   "cash": 3962198.458354967
+  },
+  {
+   "min": 5520,
+   "act": "goSell:Sat · Süt",
+   "cash": 3957086.4583549676
+  },
+  {
+   "min": 5520,
+   "act": "sellList:Pazara koy",
+   "cash": 3957086.4583549676
+  },
+  {
+   "min": 5520,
+   "act": "nav:Arsalara git",
+   "cash": 3957086.4583549676
+  },
+  {
+   "min": 5560,
+   "act": "goSell:Sat · Süt",
+   "cash": 3964587.750354967
+  },
+  {
+   "min": 5560,
+   "act": "sellList:Pazara koy",
+   "cash": 3964587.750354967
+  },
+  {
+   "min": 5560,
+   "act": "nav:Arsalara git",
+   "cash": 3964587.750354967
+  },
+  {
+   "min": 5580,
+   "act": "goSell:Sat · Süt",
+   "cash": 3959495.5303549664
+  },
+  {
+   "min": 5580,
+   "act": "sellList:Pazara koy",
+   "cash": 3959495.5303549664
+  },
+  {
+   "min": 5580,
+   "act": "nav:Arsalara git",
+   "cash": 3959495.5303549664
+  },
+  {
+   "min": 5620,
+   "act": "goSell:Sat · Süt",
+   "cash": 3967015.590354966
+  },
+  {
+   "min": 5620,
+   "act": "sellList:Pazara koy",
+   "cash": 3967015.590354966
+  },
+  {
+   "min": 5620,
+   "act": "nav:Arsalara git",
+   "cash": 3967015.590354966
+  },
+  {
+   "min": 5640,
+   "act": "goSell:Sat · Süt",
+   "cash": 3961925.210354966
+  },
+  {
+   "min": 5640,
+   "act": "sellList:Pazara koy",
+   "cash": 3961925.210354966
+  },
+  {
+   "min": 5640,
+   "act": "nav:Arsalara git",
+   "cash": 3961925.210354966
+  },
+  {
+   "min": 5680,
+   "act": "goSell:Sat · Süt",
+   "cash": 3969579.6823549643
+  },
+  {
+   "min": 5680,
+   "act": "sellList:Pazara koy",
+   "cash": 3969579.6823549643
+  },
+  {
+   "min": 5680,
+   "act": "nav:Arsalara git",
+   "cash": 3969579.6823549643
+  },
+  {
+   "min": 5700,
+   "act": "goSell:Sat · Süt",
+   "cash": 3964563.362354963
+  },
+  {
+   "min": 5700,
+   "act": "sellList:Pazara koy",
+   "cash": 3964563.362354963
+  },
+  {
+   "min": 5700,
+   "act": "nav:Arsalara git",
+   "cash": 3964563.362354963
+  },
+  {
+   "min": 5740,
+   "act": "goSell:Sat · Süt",
+   "cash": 3972251.1383549627
+  },
+  {
+   "min": 5740,
+   "act": "sellList:Pazara koy",
+   "cash": 3972251.1383549627
+  },
+  {
+   "min": 5740,
+   "act": "nav:Arsalara git",
+   "cash": 3972251.1383549627
+  },
+  {
+   "min": 5760,
+   "act": "goSell:Sat · Süt",
+   "cash": 3967236.658354963
+  },
+  {
+   "min": 5760,
+   "act": "sellList:Pazara koy",
+   "cash": 3967236.658354963
+  },
+  {
+   "min": 5760,
+   "act": "nav:Arsalara git",
+   "cash": 3967236.658354963
+  },
+  {
+   "min": 5800,
+   "act": "goSell:Sat · Süt",
+   "cash": 3974993.618354963
+  },
+  {
+   "min": 5800,
+   "act": "sellList:Pazara koy",
+   "cash": 3974993.618354963
+  },
+  {
+   "min": 5800,
+   "act": "nav:Arsalara git",
+   "cash": 3974993.618354963
+  },
+  {
+   "min": 5820,
+   "act": "goSell:Sat · Süt",
+   "cash": 3972134.330354963
+  },
+  {
+   "min": 5820,
+   "act": "sellList:Pazara koy",
+   "cash": 3972134.330354963
+  },
+  {
+   "min": 5820,
+   "act": "nav:Arsalara git",
+   "cash": 3972134.330354963
+  },
+  {
+   "min": 5860,
+   "act": "goSell:Sat · Süt",
+   "cash": 3979894.3263549623
+  },
+  {
+   "min": 5860,
+   "act": "sellList:Pazara koy",
+   "cash": 3979894.3263549623
+  },
+  {
+   "min": 5860,
+   "act": "nav:Arsalara git",
+   "cash": 3979894.3263549623
+  },
+  {
+   "min": 5880,
+   "act": "goSell:Sat · Süt",
+   "cash": 3974956.1143549616
+  },
+  {
+   "min": 5880,
+   "act": "sellList:Pazara koy",
+   "cash": 3974956.1143549616
+  },
+  {
+   "min": 5880,
+   "act": "nav:Arsalara git",
+   "cash": 3974956.1143549616
+  },
+  {
+   "min": 5920,
+   "act": "goSell:Sat · Süt",
+   "cash": 3985014.178354961
+  },
+  {
+   "min": 5920,
+   "act": "sellList:Pazara koy",
+   "cash": 3985014.178354961
+  },
+  {
+   "min": 5920,
+   "act": "nav:Arsalara git",
+   "cash": 3985014.178354961
+  },
+  {
+   "min": 5940,
+   "act": "goSell:Sat · Süt",
+   "cash": 3980105.498354962
+  },
+  {
+   "min": 5940,
+   "act": "sellList:Pazara koy",
+   "cash": 3980105.498354962
+  },
+  {
+   "min": 5940,
+   "act": "nav:Arsalara git",
+   "cash": 3980105.498354962
+  },
+  {
+   "min": 5980,
+   "act": "goSell:Sat · Süt",
+   "cash": 3988026.6783549637
+  },
+  {
+   "min": 5980,
+   "act": "sellList:Pazara koy",
+   "cash": 3988026.6783549637
+  },
+  {
+   "min": 5980,
+   "act": "nav:Arsalara git",
+   "cash": 3988026.6783549637
+  },
+  {
+   "min": 6000,
+   "act": "goSell:Sat · Süt",
+   "cash": 3985257.918354963
+  },
+  {
+   "min": 6000,
+   "act": "sellList:Pazara koy",
+   "cash": 3985257.918354963
+  },
+  {
+   "min": 6000,
+   "act": "nav:Arsalara git",
+   "cash": 3985257.918354963
+  },
+  {
+   "min": 6040,
+   "act": "goSell:Sat · Süt",
+   "cash": 3993182.134354963
+  },
+  {
+   "min": 6040,
+   "act": "sellList:Pazara koy",
+   "cash": 3993182.134354963
+  },
+  {
+   "min": 6040,
+   "act": "nav:Arsalara git",
+   "cash": 3993182.134354963
+  },
+  {
+   "min": 6060,
+   "act": "goSell:Sat · Süt",
+   "cash": 3990413.9263549643
+  },
+  {
+   "min": 6060,
+   "act": "sellList:Pazara koy",
+   "cash": 3990413.9263549643
+  },
+  {
+   "min": 6060,
+   "act": "nav:Arsalara git",
+   "cash": 3990413.9263549643
+  },
+  {
+   "min": 6100,
+   "act": "goSell:Sat · Süt",
+   "cash": 3998347.1583549655
+  },
+  {
+   "min": 6100,
+   "act": "sellList:Pazara koy",
+   "cash": 3998347.1583549655
+  },
+  {
+   "min": 6100,
+   "act": "nav:Arsalara git",
+   "cash": 3998347.1583549655
+  },
+  {
+   "min": 6120,
+   "act": "goSell:Sat · Süt",
+   "cash": 3993448.598354966
+  },
+  {
+   "min": 6120,
+   "act": "sellList:Pazara koy",
+   "cash": 3993448.598354966
+  },
+  {
+   "min": 6120,
+   "act": "nav:Arsalara git",
+   "cash": 3993448.598354966
+  },
+  {
+   "min": 6160,
+   "act": "goSell:Sat · Süt",
+   "cash": 4001393.422354967
+  },
+  {
+   "min": 6160,
+   "act": "sellList:Pazara koy",
+   "cash": 4001393.422354967
+  },
+  {
+   "min": 6160,
+   "act": "nav:Arsalara git",
+   "cash": 4001393.422354967
+  },
+  {
+   "min": 6180,
+   "act": "goSell:Sat · Süt",
+   "cash": 3998636.8063549674
+  },
+  {
+   "min": 6180,
+   "act": "sellList:Pazara koy",
+   "cash": 3998636.8063549674
+  },
+  {
+   "min": 6180,
+   "act": "nav:Arsalara git",
+   "cash": 3998636.8063549674
+  },
+  {
+   "min": 6220,
+   "act": "goSell:Sat · Süt",
+   "cash": 4006588.8983549676
+  },
+  {
+   "min": 6220,
+   "act": "sellList:Pazara koy",
+   "cash": 4006588.8983549676
+  },
+  {
+   "min": 6220,
+   "act": "nav:Arsalara git",
+   "cash": 4006588.8983549676
+  },
+  {
+   "min": 6240,
+   "act": "goSell:Sat · Süt",
+   "cash": 4001695.398354967
+  },
+  {
+   "min": 6240,
+   "act": "sellList:Pazara koy",
+   "cash": 4001695.398354967
+  },
+  {
+   "min": 6240,
+   "act": "nav:Arsalara git",
+   "cash": 4001695.398354967
+  },
+  {
+   "min": 6280,
+   "act": "goSell:Sat · Süt",
+   "cash": 4009653.010354967
+  },
+  {
+   "min": 6280,
+   "act": "sellList:Pazara koy",
+   "cash": 4009653.010354967
+  },
+  {
+   "min": 6280,
+   "act": "nav:Arsalara git",
+   "cash": 4009653.010354967
+  },
+  {
+   "min": 6300,
+   "act": "goSell:Sat · Süt",
+   "cash": 4006903.0183549663
+  },
+  {
+   "min": 6300,
+   "act": "sellList:Pazara koy",
+   "cash": 4006903.0183549663
+  },
+  {
+   "min": 6300,
+   "act": "nav:Arsalara git",
+   "cash": 4006903.0183549663
+  },
+  {
+   "min": 6340,
+   "act": "goSell:Sat · Süt",
+   "cash": 4014903.8703549677
+  },
+  {
+   "min": 6340,
+   "act": "sellList:Pazara koy",
+   "cash": 4014903.8703549677
+  },
+  {
+   "min": 6340,
+   "act": "nav:Arsalara git",
+   "cash": 4014903.8703549677
+  },
+  {
+   "min": 6360,
+   "act": "goSell:Sat · Süt",
+   "cash": 4010031.806354968
+  },
+  {
+   "min": 6360,
+   "act": "sellList:Pazara koy",
+   "cash": 4010031.806354968
+  },
+  {
+   "min": 6360,
+   "act": "nav:Arsalara git",
+   "cash": 4010031.806354968
+  },
+  {
+   "min": 6400,
+   "act": "goSell:Sat · Süt",
+   "cash": 4018035.694354965
+  },
+  {
+   "min": 6400,
+   "act": "sellList:Pazara koy",
+   "cash": 4018035.694354965
+  },
+  {
+   "min": 6400,
+   "act": "nav:Arsalara git",
+   "cash": 4018035.694354965
+  },
+  {
+   "min": 6420,
+   "act": "goSell:Sat · Süt",
+   "cash": 4015360.2223549634
+  },
+  {
+   "min": 6420,
+   "act": "sellList:Pazara koy",
+   "cash": 4015360.2223549634
+  },
+  {
+   "min": 6420,
+   "act": "nav:Arsalara git",
+   "cash": 4015360.2223549634
+  },
+  {
+   "min": 6460,
+   "act": "goSell:Sat · Süt",
+   "cash": 4021383.9023549613
+  },
+  {
+   "min": 6460,
+   "act": "sellList:Pazara koy",
+   "cash": 4021383.9023549613
+  },
+  {
+   "min": 6460,
+   "act": "nav:Arsalara git",
+   "cash": 4021383.9023549613
+  },
+  {
+   "min": 6480,
+   "act": "goSell:Sat · Süt",
+   "cash": 4018759.2143549607
+  },
+  {
+   "min": 6480,
+   "act": "sellList:Pazara koy",
+   "cash": 4018759.2143549607
+  },
+  {
+   "min": 6480,
+   "act": "nav:Arsalara git",
+   "cash": 4018759.2143549607
+  },
+  {
+   "min": 6520,
+   "act": "goSell:Sat · Süt",
+   "cash": 4024785.65435496
+  },
+  {
+   "min": 6520,
+   "act": "sellList:Pazara koy",
+   "cash": 4024785.65435496
+  },
+  {
+   "min": 6520,
+   "act": "nav:Arsalara git",
+   "cash": 4024785.65435496
+  },
+  {
+   "min": 6540,
+   "act": "goSell:Sat · Süt",
+   "cash": 4022170.2583549605
+  },
+  {
+   "min": 6540,
+   "act": "sellList:Pazara koy",
+   "cash": 4022170.2583549605
+  },
+  {
+   "min": 6540,
+   "act": "nav:Arsalara git",
+   "cash": 4022170.2583549605
+  },
+  {
+   "min": 6580,
+   "act": "goSell:Sat · Süt",
+   "cash": 4028214.1783549613
+  },
+  {
+   "min": 6580,
+   "act": "sellList:Pazara koy",
+   "cash": 4028214.1783549613
+  },
+  {
+   "min": 6580,
+   "act": "nav:Arsalara git",
+   "cash": 4028214.1783549613
+  },
+  {
+   "min": 6600,
+   "act": "goSell:Sat · Süt",
+   "cash": 4023437.978354962
+  },
+  {
+   "min": 6600,
+   "act": "sellList:Pazara koy",
+   "cash": 4023437.978354962
+  },
+  {
+   "min": 6600,
+   "act": "nav:Arsalara git",
+   "cash": 4023437.978354962
+  },
+  {
+   "min": 6640,
+   "act": "goSell:Sat · Süt",
+   "cash": 4031658.3423549635
+  },
+  {
+   "min": 6640,
+   "act": "sellList:Pazara koy",
+   "cash": 4031658.3423549635
+  },
+  {
+   "min": 6640,
+   "act": "nav:Arsalara git",
+   "cash": 4031658.3423549635
+  },
+  {
+   "min": 6660,
+   "act": "goSell:Sat · Süt",
+   "cash": 4026922.1623549648
+  },
+  {
+   "min": 6660,
+   "act": "sellList:Pazara koy",
+   "cash": 4026922.1623549648
+  },
+  {
+   "min": 6660,
+   "act": "nav:Arsalara git",
+   "cash": 4026922.1623549648
+  },
+  {
+   "min": 6680,
+   "act": "tab:Artırmaya bak",
+   "cash": 4037785.982354966
+  },
+  {
+   "min": 6680,
+   "act": "bid:Teklif ver ₺759.000",
+   "cash": 3278785.982354966
+  },
+  {
+   "min": 6680,
+   "act": "nav:Arsam",
+   "cash": 3278785.982354966
+  },
+  {
+   "min": 6700,
+   "act": "goSell:Sat · Süt",
+   "cash": 3276223.302354967
+  },
+  {
+   "min": 6700,
+   "act": "sellList:Pazara koy",
+   "cash": 3276223.302354967
+  },
+  {
+   "min": 6700,
+   "act": "nav:Arsalara git",
+   "cash": 3276223.302354967
+  },
+  {
+   "min": 6720,
+   "act": "goSell:Sat · Süt",
+   "cash": 3271488.9623549683
+  },
+  {
+   "min": 6720,
+   "act": "sellList:Pazara koy",
+   "cash": 3271488.9623549683
+  },
+  {
+   "min": 6720,
+   "act": "nav:Arsalara git",
+   "cash": 3271488.9623549683
+  },
+  {
+   "min": 6740,
+   "act": "tab:Artırmaya bak",
+   "cash": 4041354.6223549694
+  },
+  {
+   "min": 6740,
+   "act": "bid:Teklif ver ₺836.798",
+   "cash": 3204556.6223549694
+  },
+  {
+   "min": 6740,
+   "act": "nav:Arsam",
+   "cash": 3204556.6223549694
+  },
+  {
+   "min": 6760,
+   "act": "goSell:Sat · Süt",
+   "cash": 3202035.43435497
+  },
+  {
+   "min": 6760,
+   "act": "sellList:Pazara koy",
+   "cash": 3202035.43435497
+  },
+  {
+   "min": 6760,
+   "act": "nav:Arsalara git",
+   "cash": 3202035.43435497
+  },
+  {
+   "min": 6780,
+   "act": "goSell:Sat · Süt",
+   "cash": 3197350.77435497
+  },
+  {
+   "min": 6780,
+   "act": "sellList:Pazara koy",
+   "cash": 3197350.77435497
+  },
+  {
+   "min": 6780,
+   "act": "nav:Arsalara git",
+   "cash": 3197350.77435497
+  },
+  {
+   "min": 6820,
+   "act": "goSell:Sat · Süt",
+   "cash": 3203577.774354971
+  },
+  {
+   "min": 6820,
+   "act": "sellList:Pazara koy",
+   "cash": 3203577.774354971
+  },
+  {
+   "min": 6820,
+   "act": "nav:Arsalara git",
+   "cash": 3203577.774354971
+  },
+  {
+   "min": 6840,
+   "act": "goSell:Sat · Süt",
+   "cash": 3198891.2743549715
+  },
+  {
+   "min": 6840,
+   "act": "sellList:Pazara koy",
+   "cash": 3198891.2743549715
+  },
+  {
+   "min": 6840,
+   "act": "nav:Arsalara git",
+   "cash": 3198891.2743549715
+  },
+  {
+   "min": 6860,
+   "act": "tab:Artırmaya bak",
+   "cash": 4046604.6143549713
+  },
+  {
+   "min": 6860,
+   "act": "bid:Teklif ver ₺922.570",
+   "cash": 3124034.6143549713
+  },
+  {
+   "min": 6860,
+   "act": "nav:Arsam",
+   "cash": 3124034.6143549713
+  },
+  {
+   "min": 6880,
+   "act": "goSell:Sat · Süt",
+   "cash": 3121534.5863549714
+  },
+  {
+   "min": 6880,
+   "act": "sellList:Pazara koy",
+   "cash": 3121534.5863549714
+  },
+  {
+   "min": 6880,
+   "act": "nav:Arsalara git",
+   "cash": 3121534.5863549714
+  },
+  {
+   "min": 6900,
+   "act": "goSell:Sat · Süt",
+   "cash": 3116857.7463549725
+  },
+  {
+   "min": 6900,
+   "act": "sellList:Pazara koy",
+   "cash": 3116857.7463549725
+  },
+  {
+   "min": 6900,
+   "act": "nav:Arsalara git",
+   "cash": 3116857.7463549725
+  },
+  {
+   "min": 6920,
+   "act": "tab:Artırmaya bak",
+   "cash": 4050350.9063549736
+  },
+  {
+   "min": 6920,
+   "act": "bid:Teklif ver ₺1,02 mn",
+   "cash": 3033216.9063549736
+  },
+  {
+   "min": 6920,
+   "act": "nav:Arsam",
+   "cash": 3033216.9063549736
+  },
+  {
+   "min": 6940,
+   "act": "goSell:Sat · Süt",
+   "cash": 3028540.3423549742
+  },
+  {
+   "min": 6940,
+   "act": "sellList:Pazara koy",
+   "cash": 3028540.3423549742
+  },
+  {
+   "min": 6940,
+   "act": "nav:Arsalara git",
+   "cash": 3028540.3423549742
+  },
+  {
+   "min": 6960,
+   "act": "goSell:Sat · Süt",
+   "cash": 3026049.790354973
+  },
+  {
+   "min": 6960,
+   "act": "sellList:Pazara koy",
+   "cash": 3026049.790354973
+  },
+  {
+   "min": 6960,
+   "act": "nav:Arsalara git",
+   "cash": 3026049.790354973
+  },
+  {
+   "min": 7000,
+   "act": "goSell:Sat · Süt",
+   "cash": 3032301.998354972
+  },
+  {
+   "min": 7000,
+   "act": "sellList:Pazara koy",
+   "cash": 3032301.998354972
+  },
+  {
+   "min": 7000,
+   "act": "nav:Arsalara git",
+   "cash": 3032301.998354972
+  },
+  {
+   "min": 7020,
+   "act": "goSell:Sat · Süt",
+   "cash": 3027580.5383549705
+  },
+  {
+   "min": 7020,
+   "act": "sellList:Pazara koy",
+   "cash": 3027580.5383549705
+  },
+  {
+   "min": 7020,
+   "act": "nav:Arsalara git",
+   "cash": 3027580.5383549705
+  },
+  {
+   "min": 7060,
+   "act": "goSell:Sat · Süt",
+   "cash": 3033734.858354971
+  },
+  {
+   "min": 7060,
+   "act": "sellList:Pazara koy",
+   "cash": 3033734.858354971
+  },
+  {
+   "min": 7060,
+   "act": "nav:Arsalara git",
+   "cash": 3033734.858354971
+  },
+  {
+   "min": 7080,
+   "act": "goSell:Sat · Süt",
+   "cash": 3028899.7783549726
+  },
+  {
+   "min": 7080,
+   "act": "sellList:Pazara koy",
+   "cash": 3028899.7783549726
+  },
+  {
+   "min": 7080,
+   "act": "nav:Arsalara git",
+   "cash": 3028899.7783549726
+  },
+  {
+   "min": 7100,
+   "act": "tab:Artırmaya bak",
+   "cash": 4058949.474354972
+  },
+  {
+   "min": 7100,
+   "act": "bid:Teklif ver ₺1,12 mn",
+   "cash": 2937558.474354972
+  },
+  {
+   "min": 7100,
+   "act": "nav:Arsam",
+   "cash": 2937558.474354972
+  },
+  {
+   "min": 7120,
+   "act": "goSell:Sat · Süt",
+   "cash": 2932721.554354971
+  },
+  {
+   "min": 7120,
+   "act": "sellList:Pazara koy",
+   "cash": 2932721.554354971
+  },
+  {
+   "min": 7120,
+   "act": "nav:Arsalara git",
+   "cash": 2932721.554354971
+  },
+  {
+   "min": 7140,
+   "act": "goSell:Sat · Süt",
+   "cash": 2927885.0023549707
+  },
+  {
+   "min": 7140,
+   "act": "sellList:Pazara koy",
+   "cash": 2927885.0023549707
+  },
+  {
+   "min": 7140,
+   "act": "nav:Arsalara git",
+   "cash": 2927885.0023549707
+  },
+  {
+   "min": 7160,
+   "act": "tab:Artırmaya bak",
+   "cash": 4060040.9223549725
+  },
+  {
+   "min": 7160,
+   "act": "bid:Teklif ver ₺1,24 mn",
+   "cash": 2823705.9223549725
+  },
+  {
+   "min": 7160,
+   "act": "nav:Arsam",
+   "cash": 2823705.9223549725
+  },
+  {
+   "min": 7180,
+   "act": "goSell:Sat · Süt",
+   "cash": 2818885.5623549735
+  },
+  {
+   "min": 7180,
+   "act": "sellList:Pazara koy",
+   "cash": 2818885.5623549735
+  },
+  {
+   "min": 7180,
+   "act": "nav:Arsalara git",
+   "cash": 2818885.5623549735
+  }
+ ],
+ "probe": {
+  "ilk": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": []
+  },
+  "plots": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "depo": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "market": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "sell": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "auction": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "company": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "crew": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "invest": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "bank": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "report": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "compete": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "news": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "club": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "genis": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": []
+  }
+ },
+ "nw": [
+  [
+   360,
+   3019028,
+   2164799
+  ],
+  [
+   720,
+   3233787,
+   2193374
+  ],
+  [
+   1080,
+   3454385,
+   2222613
+  ],
+  [
+   1440,
+   3658239,
+   2254022
+  ],
+  [
+   1800,
+   3880573,
+   2284921
+  ],
+  [
+   2160,
+   4247340,
+   2467432
+  ],
+  [
+   2520,
+   4448546,
+   2491886
+  ],
+  [
+   2880,
+   4658146,
+   2510087
+  ],
+  [
+   3240,
+   4825071,
+   2528135
+  ],
+  [
+   3600,
+   5024571,
+   2925174
+  ],
+  [
+   3960,
+   5229357,
+   3333725
+  ],
+  [
+   4320,
+   5379754,
+   3346114
+  ],
+  [
+   4680,
+   5503557,
+   3933096
+  ],
+  [
+   5040,
+   5673048,
+   3939295
+  ],
+  [
+   5400,
+   5898642,
+   3952383
+  ],
+  [
+   5760,
+   6090927,
+   3967237
+  ],
+  [
+   6120,
+   6292860,
+   3993449
+  ],
+  [
+   6480,
+   6476061,
+   4018759
+  ],
+  [
+   6840,
+   6656277,
+   3198891
+  ],
+  [
+   7200,
+   6822594,
+   2816237
+  ]
+ ],
+ "loadSec": 0.91,
+ "fps": {
+  "fps": 60.49727429863051,
+  "worst": 16.800000000000182
+ },
+ "state": {
+  "tut": 7,
+  "goals": [
+   "bina",
+   "satis",
+   "pazar",
+   "soz"
+  ],
+  "ach": [
+   "hasat",
+   "tezgah"
+  ],
+  "plots": 1,
+  "builds": [
+   "tarla"
+  ],
+  "deals": 2,
+  "income": 6085362.045636808
+ },
+ "start": 2500000,
+ "end": 6822593.951056965,
+ "saveOk": true
+}

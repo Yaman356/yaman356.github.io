@@ -34,7 +34,7 @@ PROBE = r"""
   for (const el of document.querySelectorAll('button, [data-a], select, input, a')) {
     if (!vis(el)) continue;
     const r = el.getBoundingClientRect();
-    if (r.right > vw + 1 || r.left < -1) out.offscreen.push(label(el));
+    if ((r.right > vw + 1 || r.left < -1) && !el.closest('.world')) out.offscreen.push(label(el));  // harita kaydırılabilir: kenardaki etiket hata değil
     if (r.bottom < 0 || r.top > vh) continue;
     if (Math.min(r.height, r.width) < 32 && !el.closest('svg') && el.tagName !== 'A') out.tiny.push({ t: label(el), w: Math.round(r.width), h: Math.round(r.height) });
     const cx = Math.min(vw - 1, Math.max(0, r.left + r.width / 2)), cy = Math.min(vh - 1, Math.max(0, r.top + r.height / 2));
@@ -75,9 +75,14 @@ NEXT = r"""
   if (!el && s.tut === 5) el = pick('[data-a="dealAcc"]') || (ui.tab !== 'company' && pick('[data-a="nav"][data-v="company"]'));
   if (!el && s.tut === 6) el = pick('[data-a="tab"][data-v="auction"]') || (ui.tab !== 'market' && pick('[data-a="nav"][data-v="market"]'));
   if (!el && ui.tab !== 'company') el = q('[data-a="nav"][data-v="company"] .badge').length ? pick('[data-a="nav"][data-v="company"]') : null;
-  if (!el && ui.tab !== 'plots' && !q('.todo').length && s.tut >= 7) el = pick('[data-a="nav"][data-v="plots"]');
-  if (!el) el = pick('[data-a="dealAcc"]');
+  // Şirket sekmesindeyken önce elindeki malı sözleşmeye yolla; yeni teklifi ancak açık sözleşme yoksa kabul et
   if (!el) el = pick('[data-a="dealGive"]');
+  if (!el && !s.deals.active.length) el = pick('[data-a="dealAcc"]');
+  // Artırmada en ucuz arsaya bir kez teklif ver; önde olduğu sürece bekle
+  if (!el && ui.tab === 'auction' && !s.auctions.some(a => a.bidder === 'me')) { const nx = a => Math.ceil(Math.max(a.start, a.bid * 1.05)), c = s.auctions.filter(a => !a.plot && nx(a) <= s.money).sort((x, y) => nx(x) - nx(y))[0]; if (c) el = pick('[data-a="bid"][data-id="' + c.id + '"]'); }
+  // Satış ekranına geldiyse sat: önce pazara koy (daha iyi fiyat), olmazsa toptancıya
+  if (!el && ui.tab === 'sell') el = pick('[data-a="sellList"]') || pick('[data-a="sellw"]');
+  if (!el && ui.tab !== 'plots' && !q('.todo').length && s.tut >= 7) el = pick('[data-a="nav"][data-v="plots"]');
   if (!el) el = pick('.todo [data-a]');
   if (!el) el = pick('[data-a="build"]', /Tarla/);
   if (!el) el = pick('[data-a="sellw"]');
@@ -122,11 +127,12 @@ def main():
             if el and idle < 3:
                 key = el.get_attribute('data-a') + ':' + ' '.join(el.inner_text().split())[:50]
                 try:
-                    el.click(timeout=2000); page.wait_for_timeout(250)
+                    el.click(timeout=2000); page.wait_for_timeout(900 if key.split(':')[0] in ('qdetail', 'openPlot', 'focus', 'wopen', 'nav', 'tab') else 250)  # kart odaklama yumuşak kaydırır; bitmeden sonraki düğmeye basılmasın
                     M['log'].append({'min': minutes, 'act': key, 'cash': page.evaluate('window.__tezgah.state.money')})
                     if shots < 12: snap(page, out, f'10-adim-{shots:02d}'); shots += 1
                 except Exception as e:
-                    M['log'].append({'min': minutes, 'act': key, 'fail': str(e)[:120]})
+                    why = el.evaluate("e => { const r = e.getBoundingClientRect(), a = []; for (let x = e; x; x = x.parentElement) { const c = getComputedStyle(x); if (c.display === 'none' || c.visibility !== 'visible' || +c.opacity === 0 || x.hidden) a.push((x.id || x.className || x.tagName) + ':' + c.display + '/' + c.visibility + '/' + c.opacity); } const h = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2), w = document.querySelector('.world'), wr = w && w.getBoundingClientRect(); return { conn: e.isConnected, r: [r.x, r.y, r.width, r.height].map(Math.round), gizli: a, hit: h && (h.className || h.tagName), world: wr && [wr.y, wr.height].map(Math.round), sy: scrollY, main: document.getElementById('main').className, secs: [...document.querySelectorAll('#main > section')].map(x => x.dataset.k + ':' + Math.round(x.getBoundingClientRect().y)).join(' ') }; }")
+                    M['log'].append({'min': minutes, 'act': key, 'fail': str(e)[:600], 'neden': why})
                     M['probe'].setdefault('tiklanamayan', []).append(key)
                 idle += 1
                 continue
