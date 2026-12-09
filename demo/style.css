@@ -593,3 +593,24 @@ details.help[open] > summary::before { content: "×"; }
   .hero img { height: 76px; object-position: 50% 50%; }
   .hero .ribbon { transform: scale(.86); }
 }
+/* Tur 5: Sat ekranında iki yol yan yana, kulüp tanıtım kutuları */
+.sell .row.head h3 { display: flex; align-items: center; gap: 8px; }
+.sduo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 4px; }
+.sopt { display: flex; flex-direction: column; gap: 3px; padding: 10px; border-radius: 12px; background: var(--soft); border: 1.5px solid transparent; }
+.sopt b { font-size: 18px; }
+.sopt.best { border-color: var(--gold, var(--accent)); }
+.sbar { display: block; height: 6px; border-radius: 3px; background: #0003; overflow: hidden; }
+.sbar i { display: block; height: 100%; background: #8aa0b5; }
+.sopt.best .sbar i { background: var(--gold, var(--accent)); }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+.tile { display: flex; flex-direction: column; gap: 2px; padding: 10px; border-radius: 12px; background: var(--soft); }
+.tile .te { font-size: 26px; line-height: 1.2; }
+.bigstep .bsflow { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.bigstep .arr { color: var(--gold, var(--accent)); font-weight: 700; font-size: 18px; }
+.qbuild button.rec { box-shadow: 0 0 0 2px var(--gold, var(--accent)); position: relative; }
+.qbuild button.rec::after { content: "Önerilen"; position: absolute; top: -9px; right: 6px; font-size: 11px; padding: 1px 6px; border-radius: 8px; background: var(--gold, var(--accent)); color: #1b1408; }
+button.sopt { text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.sopt .sgo { margin-top: 4px; align-self: stretch; text-align: center; padding: 8px; border-radius: 10px; font-weight: 700; border: 1.5px solid var(--line); }
+.sopt.best .sgo { background: var(--gold, var(--accent)); color: #1b1408; border-color: transparent; }
+/* Uzun düğme yazısı telefonda sayfayı yana taşırmasın */
+.btn { max-width: 100%; white-space: normal; }

@@ -86,6 +86,8 @@ NEXT = r"""
   let el = pick('#sheet [data-a="confirmOk"]') || pick('.away [data-a="awayOk"]');
   if (!el) el = pick('#sheet .qbuild [data-a="build"]', /Tarla/);
   if (!el) el = pick('#sheet .qacts [data-a]:not([data-a="qdetail"])');
+  // Hızlı panelde yapılacak bir şey kalmadıysa (ör. kuracak para yok) paneli kapat; arkadaki düğmeler örtülü kalmasın
+  if (!el && q('#sheet .qp').length) el = pick('#sheet [data-a="qclose"]');
   if (!el) el = pick('[data-a="recipePick"]', /Süt/);
   if (!el) el = pick('[data-a="lineGo"]', /Üretime başla/);
   // Rehber adımları (0'dan): 4 pazara koy, 5 sipariş kabul et, 6 arsa artırmasına bak
@@ -149,6 +151,7 @@ def main():
                 try:
                     el.click(timeout=2000); page.wait_for_timeout(900 if key.split(':')[0] in ('qdetail', 'openPlot', 'focus', 'wopen', 'nav', 'tab') else 250)  # kart odaklama yumuşak kaydırır; bitmeden sonraki düğmeye basılmasın
                     M['log'].append({'min': minutes, 'act': key, 'cash': page.evaluate('window.__tezgah.state.money')})
+                    if page.evaluate('document.documentElement.scrollWidth > innerWidth + 1 || innerWidth > 361'): M['probe'].setdefault('yanaTasma', []).append(key)  # oyun sırasında anlık yana taşma
                     if shots < 12: snap(page, out, f'10-adim-{shots:02d}'); shots += 1
                 except Exception as e:
                     why = el.evaluate("e => { const r = e.getBoundingClientRect(), a = []; for (let x = e; x; x = x.parentElement) { const c = getComputedStyle(x); if (c.display === 'none' || c.visibility !== 'visible' || +c.opacity === 0 || x.hidden) a.push((x.id || x.className || x.tagName) + ':' + c.display + '/' + c.visibility + '/' + c.opacity); } const h = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2), w = document.querySelector('.world'), wr = w && w.getBoundingClientRect(); return { conn: e.isConnected, r: [r.x, r.y, r.width, r.height].map(Math.round), gizli: a, hit: h && (h.className || h.tagName), world: wr && [wr.y, wr.height].map(Math.round), sy: scrollY, main: document.getElementById('main').className, secs: [...document.querySelectorAll('#main > section')].map(x => x.dataset.k + ':' + Math.round(x.getBoundingClientRect().y)).join(' ') }; }")
@@ -192,7 +195,7 @@ def write(out, M):
     P = {k: v for k, v in M['probe'].items() if isinstance(v, dict)}
     uniq = lambda key: sorted({json.dumps(x, ensure_ascii=False) for v in P.values() for x in v.get(key, [])})
     small, covered, tiny, clipped = uniq('small'), uniq('covered'), uniq('tiny'), uniq('clipped')
-    toast = uniq('toastCovers'); overflow = [k for k, v in P.items() if v.get('overflowX')]; offs = uniq('offscreen')
+    toast = uniq('toastCovers'); overflow = [k for k, v in P.items() if v.get('overflowX')] + sorted(set(M['probe'].get('yanaTasma', [])))[:3]; offs = uniq('offscreen')
     # Teknik (otomatik): hata, akıcılık, açılış, kayıt
     tek = 10 - min(4, len(M['errors'])) - (1 if M['fps']['fps'] < 50 else 0) - (0.5 if M['fps']['worst'] > 100 else 0) - (0.5 if M['loadSec'] > 2 else 0) - (2 if not M['saveOk'] else 0) - 0.5 * len(M['probe'].get('tiklanamayan', []))
     # Teknik görsel (otomatik kısım): çakışma, küçük yazı, taşma, kırpılma, küçük dokunma hedefi
