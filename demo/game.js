@@ -895,13 +895,15 @@
     },
     bowlBack() { ui.bowl = null; },
     focus(d) { ui.tab = 'plots'; ui.open = +d.plot; ui.focusPlot = +d.plot; },
-    tab(d) { if (!tabOpen(d.v)) d = { v: 'plots' }; ui.tab = d.v; ui.last[navOf(d.v)[0]] = d.v; if (d.v === 'news') { s.unread = 0; ui.away = null; } window.scrollTo(0, 0); },
+    tab(d) { if (d.v === 'depo') d = { v: 'sell' };  // depo satış ekranıyla birleşti (10 Ara)
+      if (!tabOpen(d.v)) d = { v: 'plots' }; ui.tab = d.v; ui.last[navOf(d.v)[0]] = d.v; if (d.v === 'news') { s.unread = 0; ui.away = null; } window.scrollTo(0, 0); },
     nav(d) { const g = NAV.find(n => n[0] === d.v); if (g) { const l = ui.last[g[0]]; A.tab({ v: l && tabOpen(l) ? l : g[2].find(tabOpen) || g[2][0] }); } if (ui.newNav === d.v) ui.newNav = null; },
     wopen(d) { ui.open = +d.plot; ui.sheetPlot = wide() ? null : +d.plot; },
     qclose() { ui.sheetPlot = null; },
     qdetail(d) { ui.sheetPlot = null; ui.open = +d.plot; ui.focusPlot = +d.plot; },
     openPlot(d) { ui.open = ui.open === +d.plot ? null : +d.plot || null; if (ui.open) ui.focusPlot = ui.open; },
     frac(d) { ui.frac = +d.v; },
+    pick(d) { const f = C[d.c]; if (f) f({ value: String(d.v), dataset: { ...d }, blur() {} }); },
     mode(d) { s.mode = d.v === 'adv' ? 'adv' : 'basit'; toast(adv() ? 'Gelişmiş görünüm: otomasyon ve fiyat kuralları açık' : 'Basit görünüm: yalnızca temel kontroller'); },
     hold(d) { s.hold = s.hold || {}; if (+d.v) { s.hold[d.p] = +d.v; toast(P[d.p].n + ' olay başlayana dek saklanacak'); } else delete s.hold[d.p]; },
     goSellP(d) { const pl = s.plots.filter(x => (x.inv[d.p] || 0) > 0).sort((a, b) => b.inv[d.p] - a.inv[d.p])[0]; if (!pl) return toast('Depoda yok'); A.goSell({ plot: pl.id, p: d.p }); },
@@ -1320,7 +1322,7 @@
     h += btn(`Yık · iade ${fmt(b.spent * (freeSwapOk() ? 1 : 0.5))}`, 'demolish', { plot: pl.id }, 'ghost') + `</div><p class="small muted">${freeSwapOk() ? 'İlk 2 günde bir kez tam iade.' : 'Yıkınca harcamanın yarısı geri gelir.'}</p>`;  // uzun düğme yazısı telefonda sayfayı yana taşırıyordu
     if (prod && b.level >= 3 && b.lines.length < 3) {
       const free = freePlots(pl);
-      h += free.length ? `<div class="row wrap small"><label for="ex${pl.id}">Yeni hat için genişle</label><select id="ex${pl.id}" data-c="sel" data-k="ex${pl.id}">${free.map(o => `<option value="${o.id}" ${ui.sel['ex' + pl.id] == o.id ? 'selected' : ''}>Arsa ${o.id}</option>`).join('')}</select>${btn('Genişlet ' + fmt(bt.cost), 'expand', { plot: pl.id })}</div><p class="muted small">Bina seçilen boş arsaya yayılır ve ikinci bir hat açılır; bina tek kalır.</p>`
+      h += free.length ? `<div class="row wrap small"><label for="ex${pl.id}">Yeni hat için genişle</label>${choose('ex' + pl.id, 'sel', free.map(o => [o.id, 'Arsa ' + o.id]), ui.sel['ex' + pl.id] || free[0].id, { k: 'ex' + pl.id })}${btn('Genişlet ' + fmt(bt.cost), 'expand', { plot: pl.id })}</div><p class="muted small">Bina seçilen boş arsaya yayılır ve ikinci bir hat açılır; bina tek kalır.</p>`
         : `<p class="muted small">Yeni hat için ${R[pl.region].n} bölgesinde boş bir arsan olmalı.</p>`;
     } else if (prod && b.level < 3) h += '<p class="muted small">3. seviyeden sonra bina, aynı bölgedeki boş bir arsaya genişleyerek yeni hat açabilir.</p>';
     }
@@ -1333,7 +1335,7 @@
     if (items.some(p => pl.inv[p] > 0)) h += fracSeg();
     if (!items.length) h += `<p class="muted small">${b.type === 'dukkan' ? 'Raflar boş. Pazar sekmesinden mal al ya da kendi üretimini buraya taşı.' : 'Depo boş.'}</p>`;
     const others = otherPlots(pl);
-    if (items.length && others.length) h += `<div class="row small"><label for="mv${pl.id}">Taşıma hedefi</label><select id="mv${pl.id}" data-c="sel" data-k="mv${pl.id}">${others.map(o => `<option value="${o.id}" ${ui.sel['mv' + pl.id] == o.id ? 'selected' : ''}>Arsa ${o.id} · ${R[o.region].n}</option>`).join('')}</select></div>`;
+    if (items.length && others.length) h += `<div class="row small"><label for="mv${pl.id}">Taşıma hedefi</label>${choose('mv' + pl.id, 'sel', others.map(o => [o.id, 'Arsa ' + o.id + ' · ' + R[o.region].n]), ui.sel['mv' + pl.id] || others[0].id, { k: 'mv' + pl.id })}</div>`;
     for (const p of items) {
       const q = pl.inv[p] || 0;
       h += `<div class="item"><div class="row"><b class="named">${ic(p, 26)}${P[p].n}</b><span class="num">${q.toLocaleString('tr-TR')} × ${P[p].u} <span class="muted small">(${qtyTxt(p, q)})</span></span></div>`;
@@ -1367,7 +1369,7 @@
       note = (l ? `Pazarda ${l.qty} × ${P[p].u}, birimi ${fmt1(l.price)} · ` : `Üretim çıktıkça birimi ${fmt1(u)} fiyatla ilana eklenir · `) + speedNote(u / mk) + (cur.startsWith('fix:') ? ' · Sabit fiyat piyasa değişse de değişmez.' : ' · Fiyat piyasayla birlikte güncellenir.');
       if (cur.startsWith('fix:')) fix = `<label for="af${id}">Birim fiyat (${sym()})</label><input id="af${id}" class="price" inputmode="decimal" data-c="outFix" data-plot="${pl.id}" data-p="${p}" value="${disp(u).toFixed(2)}">`;
     }
-    return `<div class="grid2 small"><label for="ao${id}">Üretim çıkınca</label><select id="ao${id}" data-c="out" data-plot="${pl.id}" data-p="${p}">${opts.map(([v, l]) => `<option value="${v}" ${sel === v ? 'selected' : ''}>${l}</option>`).join('')}</select>${fix}</div>${note ? `<p class="muted small">${note}</p>` : ''}`;
+    return `<div class="grid2 small"><label for="ao${id}">Üretim çıkınca</label>${choose('ao' + id, 'out', opts, sel, { plot: pl.id, p })}${fix}</div>${note ? `<p class="muted small">${note}</p>` : ''}`;
   }
 
   function shopControls(pl, p) {
@@ -1419,7 +1421,7 @@
 
   function viewMarket() {
     const out = [], dst = plot(ui.dest) || s.plots[0];
-    out.push(['dest', `<div class="card"><div class="row wrap"><label for="dest">Teslim arsası</label><select id="dest" data-c="dest">${s.plots.filter(p => !p.part).map(p => `<option value="${p.id}" ${p.id === dst.id ? 'selected' : ''}>Arsa ${p.id} · ${R[p.region].n}${p.b ? ' · ' + B[p.b.type].n : ' · boş'}</option>`).join('')}</select><label for="qty">Miktar (birim)</label><input id="qty" class="price" inputmode="numeric" data-c="qty" value="${ui.qty}"></div><p class="muted small">Fiyatlar teslim fiyatıdır: mal bedeli ve ${R[dst.region].n} bölgesine taşıma dahil.${transMult() > 1 ? ' Taşıma ücretleri şu an zamlı.' : ''}</p></div>`]);
+    out.push(['dest', `<div class="card"><div class="row wrap"><label for="dest">Teslim arsası</label>${choose('dest', 'dest', s.plots.filter(p => !p.part).map(p => [p.id, 'Arsa ' + p.id + (p.b ? ' · ' + B[p.b.type].n : ' · boş')]), dst.id, {}, 'Teslim arsası')}</div><div class="row wrap"><label for="qty">Miktar (birim)</label>${stepper('qty', 'qty', ui.qty, ui.qty >= 100 ? 50 : 10, 1, 500, [[10, '10'], [50, '50'], [100, '100'], [500, '500']])}</div><p class="muted small">Fiyatlar teslim fiyatıdır: mal bedeli ve ${R[dst.region].n} bölgesine taşıma dahil.${transMult() > 1 ? ' Taşıma ücretleri şu an zamlı.' : ''}</p></div>`]);
     const card = k => {
       const wU = price(k) * wBuy() + trans(1, k, dst.region, dst.region);
       let h = `<div class="card"><div class="row head"><h3 class="named">${ic(k, 28)}${P[k].n}</h3><span class="small">${trend(k)}</span></div><p class="muted small">Olağan fiyat ${fmt1(price(k))} / ${P[k].u} · ${WNAME[P[k].w]} yük · 1. seviye ${B[P[k].b].n.toLocaleLowerCase('tr-TR')}: ${qtyTxt(k, 10 * B[P[k].b].scale)} / ${durTxt(P[k].t)}${Object.keys(P[k].in).length ? ' (' + Object.entries(P[k].in).map(([x, q]) => qtyTxt(x, q * B[P[k].b].scale) + ' ' + P[x].n.toLocaleLowerCase('tr-TR')).join(' + ') + ')' : ''}${MACH[k] ? ' · makineler ' + fmt(MACH[k]) + ' (bina ' + fmt(B.fabrika.cost) + ' ayrı)' : ''}</p>${(() => { const bu = wU, se = price(k) * (1 - COMM); return `<p class="small warn alsat">Toptancıdan birimi ${fmt1(bu)} (taşıma dahil) alıp pazarda satarsan eline en fazla ${fmt1(se)} geçer: birimde ${fmt1(bu - se)} zarar. Al-sat kârı; piyasanın altındaki ilanlardan, fiyat düşükken alıp yükselince satmaktan ya da malı fabrikada işlemekten gelir.</p>`; })()}<div class="row"><span>Sistem toptancısı</span><span class="num">${fmt1(wU)}</span>${btn('Al', 'buy', { p: k })}</div>`;
@@ -1455,7 +1457,7 @@
       let h = `<div class="card"><div class="row head"><h3>Arsa ${pl.id} · ${R[pl.region].n}</h3><span class="muted small">emlak vergisi ${fmt(dailyTax(pl))}/gün</span></div><table class="t"><tr><td>Arsa (referans ${fmt(pl.ref)})</td><td>${fmt(q.land)}</td></tr><tr><td>Bina, harcananın yarısı</td><td>${fmt(q.bld)}</td></tr>`;
       if (invTotal(pl)) h += mv ? `<tr><td>Malların taşınması</td><td>${fmt(-q.tr)}</td></tr>` : `<tr><td>Depodaki mal, değerinin yarısı</td><td>${fmt(q.goods)}</td></tr>`;
       h += `<tr><th>Eline geçecek</th><th>${fmt(q.total)}</th></tr></table>`;
-      if (invTotal(pl) && others.length) h += `<div class="row small"><label for="ss${pl.id}">Depodaki mallar</label><select id="ss${pl.id}" data-c="sel" data-k="ss${pl.id}"><option value="0">Sisteme bırak</option>${others.map(o => `<option value="${o.id}" ${mv === o.id ? 'selected' : ''}>Arsa ${ek(o.id, 'e')} taşı</option>`).join('')}</select></div>`;
+      if (invTotal(pl) && others.length) h += `<div class="row small"><label for="ss${pl.id}">Depodaki mallar</label>${choose('ss' + pl.id, 'sel', [[0, 'Sisteme bırak'], ...others.map(o => [o.id, 'Arsa ' + ek(o.id, 'e') + ' taşı'])], mv || 0, { k: 'ss' + pl.id })}</div>`;
       h += `<div class="row wrap">${btn('Sisteme sat ' + fmt(q.total), 'sysSell', { plot: pl.id })}${!pl.b && !invTotal(pl) ? btn('Artırmaya çıkar', 'auctionMine', { plot: pl.id }, 'ghost') : ''}</div>${pl.b ? '<p class="muted small">Sisteme satışta bina yıkılır. Artırmaya çıkarmak için önce binayı yık ve depoyu boşalt.</p>' : ''}</div>`;
       out.push(['s' + pl.id, h]);
     }
@@ -1528,7 +1530,7 @@
     const grp = [['Kasa', Math.max(0, s.money), 'fk'], ['Mevduat', s.pf.DEP || 0, 'fd'], ['Döviz ve altın', ['USD', 'EUR', 'XAU'].reduce((a, k) => a + (s.pf[k] || 0) * bidPx(k), 0), 'fx'], ['Hisse', Object.keys(STOCKS).reduce((a, k) => a + (s.pf[k] || 0) * bidPx(k), 0), 'fs']].filter(x => x[1] > 0), gt = grp.reduce((a, x) => a + x[1], 0) || 1;
     const alloc = `<p class="small muted">Paranın dağılımı</p><div class="flow alloc" aria-hidden="true">${grp.map(x => `<i class="${x[2]}" style="flex:${x[1]}"></i>`).join('')}</div><div class="legend small">${grp.map(x => `<span><i class="${x[2]}"></i>${x[0]} %${Math.round(x[1] / gt * 100)}</span>`).join('')}</div>`;
     out.push(['sum', `<div class="card"><div class="row"><span>Yatırımların</span><b class="num">${fmt(pv)}</b></div>${pv > 0 ? alloc : ''}<div class="row"><span>Kasa</span><span class="num">${fmt(s.money)}</span></div>`
-      + `<div class="row wrap small"><label for="invAmt">İşlem tutarı (${sym()})</label><input id="invAmt" class="price" inputmode="decimal" data-c="invAmt" value="${+disp(ui.invTL).toFixed(s.cur === 'TRY' ? 0 : 2)}"></div>`
+      + `<div class="row wrap small"><label for="invAmt">İşlem tutarı (${sym()})</label>${(() => { const cur = +disp(ui.invTL).toFixed(s.cur === 'TRY' ? 0 : 2), cash = Math.max(0, disp(s.money)); return stepper('invAmt', 'invAmt', cur, roundStep(cur), 0, 1e12, cash > 0 ? [[0.1, '%10'], [0.25, '¼'], [0.5, '½'], [1, 'Tümü']].map(([f, l]) => [Math.floor(cash * f), l]) : []); })()}</div>`
       + `<details class="help"><summary>Yatırım nasıl işler?</summary><p class="muted small">Al ve Sat düğmeleri bu tutar kadar işlem yapar. Bu piyasa oyun içidir ve gerçek piyasayı izlemez; bir oyun günü piyasada bir haftaya denk gelir.</p></details></div>`]);
     out.push(['dep', `<div class="card"><h3>Vadeli mevduat</h3><div class="row"><span>Yıllık faiz %${Math.round(DEPOSIT_RATE * 100)} · %15 stopaj sonrası her gün eklenir</span><b class="num">${fmt(s.pf.DEP || 0)}</b></div><div class="row wrap">${btn('Yatır', 'trade', { asset: 'DEP', side: 'buy' })}${s.pf.DEP > 0 ? btn('Çek', 'trade', { asset: 'DEP', side: 'sell' }, 'ghost') + btn('Tümünü çek', 'trade', { asset: 'DEP', side: 'sellall' }, 'ghost') : ''}</div></div>`]);
     out.push(['fx', '<div class="card"><h3>Döviz ve altın</h3>' + ['USD', 'EUR', 'XAU'].map(assetRow).join('') + '</div>']);
@@ -1577,7 +1579,7 @@
       for (const c of okC) {
         const el = eligible(c);
         h += `<div class="item"><div class="row"><span>${WK[c.type].n} ${esc(c.name)} ${stars(c.star)}<br><span class="small muted">${WK[c.type].desc(WK[c.type].eff[c.star - 1])}</span></span><span class="num">${fmt(c.wage)}/gün</span></div>`;
-        h += el.length ? `<div class="row wrap small"><label for="hp${c.id}">Çalışacağı arsa</label><select id="hp${c.id}" data-c="sel" data-k="hp${c.id}">${el.map(pl => `<option value="${pl.id}" ${ui.sel['hp' + c.id] == pl.id ? 'selected' : ''}>Arsa ${pl.id} · ${B[pl.b.type].n}</option>`).join('')}</select>${btn('İşe al', 'hire', { id: c.id })}</div>` : `<p class="muted small">${ek(R[r].n, 'de')} bu işçiye uygun boş yuvan yok.</p>`;
+        h += el.length ? `<div class="row wrap small"><label for="hp${c.id}">Çalışacağı arsa</label>${choose('hp' + c.id, 'sel', el.map(pl => [pl.id, 'Arsa ' + pl.id + ' · ' + B[pl.b.type].n]), ui.sel['hp' + c.id] || el[0].id, { k: 'hp' + c.id })}${btn('İşe al', 'hire', { id: c.id })}</div>` : `<p class="muted small">${ek(R[r].n, 'de')} bu işçiye uygun boş yuvan yok.</p>`;
         h += '</div>';
       }
       out.push(['c' + r, h + '</div>']);
@@ -2032,7 +2034,7 @@
     const lim = loanLimit(), r = loanRate(), amt = Math.min(ui.loanTL, lim);
     let b = `<div class="card"><h3>Banka kredisi</h3><details class="help"><summary>Kredi nasıl çalışır?</summary><p class="muted small">Arsaların ve binaların teminat sayılır: limit ${fmt(LOAN_BASE)} + teminatın %${LTV * 100}’ı. Yıllık faiz %${Math.round(r * 100)} (unvan ve kredi kooperatifi indirir). Taksit her oyun günü (bir hafta) kasadan alınır. Üç taksit üst üste ödenmezse banka en değerli arsana el koyar.</p></details>
       <div class="row"><span>Kullanılabilir limit</span><b class="num">${fmt(lim)}</b></div><div class="row"><span>Kalan kredi borcu</span><span class="num">${fmt(loanDebt())}</span></div>${loanDebt() > 0 ? `<div class="flow" aria-hidden="true"><i class="fe" style="flex:${loanDebt()}"></i><i class="fk" style="flex:${lim}"></i></div><div class="legend small"><span><i class="fe"></i>Borç</span><span><i class="fk"></i>Kalan limit</span></div>` : ''}
-      <div class="row wrap small"><label for="loanAmt">Tutar (${sym()})</label><input id="loanAmt" class="price" inputmode="decimal" data-c="loanAmt" value="${+disp(ui.loanTL).toFixed(s.cur === 'TRY' ? 0 : 2)}"></div>`;
+      <div class="row wrap small"><label for="loanAmt">Tutar (${sym()})</label>${(() => { const cur = +disp(ui.loanTL).toFixed(s.cur === 'TRY' ? 0 : 2), L = Math.floor(disp(lim)); return stepper('loanAmt', 'loanAmt', cur, roundStep(cur), 0, Math.max(L, 0), L > 0 ? [[0.25, '¼'], [0.5, '½'], [1, 'Tümü']].map(([f, l]) => [Math.floor(L * f), l]) : []); })()}</div>`;
     b += amt >= 1e5 ? LOAN_TERMS.map(n => { const i = installment(amt, n, r / 52); return `<div class="row small"><span>${fmt(amt)} · ${n} hafta vade<br><span class="muted">taksit ${fmt(i)}/gün · toplam faiz ${fmt(i * n - amt)}</span></span>${btn('Kredi çek', 'loanTake', { v: n })}</div>`; }).join('') : '<p class="small warn">Limitin şu an kredi için yetersiz.</p>';
     if (s.loans.length) b += '<h3 class="small">Kredilerin</h3>' + s.loans.map(l => `<div class="bar loanbar"><i style="width:${(l.k / l.n * 100).toFixed(1)}%"></i></div><div class="row small"><span>${fmt(l.amt)} · ${l.k}/${l.n} taksit · kalan ${fmt(l.left)}${l.miss ? ` · <span class="warn">${l.miss} taksit gecikti</span>` : ''}<br><span class="muted">taksit ${fmt(l.inst)}/gün</span></span>${btn('Erken kapat ' + fmt(l.left * 1.01), 'loanPay', { id: l.id }, 'ghost')}</div>`).join('') + '<p class="muted small">Erken kapamada kalan anaparanın %1’i kadar ücret alınır.</p>';
     out.push(['loan', b + '</div>']);
@@ -2057,15 +2059,15 @@
   // ---------- Gezinme: altta beş hedef, her hedefin içinde alt sekmeler ----------
   // Dayanak: reports/Mobil ticaret oyunu arayüz tasarımı.md (alt çubukta 3-5 hedef, 44-48 px dokunma hedefi).
   const NAV = [
-    ['plots', 'Arsam', ['plots', 'depo']],
+    ['plots', 'Arsam', ['plots', 'crew']],
     ['market', 'Piyasa', ['market', 'sell', 'auction']],
-    ['company', 'Şirket', ['company', 'crew']],
+    ['company', 'Şirket', ['company']],
     ['finance', 'Finans', ['invest', 'bank', 'report']],
     ['compete', 'Rekabet', ['compete', 'news', 'club']],
   ];
-  const SUB = { plots: 'Arsalar', depo: 'Depo', market: 'Al', sell: 'Sat', auction: 'Arsa artırması', company: 'Sözleşme ve marka', crew: 'İşçiler', invest: 'Yatırım', bank: 'Kredi ve vergi', report: 'Rapor', compete: 'Sezon', news: 'Gazete', club: 'Kulüp' };
+  const SUB = { plots: 'Arsalar', depo: 'Depo', market: 'Al', sell: 'Sat ve depo', auction: 'Arsa artırması', company: 'Sözleşme ve marka', crew: 'İşçiler', invest: 'Yatırım', bank: 'Kredi ve vergi', report: 'Rapor', compete: 'Sezon', news: 'Gazete', club: 'Kulüp' };
   // Boyalı sekme başlıkları (konsept tasarım): her bölümün üstünde manzara görseli ve lacivert başlık şeridi
-  const HERO = { plots: [null, 'Arsa ve Bölgeler'], depo: ['uretim', 'Depo ve Stok'], market: ['pazar', 'Piyasa ve Tedarik'], sell: ['pazar', 'Malını Sat'], auction: ['artirma', 'Arsa Açık Artırması'], company: ['sirket', 'Şirket ve Sözleşmeler'], crew: ['uretim', 'Üretim ve İşçiler'], invest: ['finans', 'Yatırımlar'], bank: ['finans', 'Kredi ve Vergi'], report: ['sirket', 'Finans Raporu'], compete: ['rekabet', 'Kooperatif ve Rekabet'], news: ['pazar', 'Kasaba Gazetesi'], club: ['kulup', 'Tüccarlar Kulübü'] };
+  const HERO = { plots: [null, 'Arsa ve Bölgeler'], depo: ['uretim', 'Depo ve Stok'], market: ['pazar', 'Piyasa ve Tedarik'], sell: ['pazar', 'Depo ve Satış'], auction: ['artirma', 'Arsa Açık Artırması'], company: ['sirket', 'Şirket ve Sözleşmeler'], crew: ['uretim', 'Üretim ve İşçiler'], invest: ['finans', 'Yatırımlar'], bank: ['finans', 'Kredi ve Vergi'], report: ['sirket', 'Finans Raporu'], compete: ['rekabet', 'Kooperatif ve Rekabet'], news: ['pazar', 'Kasaba Gazetesi'], club: ['kulup', 'Tüccarlar Kulübü'] };
   const WHEAT = '<svg class="wheat" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 21C9 15 13 10 20 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><g fill="currentColor"><ellipse cx="9" cy="14" rx="1.6" ry="3.2" transform="rotate(40 9 14)"/><ellipse cx="12.5" cy="10.5" rx="1.6" ry="3.2" transform="rotate(40 12.5 10.5)"/><ellipse cx="16" cy="7" rx="1.6" ry="3.2" transform="rotate(40 16 7)"/><ellipse cx="7" cy="11" rx="1.4" ry="2.8" transform="rotate(-50 7 11)"/><ellipse cx="10.5" cy="7.5" rx="1.4" ry="2.8" transform="rotate(-50 10.5 7.5)"/></g></svg>';
   const ribbon = t => `<h2 class="ribbon">${WHEAT}<span>${t}</span>${WHEAT}</h2>`;
   function heroBanner(tab) {
@@ -2106,6 +2108,14 @@
   const confirmSheet = () => { const c = ui.confirm; return `<div class="scrim" data-a="confirmNo"></div><div class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="cfT" aria-describedby="cfB"><h3 id="cfT">${esc(c.title)}</h3><p id="cfB">${c.body}</p><div class="row">${btn('Vazgeç', 'confirmNo', {}, 'ghost')}${btn(esc(c.ok), 'confirmOk', {}, 'danger')}</div></div>`; };
   // Satış ve taşımada işlem gören miktar: stokun dörtte biri, yarısı ya da tamamı
   const part = q => Math.max(1, Math.ceil((q || 0) * (ui.frac || 1)));
+  // Arayüz turu (10 Ara): telefonda açılır liste ve klavye yerine dokunmalı seçim. Seçenek azsa düğme grubu, çoksa liste kalır.
+  const dattr = o => Object.entries(o).map(([k, x]) => `data-${k}="${x}"`).join(' ');
+  const choose = (id, c, opts, cur, extra = {}, label = '') => opts.length <= 4
+    ? `<div class="seg pick" role="group"${label ? ` aria-label="${label}"` : ''}>${opts.map(([v, l]) => `<button type="button" data-a="pick" data-c="${c}" data-v="${v}" ${dattr(extra)} class="${String(cur) === String(v) ? 'on' : ''}" aria-pressed="${String(cur) === String(v)}">${l}</button>`).join('')}</div>`
+    : `<select id="${id}" data-c="${c}" ${dattr(extra)}>${opts.map(([v, l]) => `<option value="${v}" ${String(cur) === String(v) ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
+  const roundStep = v => Math.pow(10, Math.max(0, Math.floor(Math.log10(Math.max(1, v)))));
+  // −/+ ile değişen sayı kutusu; kutuya yazmak da mümkün. Değerler kutuda görünen birimde (para için seçili para birimi).
+  const stepper = (id, c, cur, step, min, max, chips = [], attrs = '') => `<div class="stepper"><button type="button" class="stp" data-a="pick" data-c="${c}" data-v="${Math.max(min, cur - step)}" aria-label="Azalt" ${cur <= min ? 'disabled' : ''}>−</button><input id="${id}" class="price" inputmode="decimal" data-c="${c}" value="${cur}" ${attrs}><button type="button" class="stp" data-a="pick" data-c="${c}" data-v="${Math.min(max, cur + step)}" aria-label="Artır" ${cur >= max ? 'disabled' : ''}>+</button></div>${chips.length ? `<div class="seg pick" role="group" aria-label="Hazır tutar">${chips.map(([v, l]) => `<button type="button" data-a="pick" data-c="${c}" data-v="${v}" class="${String(cur) === String(v) ? 'on' : ''}">${l}</button>`).join('')}</div>` : ''}`;
   const fracSeg = () => `<div class="row small"><span>Satış ve taşıma miktarı</span><div class="seg" role="group" aria-label="Satış ve taşıma miktarı">${[[0.25, '¼'], [0.5, '½'], [1, 'Tümü']].map(([v, l]) => `<button type="button" data-a="frac" data-v="${v}" class="${(ui.frac || 1) === v ? 'on' : ''}" aria-pressed="${(ui.frac || 1) === v}">${l}</button>`).join('')}</div></div>`;
   // Arsa kartının kapalı hali: kimlik, tek durum etiketi, depo doluluğu
   function plotStatus(pl) {
@@ -2230,9 +2240,9 @@
     const vW = q * ws, vM = (gross - comm), vmx = Math.max(vW, vM, 1);
     const duo = `<div class="sduo"><button type="button" class="sopt" data-a="sellw" data-plot="${pl.id}" data-p="${p}" data-q="${q}"><span class="small muted">Toptancı · hemen</span><b class="num">${fmt(vW)}</b><span class="sbar"><i style="width:${(vW / vmx * 100).toFixed(1)}%"></i></span><span class="small muted">birimi ${fmt1(ws)}</span><span class="sgo">Hemen sat</span></button><button type="button" class="sopt best" data-a="sellList"><span class="small">Pazar · alıcı geldikçe</span><b class="num">${fmt(vM)}</b><span class="sbar"><i style="width:${(vM / vmx * 100).toFixed(1)}%"></i></span><span class="small up">+${fmt(Math.max(0, vM - vW))} fazla</span><span class="sgo">Pazara koy</span></button></div><p class="small muted">Miktarı ve fiyatı aşağıdan değiştirebilirsin.</p>`;
     let h = `<div class="card sell"><div class="row head"><h3>${ic(p, 28)} ${P[p].n} sat</h3>${spark(p)}</div>${duo}<details class="help"><summary>Pazar nasıl işler?</summary><p class="muted small">Diğer şirketler ilanını gördükçe parça parça alır. Toptancıdan daha iyi fiyat alırsın ama para hemen gelmez.</p></details>`;
-    h += `<div class="step"><span class="stepn">1</span><label for="sp">Depo</label>${stock.length > 1 ? `<select id="sp" data-c="sp">${stock.map(x => `<option value="${x.id}" ${x.id === pl.id ? 'selected' : ''}>Arsa ${x.id} · ${R[x.region].n}${x.b ? ' · ' + B[x.b.type].n : ''}</option>`).join('')}</select>` : `<span>Arsa ${pl.id} · ${R[pl.region].n}${pl.b ? ' · ' + B[pl.b.type].n : ''}</span>`}</div>`;
+    h += `<div class="step"><span class="stepn">1</span><label for="sp">Depo</label>${stock.length > 1 ? choose('sp', 'sp', stock.map(x => [x.id, 'Arsa ' + x.id + (x.b ? ' · ' + B[x.b.type].n : '')]), pl.id, {}, 'Depo') : `<span>Arsa ${pl.id} · ${R[pl.region].n}${pl.b ? ' · ' + B[pl.b.type].n : ''}</span>`}</div>`;
     h += `<div class="step"><span class="stepn">2</span><span class="lbl">Ürün</span><div class="chips">${prods.map(k => `<button type="button" data-a="sk" data-v="${k}" class="${k === p ? 'on' : ''}" aria-pressed="${k === p}">${ic(k, 22)}<span>${P[k].n}<br><small>${qtyTxt(k, pl.inv[k])}</small></span></button>`).join('')}</div></div>`;
-    h += `<div class="step"><span class="stepn">3</span><label for="sq">Miktar</label><div class="row wrap"><input id="sq" class="price" inputmode="numeric" data-c="sq" value="${q}" aria-describedby="sqh"><span id="sqh" class="small muted">× ${P[p].u} = ${qtyTxt(p, q)} (depoda ${qtyTxt(p, have)})</span></div><div class="seg" role="group" aria-label="Hazır miktar">${[[0.25, '¼'], [0.5, '½'], [1, 'Tümü']].map(([v, l]) => `<button type="button" data-a="sqf" data-v="${v}" class="${q === Math.max(1, Math.ceil(have * v)) ? 'on' : ''}">${l}</button>`).join('')}</div></div>`;
+    h += `<div class="step"><span class="stepn">3</span><label for="sq">Miktar</label><div class="row wrap">${stepper('sq', 'sq', q, Math.max(1, roundStep(have / 10)), 1, Math.max(1, have), [], 'aria-describedby="sqh"')}<span id="sqh" class="small muted">× ${P[p].u} = ${qtyTxt(p, q)} (depoda ${qtyTxt(p, have)})</span></div><div class="seg" role="group" aria-label="Hazır miktar">${[[0.25, '¼'], [0.5, '½'], [1, 'Tümü']].map(([v, l]) => `<button type="button" data-a="sqf" data-v="${v}" class="${q === Math.max(1, Math.ceil(have * v)) ? 'on' : ''}">${l}</button>`).join('')}</div></div>`;
     h += `<div class="step"><span class="stepn">4</span><span class="lbl">Fiyat <span class="muted small">· piyasa ${fmt1(price(p) * qPrem(p))} / ${P[p].u}</span></span><div class="opts">${PRICE_OPT.map(([v, n, sub]) => { const u = Math.round(price(p) * qPrem(p) * v * 10) / 10, on = +ui.sm === v || (!ui.sm && v === 1); return `<button type="button" class="opt ${on ? 'on' : ''}" data-a="sm" data-v="${v}" aria-pressed="${on}"><b>${n}</b><span class="num">${fmt1(u)}</span><small>${sub}<br>${longDur(sellMinNew(p, q, u))}</small></button>`; }).join('')}</div>`;
     if (adv()) h += `<div class="row wrap small"><label for="spc">Kendi fiyatım (${sym()})</label><input id="spc" class="price" inputmode="decimal" data-c="spc" value="${ui.sm === 'c' && ui.spc ? +disp(ui.spc).toFixed(2) : ''}" placeholder="${+disp(price(p) * qPrem(p)).toFixed(2)}">${ui.sm === 'c' ? `<span class="small">${speedNote(unit / (price(p) * qPrem(p)))}</span>` : ''}</div>`;
     h += `</div><table class="t"><tr><td>Satış tutarı (${q.toLocaleString('tr-TR')} × ${fmt1(unit)})</td><td>${fmt(gross)}</td></tr><tr><td>Komisyon (%${COMM * 100})</td><td class="down">${fmt(-comm)}</td></tr><tr><th>Eline geçecek</th><th>${fmt(gross - comm)}</th></tr>${(() => { const c = unitCost(pl, p); if (!c) return ''; const k2 = gross - comm - (pl.rented ? gross * RENT : 0) - c * q; return `<tr><td>Kârın (birim maliyet ≈${fmt1(c)}${pl.rented ? ', kira %' + RENT * 100 + ' düşüldü' : ''})</td><td class="${k2 < 0 ? 'down' : 'up'}">${k2 < 0 ? 'zarar ' : 'kâr '}${fmt(Math.abs(k2))}</td></tr>`; })()}<tr><td>Tahmini satış süresi</td><td>${longDur(sellMinNew(p, q, unit))}</td></tr></table>`;
@@ -2382,7 +2392,7 @@
     bw.setPins(ui.bowl.standing);
   }
 
-  const VIEWS = { depo: viewDepo, club: viewClub, sell: viewSell, bank: () => viewCompany().filter(x => x[0] === 'loan' || x[0] === 'tax'), company: () => viewCompany().filter(x => x[0] !== 'loan' && x[0] !== 'tax'), compete: viewCompete, invest: viewInvest, crew: viewCrew, plots: viewPlots, market: viewMarket, auction: viewAuction, news: viewNews, report: viewReport };
+  const VIEWS = { depo: viewDepo, club: viewClub, sell: () => [...viewSell(), ...(s.plots.some(pl => pl.b) ? viewDepo().map(([k, h]) => ['d_' + k, h]) : [])], bank: () => viewCompany().filter(x => x[0] === 'loan' || x[0] === 'tax'), company: () => viewCompany().filter(x => x[0] !== 'loan' && x[0] !== 'tax'), compete: viewCompete, invest: viewInvest, crew: viewCrew, plots: viewPlots, market: viewMarket, auction: viewAuction, news: viewNews, report: viewReport };
   const TABS = [['plots', 'Arsalar'], ['market', 'Pazar'], ['company', 'Şirket'], ['crew', 'İşçiler'], ['invest', 'Yatırım'], ['auction', 'Artırma'], ['compete', 'Rekabet'], ['news', 'Gazete'], ['report', 'Rapor']];
   let root, main, hud, nav, sheet;
 
@@ -2402,6 +2412,9 @@
     old.forEach(el => el.remove());
   }
 
+  // Telefonda hız düğmeleri kasa ile aynı satırda: durdur/devam ve hız (1× → 2× → 4×)
+  const spd2 = () => { if (s.speed) ui.lastSp = s.speed; const ls = ui.lastSp || 1, nx = { 1: 2, 2: 4, 4: 1 }[ls] || 1;
+    return `<div class="spd2" role="group" aria-label="Oyun hızı"><button type="button" class="${s.speed ? '' : 'on'}" data-a="speed" data-v="${s.speed ? 0 : ls}" aria-label="${s.speed ? 'Durdur' : 'Devam et'}">${s.speed ? '❚❚' : '▶'}</button><button type="button" data-a="speed" data-v="${nx}" aria-label="Hız ${ls}×; dokununca ${nx}×">${ls}×</button></div>`; };
   function rankBar() {
     const r = RANKS[rankNow()], nx = RANKS[rankNow() + 1], nw = netWorth();
     ensureComp(); const sp = `<span class="muted"> · Sezon ${s.comp.season}, ${board().findIndex(x => x.me) + 1}. sıra</span>`;
@@ -2410,13 +2423,14 @@
     return `<div class="rank"><div class="row small"><span><b>${r.n}</b> <span class="muted">→ ${nx.n}</span>${sp}</span><span class="num muted">${fmt(nw)} / ${fmt(nx.at)}</span></div><div class="bar" role="progressbar" aria-label="Sonraki unvana ilerleme" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div></div>`;
   }
   function render() {
+    if (ui.tab === 'depo') ui.tab = 'sell';
     checkUnlocks(); if (!tabOpen(ui.tab)) ui.tab = 'plots';
     if (!s.speed) checkGoals();
     if (ui.confirm && ui.confirm.tab !== ui.tab) ui.confirm = null;  // başka sekmeye geçince açık onay kapanır
     const bids = s.auctions.filter(a => a.bidder === 'me').reduce((a, x) => a + x.bid, 0);
     paint(hud, [
       ['top', `<div class="logo">${WHEAT}<span class="brand">Tezgâh</span>${WHEAT}</div>`],
-      ['cash', `<div class="pills"><div class="pill cashpill"><svg class="pic" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><g fill="#c9922e" stroke="#7a5418" stroke-width="1"><ellipse cx="9" cy="17" rx="6" ry="2.4"/><ellipse cx="9" cy="14" rx="6" ry="2.4"/><ellipse cx="15" cy="11" rx="6" ry="2.4"/><ellipse cx="15" cy="8" rx="6" ry="2.4"/></g></svg><div class="cash ${s.money < 0 ? 'down' : ''}">${Math.abs(s.money) < (innerWidth < 400 ? 1e8 : 1e9) ? fmtFull(s.money) : innerWidth < 400 && Math.abs(s.money) < 1e9 ? (s.money < 0 ? '−' : '') + sym() + Math.round(Math.abs(disp(s.money)) / 1e6).toLocaleString('tr-TR') + ' mn' : fmt(s.money)}${(() => { if (s.nwDay == null) s.nwDay = netWorth(); const iv = s.invDay || 0, d = netWorth() - s.nwDay + iv / 2; return `<span class="today ${d < 0 ? 'down' : 'up'}" title="Bugün net değerdeki değişim; bina ve makine yatırımı zarar sayılmaz${iv ? ' (bugünkü yatırım ' + fmt(iv) + ')' : ''}">bugün ${d < 0 ? '▼' : '▲'} ${fmtFull(Math.abs(d))}</span>`; })()}${bids ? `<span class="today muted">teminatta ${fmt(bids)}</span>` : ''}${s.money < 0 ? `<span class="today down" title="Kasa eksideyken üretim bu sınıra kadar sürer; borca günlük faiz işler">ek hesap sınırı ${fmt(overdraft())}</span>` : ''}${taxEst() > 0 ? `<span class="today muted" title="Çeyrek sonunda ödenecek tahmini kurumlar vergisi">vergi payı ≈ ${fmt(taxEst())}</span>` : ''}</div></div><div class="pill daypill"><svg class="pic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg><span><b>${Math.floor(s.t / 1440) + 1}. Gün</b><small>${curSeason().n} · ${String(Math.floor(s.t / 60) % 24).padStart(2, '0')}:00</small></span></div></div>`],
+      ['cash', `<div class="pills"><div class="pill cashpill"><svg class="pic" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><g fill="#c9922e" stroke="#7a5418" stroke-width="1"><ellipse cx="9" cy="17" rx="6" ry="2.4"/><ellipse cx="9" cy="14" rx="6" ry="2.4"/><ellipse cx="15" cy="11" rx="6" ry="2.4"/><ellipse cx="15" cy="8" rx="6" ry="2.4"/></g></svg><div class="cash ${s.money < 0 ? 'down' : ''}">${Math.abs(s.money) < (innerWidth < 400 ? 1e8 : 1e9) ? fmtFull(s.money) : innerWidth < 400 && Math.abs(s.money) < 1e9 ? (s.money < 0 ? '−' : '') + sym() + Math.round(Math.abs(disp(s.money)) / 1e6).toLocaleString('tr-TR') + ' mn' : fmt(s.money)}${(() => { if (s.nwDay == null) s.nwDay = netWorth(); const iv = s.invDay || 0, d = netWorth() - s.nwDay + iv / 2; return `<span class="today ${d < 0 ? 'down' : 'up'}" title="Bugün net değerdeki değişim; bina ve makine yatırımı zarar sayılmaz${iv ? ' (bugünkü yatırım ' + fmt(iv) + ')' : ''}">bugün ${d < 0 ? '▼' : '▲'} ${fmtFull(Math.abs(d))}</span>`; })()}${bids ? `<span class="today muted">teminatta ${fmt(bids)}</span>` : ''}${s.money < 0 ? `<span class="today down" title="Kasa eksideyken üretim bu sınıra kadar sürer; borca günlük faiz işler">ek hesap sınırı ${fmt(overdraft())}</span>` : ''}${taxEst() > 0 ? `<span class="today muted" title="Çeyrek sonunda ödenecek tahmini kurumlar vergisi">vergi payı ≈ ${fmt(taxEst())}</span>` : ''}</div></div><div class="pill daypill"><svg class="pic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg><span><b>${Math.floor(s.t / 1440) + 1}. Gün</b><small>${curSeason().n} · ${String(Math.floor(s.t / 60) % 24).padStart(2, '0')}:00</small></span></div>${spd2()}</div>`],
       ['rank', `<div class="rankrow"><div class="speed" role="group" aria-label="Oyun hızı">${[[0, '❚❚'], [1, '1×'], [2, '2×'], [4, '4×']].map(([v, l]) => `<button type="button" data-a="speed" data-v="${v}" class="${s.speed === v ? 'on' : ''}" aria-label="${v ? 'Hız ' + v + '×' : 'Durdur'}" aria-pressed="${s.speed === v}">${l}</button>`).join('')}</div>${rankBar()}</div>`],
     ]);
     const sub = subTabs();

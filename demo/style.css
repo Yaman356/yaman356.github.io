@@ -646,3 +646,34 @@ button.sopt { text-align: left; font: inherit; color: inherit; cursor: pointer; 
   .hero img { height: 52px; }
   .hero .ribbon { transform: scale(.82); }
 }
+/* Arayüz turu (10 Ara): telefonda üst çubuk tek satır (kasa · gün · hız), altında ince unvan çubuğu */
+.spd2 { display: none; }
+@media (max-width: 899px) {
+  #hud section[data-k="top"] { display: none; }
+  #hud { padding-top: calc(8px + env(safe-area-inset-top, 0px)); gap: 6px; }
+  #hud .rankrow .speed { display: none; }
+  .pills { gap: 6px; }
+  .cashpill { flex: 1 1 auto; min-width: 0; }
+  .spd2 { display: flex; flex: none; border: 1.5px solid #ffffff33; border-radius: 12px; overflow: hidden; background: var(--navy); }
+  .spd2 button { min-width: 44px; min-height: 44px; border: 0; background: none; color: #d8cfb9; font: 700 14px var(--body); cursor: pointer; }
+  .spd2 button.on { background: var(--gold); color: var(--navy); }
+  .spd2 button + button { border-left: 1px solid #ffffff22; }
+}
+@media (max-width: 400px) {
+  .daypill .pic, .cashpill .pic { display: none; }
+  .pill { padding-inline: 9px; }
+}
+/* Dokunmalı seçim: düğme grubu ve −/+ kutusu */
+.seg.pick { display: flex; flex-wrap: wrap; gap: 6px; border: 0; background: none; overflow: visible; }
+.seg.pick button { min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--soft); color: var(--fg); font: 600 14px var(--body); cursor: pointer; flex: 1 1 auto; }
+.seg.pick button.on { border-color: var(--gold, var(--accent)); background: var(--navy2, var(--accent)); color: var(--on-navy, var(--on-accent)); }
+.stepper { display: inline-flex; align-items: stretch; border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--soft); }
+.stepper .stp { min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--fg); font: 700 20px var(--body); cursor: pointer; }
+.stepper .stp:disabled { opacity: .35; cursor: default; }
+.stepper input.price { width: 7.5em; min-width: 0; border: 0; border-inline: 1px solid var(--line); border-radius: 0; text-align: center; font-size: 16px; background: transparent; }
+.seg.pick { width: 100%; }
+.seg.pick button { min-width: 0; }
+@media (max-width: 899px) {
+  /* Üst çubuk tek satır olunca bildirim kasanın üstüne binmesin: çubuğun hemen altında çıkar */
+  #toast { top: calc(70px + env(safe-area-inset-top, 0px)); }
+}
