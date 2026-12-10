@@ -1,0 +1,1613 @@
+{
+ "errors": [],
+ "log": [
+  {
+   "min": 0,
+   "act": "wopen:Bina kur",
+   "cash": 2500000
+  },
+  {
+   "min": 0,
+   "act": "build:Tarla ₺1,6 mn ≈ ₺664 bin/gün",
+   "cash": 1100000
+  },
+  {
+   "min": 0,
+   "act": "qclose:✕",
+   "cash": 1100000
+  },
+  {
+   "min": 20,
+   "act": "recipePick:Süt her 30 dk · günde ~72.000 L",
+   "cash": 1100000
+  },
+  {
+   "min": 20,
+   "act": "lineGo:Üretime başla",
+   "cash": 1100000
+  },
+  {
+   "min": 60,
+   "act": "quickList:Pazara koy",
+   "cash": 1068800
+  },
+  {
+   "min": 80,
+   "act": "nav:Şirket",
+   "cash": 1678312.9840000002
+  },
+  {
+   "min": 80,
+   "act": "dealAcc:Kabul et",
+   "cash": 1678312.9840000002
+  },
+  {
+   "min": 80,
+   "act": "nav:Piyasa",
+   "cash": 1678312.9840000002
+  },
+  {
+   "min": 100,
+   "act": "tab:Arsa artırması",
+   "cash": 1674604.2140000004
+  },
+  {
+   "min": 100,
+   "act": "nav:Şirket 1",
+   "cash": 1674604.2140000004
+  },
+  {
+   "min": 100,
+   "act": "dealGive:Ürünü yolla · 1.500 L",
+   "cash": 1712170.2140000004
+  },
+  {
+   "min": 120,
+   "act": "dealGive:Ürünü yolla · 1.500 L",
+   "cash": 1746027.4440000006
+  },
+  {
+   "min": 120,
+   "act": "nav:Arsam",
+   "cash": 1746027.4440000006
+  },
+  {
+   "min": 160,
+   "act": "dealGive:Yolla",
+   "cash": 1770371.6900000006
+  },
+  {
+   "min": 180,
+   "act": "dealGive:Yolla",
+   "cash": 1792337.6900000006
+  },
+  {
+   "min": 220,
+   "act": "dealGive:Yolla",
+   "cash": 1814303.6900000006
+  },
+  {
+   "min": 240,
+   "act": "dealGive:Yolla",
+   "cash": 1836269.6900000006
+  },
+  {
+   "min": 280,
+   "act": "dealGive:Yolla",
+   "cash": 1858235.6900000006
+  },
+  {
+   "min": 300,
+   "act": "dealGive:Yolla",
+   "cash": 2180201.6900000004
+  },
+  {
+   "min": 340,
+   "act": "quickList:Pazara koy",
+   "cash": 2164601.6900000004
+  },
+  {
+   "min": 360,
+   "act": "quickList:Pazara koy",
+   "cash": 2158439.79
+  },
+  {
+   "min": 400,
+   "act": "quickList:Pazara koy",
+   "cash": 2168791.3640000005
+  },
+  {
+   "min": 420,
+   "act": "quickList:Pazara koy",
+   "cash": 2164987.825000001
+  },
+  {
+   "min": 460,
+   "act": "quickList:Pazara koy",
+   "cash": 2170623.5500000003
+  },
+  {
+   "min": 480,
+   "act": "quickList:Pazara koy",
+   "cash": 2166704.775000001
+  },
+  {
+   "min": 520,
+   "act": "quickList:Pazara koy",
+   "cash": 2174464.3150000027
+  },
+  {
+   "min": 540,
+   "act": "quickList:Pazara koy",
+   "cash": 2170453.875000003
+  },
+  {
+   "min": 580,
+   "act": "quickList:Pazara koy",
+   "cash": 2178029.115000004
+  },
+  {
+   "min": 600,
+   "act": "quickList:Pazara koy",
+   "cash": 2173864.445000003
+  },
+  {
+   "min": 640,
+   "act": "quickList:Pazara koy",
+   "cash": 2181131.2250000015
+  },
+  {
+   "min": 660,
+   "act": "quickList:Pazara koy",
+   "cash": 2176825.420000002
+  },
+  {
+   "min": 700,
+   "act": "quickList:Pazara koy",
+   "cash": 2183810.9000000013
+  },
+  {
+   "min": 720,
+   "act": "quickList:Pazara koy",
+   "cash": 2179435.7400000007
+  },
+  {
+   "min": 760,
+   "act": "quickList:Pazara koy",
+   "cash": 2186281.5400000014
+  },
+  {
+   "min": 780,
+   "act": "quickList:Pazara koy",
+   "cash": 2181777.3700000006
+  },
+  {
+   "min": 820,
+   "act": "quickList:Pazara koy",
+   "cash": 2188365.15
+  },
+  {
+   "min": 840,
+   "act": "quickList:Pazara koy",
+   "cash": 2183793.564999999
+  },
+  {
+   "min": 880,
+   "act": "quickList:Pazara koy",
+   "cash": 2190247.484999999
+  },
+  {
+   "min": 900,
+   "act": "quickList:Pazara koy",
+   "cash": 2185649.224999998
+  },
+  {
+   "min": 940,
+   "act": "quickList:Pazara koy",
+   "cash": 2192048.824999998
+  },
+  {
+   "min": 960,
+   "act": "quickList:Pazara koy",
+   "cash": 2187448.6249999977
+  },
+  {
+   "min": 1000,
+   "act": "quickList:Pazara koy",
+   "cash": 2193852.1049999963
+  },
+  {
+   "min": 1020,
+   "act": "quickList:Pazara koy",
+   "cash": 2189195.6449999963
+  },
+  {
+   "min": 1060,
+   "act": "quickList:Pazara koy",
+   "cash": 2195479.814999996
+  },
+  {
+   "min": 1080,
+   "act": "quickList:Pazara koy",
+   "cash": 2190753.514999997
+  },
+  {
+   "min": 1120,
+   "act": "quickList:Pazara koy",
+   "cash": 2196897.0349999974
+  },
+  {
+   "min": 1140,
+   "act": "quickList:Pazara koy",
+   "cash": 2192108.1699999976
+  },
+  {
+   "min": 1180,
+   "act": "quickList:Pazara koy",
+   "cash": 2198126.559999998
+  },
+  {
+   "min": 1200,
+   "act": "quickList:Pazara koy",
+   "cash": 2193335.7549999985
+  },
+  {
+   "min": 1240,
+   "act": "quickList:Pazara koy",
+   "cash": 2199358.024999999
+  },
+  {
+   "min": 1260,
+   "act": "quickList:Pazara koy",
+   "cash": 2196749.428999999
+  },
+  {
+   "min": 1300,
+   "act": "quickList:Pazara koy",
+   "cash": 2202796.919000001
+  },
+  {
+   "min": 1320,
+   "act": "quickList:Pazara koy",
+   "cash": 2198020.664000002
+  },
+  {
+   "min": 1360,
+   "act": "quickList:Pazara koy",
+   "cash": 2204082.122000003
+  },
+  {
+   "min": 1380,
+   "act": "quickList:Pazara koy",
+   "cash": 2199317.507000003
+  },
+  {
+   "min": 1420,
+   "act": "quickList:Pazara koy",
+   "cash": 2205384.3970000045
+  },
+  {
+   "min": 1440,
+   "act": "quickList:Pazara koy",
+   "cash": 2200617.8420000053
+  },
+  {
+   "min": 1480,
+   "act": "quickList:Pazara koy",
+   "cash": 2206688.612000006
+  },
+  {
+   "min": 1500,
+   "act": "quickList:Pazara koy",
+   "cash": 2201926.422000006
+  },
+  {
+   "min": 1540,
+   "act": "quickList:Pazara koy",
+   "cash": 2210165.3360000057
+  },
+  {
+   "min": 1560,
+   "act": "quickList:Pazara koy",
+   "cash": 2205401.594000006
+  },
+  {
+   "min": 1600,
+   "act": "quickList:Pazara koy",
+   "cash": 2211484.004000006
+  },
+  {
+   "min": 1620,
+   "act": "quickList:Pazara koy",
+   "cash": 2206710.174000006
+  },
+  {
+   "min": 1660,
+   "act": "quickList:Pazara koy",
+   "cash": 2212758.634000006
+  },
+  {
+   "min": 1680,
+   "act": "quickList:Pazara koy",
+   "cash": 2207875.679000006
+  },
+  {
+   "min": 1720,
+   "act": "quickList:Pazara koy",
+   "cash": 2213705.889000004
+  },
+  {
+   "min": 1740,
+   "act": "quickList:Pazara koy",
+   "cash": 2208720.1140000047
+  },
+  {
+   "min": 1780,
+   "act": "quickList:Pazara koy",
+   "cash": 2214344.684000005
+  },
+  {
+   "min": 1800,
+   "act": "quickList:Pazara koy",
+   "cash": 2209353.089000005
+  },
+  {
+   "min": 1840,
+   "act": "quickList:Pazara koy",
+   "cash": 2214966.0190000045
+  },
+  {
+   "min": 1860,
+   "act": "quickList:Pazara koy",
+   "cash": 2209926.894000004
+  },
+  {
+   "min": 1900,
+   "act": "quickList:Pazara koy",
+   "cash": 2215444.764000004
+  },
+  {
+   "min": 1920,
+   "act": "quickList:Pazara koy",
+   "cash": 2210307.6690000035
+  },
+  {
+   "min": 1960,
+   "act": "quickList:Pazara koy",
+   "cash": 2215630.569000004
+  },
+  {
+   "min": 1980,
+   "act": "quickList:Pazara koy",
+   "cash": 2210492.019000004
+  },
+  {
+   "min": 2020,
+   "act": "quickList:Pazara koy",
+   "cash": 2367929.6160000027
+  },
+  {
+   "min": 2040,
+   "act": "quickList:Pazara koy",
+   "cash": 2362888.9390000026
+  },
+  {
+   "min": 2080,
+   "act": "quickList:Pazara koy",
+   "cash": 2368413.987000001
+  },
+  {
+   "min": 2100,
+   "act": "quickList:Pazara koy",
+   "cash": 2363359.342000001
+  },
+  {
+   "min": 2140,
+   "act": "quickList:Pazara koy",
+   "cash": 2368846.1719999993
+  },
+  {
+   "min": 2160,
+   "act": "quickList:Pazara koy",
+   "cash": 2363745.9369999985
+  },
+  {
+   "min": 2200,
+   "act": "quickList:Pazara koy",
+   "cash": 2369142.5569999986
+  },
+  {
+   "min": 2220,
+   "act": "quickList:Pazara koy",
+   "cash": 2363927.861999998
+  },
+  {
+   "min": 2260,
+   "act": "quickList:Pazara koy",
+   "cash": 2369094.5919999974
+  },
+  {
+   "min": 2280,
+   "act": "quickList:Pazara koy",
+   "cash": 2363877.956999997
+  },
+  {
+   "min": 2320,
+   "act": "quickList:Pazara koy",
+   "cash": 2369048.5669999956
+  },
+  {
+   "min": 2340,
+   "act": "quickList:Pazara koy",
+   "cash": 2363878.0069999946
+  },
+  {
+   "min": 2380,
+   "act": "quickList:Pazara koy",
+   "cash": 2370362.8909999924
+  },
+  {
+   "min": 2400,
+   "act": "quickList:Pazara koy",
+   "cash": 2364656.110999992
+  },
+  {
+   "min": 2440,
+   "act": "quickList:Pazara koy",
+   "cash": 2368855.338999992
+  },
+  {
+   "min": 2460,
+   "act": "quickList:Pazara koy",
+   "cash": 2363212.7749999915
+  },
+  {
+   "min": 2500,
+   "act": "quickList:Pazara koy",
+   "cash": 2367531.7869999893
+  },
+  {
+   "min": 2520,
+   "act": "quickList:Pazara koy",
+   "cash": 2361833.7469999897
+  },
+  {
+   "min": 2560,
+   "act": "quickList:Pazara koy",
+   "cash": 2368014.010999989
+  },
+  {
+   "min": 2580,
+   "act": "quickList:Pazara koy",
+   "cash": 2362314.49899999
+  },
+  {
+   "min": 2620,
+   "act": "quickList:Pazara koy",
+   "cash": 2366531.666999991
+  },
+  {
+   "min": 2640,
+   "act": "quickList:Pazara koy",
+   "cash": 2360879.166999991
+  },
+  {
+   "min": 2680,
+   "act": "quickList:Pazara koy",
+   "cash": 2365170.486999993
+  },
+  {
+   "min": 2700,
+   "act": "quickList:Pazara koy",
+   "cash": 2359516.1469999943
+  },
+  {
+   "min": 2740,
+   "act": "quickList:Pazara koy",
+   "cash": 2363811.1469999943
+  },
+  {
+   "min": 2760,
+   "act": "quickList:Pazara koy",
+   "cash": 2360156.4269999946
+  },
+  {
+   "min": 2800,
+   "act": "quickList:Pazara koy",
+   "cash": 2364465.5029999944
+  },
+  {
+   "min": 2820,
+   "act": "quickList:Pazara koy",
+   "cash": 2358821.2829999942
+  },
+  {
+   "min": 2860,
+   "act": "quickList:Pazara koy",
+   "cash": 2365128.9669999937
+  },
+  {
+   "min": 2880,
+   "act": "quickList:Pazara koy",
+   "cash": 2359497.166999994
+  },
+  {
+   "min": 2920,
+   "act": "quickList:Pazara koy",
+   "cash": 2365829.0469999933
+  },
+  {
+   "min": 2940,
+   "act": "quickList:Pazara koy",
+   "cash": 2360199.0869999924
+  },
+  {
+   "min": 2980,
+   "act": "quickList:Pazara koy",
+   "cash": 2364551.5869999924
+  },
+  {
+   "min": 3000,
+   "act": "quickList:Pazara koy",
+   "cash": 2360930.538999994
+  },
+  {
+   "min": 3040,
+   "act": "quickList:Pazara koy",
+   "cash": 2365297.1149999932
+  },
+  {
+   "min": 3060,
+   "act": "quickList:Pazara koy",
+   "cash": 2361677.7229999923
+  },
+  {
+   "min": 3100,
+   "act": "quickList:Pazara koy",
+   "cash": 2366046.046999991
+  },
+  {
+   "min": 3120,
+   "act": "quickList:Pazara koy",
+   "cash": 2360430.3469999908
+  },
+  {
+   "min": 3160,
+   "act": "quickList:Pazara koy",
+   "cash": 2366798.0149999904
+  },
+  {
+   "min": 3180,
+   "act": "quickList:Pazara koy",
+   "cash": 2361183.69499999
+  },
+  {
+   "min": 3220,
+   "act": "quickList:Pazara koy",
+   "cash": 2365573.454999989
+  },
+  {
+   "min": 3240,
+   "act": "quickList:Pazara koy",
+   "cash": 2359970.634999988
+  },
+  {
+   "min": 3280,
+   "act": "quickList:Pazara koy",
+   "cash": 2364367.2029999867
+  },
+  {
+   "min": 3300,
+   "act": "quickList:Pazara koy",
+   "cash": 2358740.4629999874
+  },
+  {
+   "min": 3340,
+   "act": "quickList:Pazara koy",
+   "cash": 2363083.30299999
+  },
+  {
+   "min": 3360,
+   "act": "quickList:Pazara koy",
+   "cash": 2359449.3749999916
+  },
+  {
+   "min": 3400,
+   "act": "quickList:Pazara koy",
+   "cash": 2363800.9549999926
+  },
+  {
+   "min": 3420,
+   "act": "quickList:Pazara koy",
+   "cash": 2358199.514999992
+  },
+  {
+   "min": 3460,
+   "act": "quickList:Pazara koy",
+   "cash": 2364598.186999991
+  },
+  {
+   "min": 3480,
+   "act": "quickList:Pazara koy",
+   "cash": 2358997.6669999906
+  },
+  {
+   "min": 3520,
+   "act": "quickList:Pazara koy",
+   "cash": 2363398.4669999895
+  },
+  {
+   "min": 3540,
+   "act": "quickList:Pazara koy",
+   "cash": 2357799.326999989
+  },
+  {
+   "min": 3580,
+   "act": "quickList:Pazara koy",
+   "cash": 2364202.322999988
+  },
+  {
+   "min": 3600,
+   "act": "quickList:Pazara koy",
+   "cash": 2358609.070999989
+  },
+  {
+   "min": 3640,
+   "act": "quickList:Pazara koy",
+   "cash": 2363062.310999991
+  },
+  {
+   "min": 3660,
+   "act": "quickList:Pazara koy",
+   "cash": 2359495.1749999914
+  },
+  {
+   "min": 3700,
+   "act": "quickList:Pazara koy",
+   "cash": 2363953.014999994
+  },
+  {
+   "min": 3720,
+   "act": "quickList:Pazara koy",
+   "cash": 2360389.6509999945
+  },
+  {
+   "min": 3760,
+   "act": "quickList:Pazara koy",
+   "cash": 2364853.930999994
+  },
+  {
+   "min": 3780,
+   "act": "quickList:Pazara koy",
+   "cash": 2361292.4989999933
+  },
+  {
+   "min": 3820,
+   "act": "quickList:Pazara koy",
+   "cash": 2365756.7789999926
+  },
+  {
+   "min": 3840,
+   "act": "quickList:Pazara koy",
+   "cash": 2360190.298999992
+  },
+  {
+   "min": 3880,
+   "act": "quickList:Pazara koy",
+   "cash": 2366664.1349999914
+  },
+  {
+   "min": 3900,
+   "act": "quickList:Pazara koy",
+   "cash": 2361085.6949999915
+  },
+  {
+   "min": 3940,
+   "act": "quickList:Pazara koy",
+   "cash": 2365526.054999991
+  },
+  {
+   "min": 3960,
+   "act": "quickList:Pazara koy",
+   "cash": 2359946.2349999906
+  },
+  {
+   "min": 4000,
+   "act": "quickList:Pazara koy",
+   "cash": 2364387.9749999903
+  },
+  {
+   "min": 4020,
+   "act": "quickList:Pazara koy",
+   "cash": 2358773.194999991
+  },
+  {
+   "min": 4060,
+   "act": "quickList:Pazara koy",
+   "cash": 2365137.642999989
+  },
+  {
+   "min": 4080,
+   "act": "quickList:Pazara koy",
+   "cash": 2359479.6229999885
+  },
+  {
+   "min": 4120,
+   "act": "quickList:Pazara koy",
+   "cash": 2363760.8229999887
+  },
+  {
+   "min": 4140,
+   "act": "quickList:Pazara koy",
+   "cash": 2358073.362999988
+  },
+  {
+   "min": 4180,
+   "act": "quickList:Pazara koy",
+   "cash": 2362294.762999988
+  },
+  {
+   "min": 4200,
+   "act": "quickList:Pazara koy",
+   "cash": 2356605.4629999883
+  },
+  {
+   "min": 4240,
+   "act": "quickList:Pazara koy",
+   "cash": 2360828.7029999876
+  },
+  {
+   "min": 4260,
+   "act": "quickList:Pazara koy",
+   "cash": 2355001.8629999887
+  },
+  {
+   "min": 4300,
+   "act": "quickList:Pazara koy",
+   "cash": 2358944.502999991
+  },
+  {
+   "min": 4320,
+   "act": "quickList:Pazara koy",
+   "cash": 2354907.7989999903
+  },
+  {
+   "min": 4360,
+   "act": "quickList:Pazara koy",
+   "cash": 2358576.278999989
+  },
+  {
+   "min": 4380,
+   "act": "quickList:Pazara koy",
+   "cash": 2352481.7189999884
+  },
+  {
+   "min": 4420,
+   "act": "quickList:Pazara koy",
+   "cash": 2355888.9189999895
+  },
+  {
+   "min": 4440,
+   "act": "quickList:Pazara koy",
+   "cash": 2349792.51899999
+  },
+  {
+   "min": 4480,
+   "act": "quickList:Pazara koy",
+   "cash": 2353201.55899999
+  },
+  {
+   "min": 4500,
+   "act": "quickList:Pazara koy",
+   "cash": 2349008.086999989
+  },
+  {
+   "min": 4540,
+   "act": "quickList:Pazara koy",
+   "cash": 2352424.486999988
+  },
+  {
+   "min": 4560,
+   "act": "quickList:Pazara koy",
+   "cash": 2346334.526999987
+  },
+  {
+   "min": 4600,
+   "act": "quickList:Pazara koy",
+   "cash": 2351657.1669999855
+  },
+  {
+   "min": 4620,
+   "act": "quickList:Pazara koy",
+   "cash": 2345568.586999987
+  },
+  {
+   "min": 4660,
+   "act": "quickList:Pazara koy",
+   "cash": 2348991.4269999894
+  },
+  {
+   "min": 4680,
+   "act": "quickList:Pazara koy",
+   "cash": 2342930.9989999896
+  },
+  {
+   "min": 4720,
+   "act": "quickList:Pazara koy",
+   "cash": 2346490.9189999914
+  },
+  {
+   "min": 4740,
+   "act": "quickList:Pazara koy",
+   "cash": 2340374.278999991
+  },
+  {
+   "min": 4780,
+   "act": "quickList:Pazara koy",
+   "cash": 2345633.622999991
+  },
+  {
+   "min": 4800,
+   "act": "quickList:Pazara koy",
+   "cash": 2339515.142999991
+  },
+  {
+   "min": 4840,
+   "act": "quickList:Pazara koy",
+   "cash": 2342880.39099999
+  },
+  {
+   "min": 4860,
+   "act": "quickList:Pazara koy",
+   "cash": 2336763.7509999895
+  },
+  {
+   "min": 4900,
+   "act": "quickList:Pazara koy",
+   "cash": 2340137.646999988
+  },
+  {
+   "min": 4920,
+   "act": "quickList:Pazara koy",
+   "cash": 2335911.0549999876
+  },
+  {
+   "min": 4960,
+   "act": "quickList:Pazara koy",
+   "cash": 2339263.0549999885
+  },
+  {
+   "min": 4980,
+   "act": "quickList:Pazara koy",
+   "cash": 2333139.054999989
+  },
+  {
+   "min": 5020,
+   "act": "quickList:Pazara koy",
+   "cash": 2336492.8949999893
+  },
+  {
+   "min": 5040,
+   "act": "quickList:Pazara koy",
+   "cash": 2330343.5949999895
+  },
+  {
+   "min": 5080,
+   "act": "quickList:Pazara koy",
+   "cash": 2333641.3149999892
+  },
+  {
+   "min": 5100,
+   "act": "quickList:Pazara koy",
+   "cash": 2327452.4549999894
+  },
+  {
+   "min": 5140,
+   "act": "quickList:Pazara koy",
+   "cash": 2332553.926999992
+  },
+  {
+   "min": 5160,
+   "act": "quickList:Pazara koy",
+   "cash": 2326363.686999994
+  },
+  {
+   "min": 5200,
+   "act": "quickList:Pazara koy",
+   "cash": 2329584.8629999952
+  },
+  {
+   "min": 5220,
+   "act": "quickList:Pazara koy",
+   "cash": 2323396.0029999954
+  },
+  {
+   "min": 5260,
+   "act": "quickList:Pazara koy",
+   "cash": 2326624.9069999955
+  },
+  {
+   "min": 5280,
+   "act": "quickList:Pazara koy",
+   "cash": 2322324.898999996
+  },
+  {
+   "min": 5320,
+   "act": "quickList:Pazara koy",
+   "cash": 2325558.770999996
+  },
+  {
+   "min": 5340,
+   "act": "quickList:Pazara koy",
+   "cash": 2319376.8109999956
+  },
+  {
+   "min": 5380,
+   "act": "quickList:Pazara koy",
+   "cash": 2322612.8909999947
+  },
+  {
+   "min": 5400,
+   "act": "quickList:Pazara koy",
+   "cash": 2318316.1949999947
+  },
+  {
+   "min": 5440,
+   "act": "quickList:Pazara koy",
+   "cash": 2321557.794999996
+  },
+  {
+   "min": 5460,
+   "act": "quickList:Pazara koy",
+   "cash": 2315312.3549999967
+  },
+  {
+   "min": 5500,
+   "act": "quickList:Pazara koy",
+   "cash": 2318417.794999998
+  },
+  {
+   "min": 5520,
+   "act": "quickList:Pazara koy",
+   "cash": 2912125.894999998
+  },
+  {
+   "min": 5560,
+   "act": "quickList:Pazara koy",
+   "cash": 2917000.6789999986
+  },
+  {
+   "min": 5580,
+   "act": "quickList:Pazara koy",
+   "cash": 2910707.398999999
+  },
+  {
+   "min": 5620,
+   "act": "quickList:Pazara koy",
+   "cash": 2913722.494999999
+  },
+  {
+   "min": 5640,
+   "act": "quickList:Pazara koy",
+   "cash": 2909292.214999999
+  },
+  {
+   "min": 5680,
+   "act": "quickList:Pazara koy",
+   "cash": 2912370.8830000004
+  },
+  {
+   "min": 5700,
+   "act": "quickList:Pazara koy",
+   "cash": 2906124.3390000006
+  },
+  {
+   "min": 5740,
+   "act": "quickList:Pazara koy",
+   "cash": 2911104.371000002
+  },
+  {
+   "min": 5760,
+   "act": "quickList:Pazara koy",
+   "cash": 2906736.0990000023
+  },
+  {
+   "min": 5800,
+   "act": "quickList:Pazara koy",
+   "cash": 2909860.859000002
+  },
+  {
+   "min": 5820,
+   "act": "quickList:Pazara koy",
+   "cash": 2905495.7150000026
+  },
+  {
+   "min": 5860,
+   "act": "quickList:Pazara koy",
+   "cash": 2908624.155000003
+  },
+  {
+   "min": 5880,
+   "act": "quickList:Pazara koy",
+   "cash": 2904261.2190000033
+  },
+  {
+   "min": 5920,
+   "act": "quickList:Pazara koy",
+   "cash": 2907457.5550000044
+  },
+  {
+   "min": 5940,
+   "act": "quickList:Pazara koy",
+   "cash": 2901279.8270000042
+  },
+  {
+   "min": 5980,
+   "act": "quickList:Pazara koy",
+   "cash": 2906409.6350000035
+  },
+  {
+   "min": 6000,
+   "act": "quickList:Pazara koy",
+   "cash": 2900231.8150000027
+  },
+  {
+   "min": 6040,
+   "act": "quickList:Pazara koy",
+   "cash": 2903473.415000004
+  },
+  {
+   "min": 6060,
+   "act": "quickList:Pazara koy",
+   "cash": 2897226.595000004
+  },
+  {
+   "min": 6100,
+   "act": "quickList:Pazara koy",
+   "cash": 2900330.1950000036
+  },
+  {
+   "min": 6120,
+   "act": "quickList:Pazara koy",
+   "cash": 2895950.699000004
+  },
+  {
+   "min": 6160,
+   "act": "quickList:Pazara koy",
+   "cash": 2899047.8590000016
+  },
+  {
+   "min": 6180,
+   "act": "quickList:Pazara koy",
+   "cash": 2892688.7990000015
+  },
+  {
+   "min": 6220,
+   "act": "quickList:Pazara koy",
+   "cash": 2895567.9190000026
+  },
+  {
+   "min": 6240,
+   "act": "quickList:Pazara koy",
+   "cash": 2889168.8390000034
+  },
+  {
+   "min": 6280,
+   "act": "quickList:Pazara koy",
+   "cash": 2891966.9990000017
+  },
+  {
+   "min": 6300,
+   "act": "quickList:Pazara koy",
+   "cash": 2887405.8950000014
+  },
+  {
+   "min": 6340,
+   "act": "quickList:Pazara koy",
+   "cash": 2890206.263000002
+  },
+  {
+   "min": 6360,
+   "act": "quickList:Pazara koy",
+   "cash": 2885647.3670000024
+  },
+  {
+   "min": 6400,
+   "act": "quickList:Pazara koy",
+   "cash": 2888503.3030000045
+  },
+  {
+   "min": 6420,
+   "act": "quickList:Pazara koy",
+   "cash": 2882143.415000005
+  },
+  {
+   "min": 6460,
+   "act": "quickList:Pazara koy",
+   "cash": 2886873.4830000047
+  },
+  {
+   "min": 6480,
+   "act": "quickList:Pazara koy",
+   "cash": 2880523.531000006
+  },
+  {
+   "min": 6520,
+   "act": "quickList:Pazara koy",
+   "cash": 2885286.9950000076
+  },
+  {
+   "min": 6540,
+   "act": "quickList:Pazara koy",
+   "cash": 2878943.1150000086
+  },
+  {
+   "min": 6580,
+   "act": "quickList:Pazara koy",
+   "cash": 2883710.259000011
+  },
+  {
+   "min": 6600,
+   "act": "quickList:Pazara koy",
+   "cash": 2877368.2190000117
+  },
+  {
+   "min": 6640,
+   "act": "quickList:Pazara koy",
+   "cash": 2880354.9790000133
+  },
+  {
+   "min": 6660,
+   "act": "quickList:Pazara koy",
+   "cash": 2873980.739000014
+  },
+  {
+   "min": 6680,
+   "act": "tab:Artırmaya bak",
+   "cash": 2885049.443000015
+  },
+  {
+   "min": 6680,
+   "act": "bid:Teklif ver ₺1,12 mn",
+   "cash": 1763791.4430000149
+  },
+  {
+   "min": 6680,
+   "act": "nav:Arsam",
+   "cash": 1763791.4430000149
+  },
+  {
+   "min": 6700,
+   "act": "quickList:Pazara koy",
+   "cash": 1757415.3630000148
+  },
+  {
+   "min": 6720,
+   "act": "quickList:Pazara koy",
+   "cash": 1751031.923000015
+  },
+  {
+   "min": 6740,
+   "act": "tab:Artırmaya bak",
+   "cash": 2881504.643000015
+  },
+  {
+   "min": 6740,
+   "act": "bid:Teklif ver ₺1,24 mn",
+   "cash": 1645316.643000015
+  },
+  {
+   "min": 6740,
+   "act": "nav:Arsam",
+   "cash": 1645316.643000015
+  },
+  {
+   "min": 6760,
+   "act": "quickList:Pazara koy",
+   "cash": 1638931.3630000153
+  },
+  {
+   "min": 6780,
+   "act": "quickList:Pazara koy",
+   "cash": 1634389.3950000156
+  },
+  {
+   "min": 6820,
+   "act": "quickList:Pazara koy",
+   "cash": 2875253.8270000163
+  },
+  {
+   "min": 6840,
+   "act": "quickList:Pazara koy",
+   "cash": 2868873.331000017
+  },
+  {
+   "min": 6880,
+   "act": "quickList:Pazara koy",
+   "cash": 2873567.427000019
+  },
+  {
+   "min": 6900,
+   "act": "quickList:Pazara koy",
+   "cash": 2869038.3390000192
+  },
+  {
+   "min": 6940,
+   "act": "quickList:Pazara koy",
+   "cash": 2873858.6590000205
+  },
+  {
+   "min": 6960,
+   "act": "quickList:Pazara koy",
+   "cash": 2867587.459000021
+  },
+  {
+   "min": 7000,
+   "act": "quickList:Pazara koy",
+   "cash": 2874379.523000022
+  },
+  {
+   "min": 7020,
+   "act": "quickList:Pazara koy",
+   "cash": 2868110.163000022
+  },
+  {
+   "min": 7060,
+   "act": "quickList:Pazara koy",
+   "cash": 2874921.639000021
+  },
+  {
+   "min": 7080,
+   "act": "quickList:Pazara koy",
+   "cash": 2870540.30300002
+  },
+  {
+   "min": 7120,
+   "act": "quickList:Pazara koy",
+   "cash": 2875511.2270000214
+  },
+  {
+   "min": 7140,
+   "act": "quickList:Pazara koy",
+   "cash": 2871132.8350000214
+  },
+  {
+   "min": 7180,
+   "act": "quickList:Pazara koy",
+   "cash": 2877978.811000021
+  }
+ ],
+ "probe": {
+  "ilk": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": []
+  },
+  "plots": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "depo": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "market": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "sell": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "auction": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "company": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "crew": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "invest": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "bank": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "report": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "compete": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "news": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "club": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": [],
+   "toastCovers": []
+  },
+  "genis": {
+   "overflowX": false,
+   "small": [],
+   "covered": [],
+   "tiny": [],
+   "clipped": [],
+   "offscreen": []
+  }
+ },
+ "nw": [
+  [
+   360,
+   3012192,
+   2158440
+  ],
+  [
+   720,
+   3207599,
+   2179436
+  ],
+  [
+   1080,
+   3383260,
+   2190754
+  ],
+  [
+   1440,
+   3563941,
+   2200618
+  ],
+  [
+   1800,
+   3723158,
+   2209353
+  ],
+  [
+   2160,
+   4034011,
+   2363746
+  ],
+  [
+   2520,
+   4189960,
+   2361834
+  ],
+  [
+   2880,
+   4382630,
+   2359497
+  ],
+  [
+   3240,
+   4524603,
+   2359971
+  ],
+  [
+   3600,
+   4707727,
+   2358609
+  ],
+  [
+   3960,
+   4897955,
+   2359946
+  ],
+  [
+   4320,
+   5079338,
+   2354908
+  ],
+  [
+   4680,
+   5318554,
+   2342931
+  ],
+  [
+   5040,
+   5534564,
+   2330344
+  ],
+  [
+   5400,
+   5780656,
+   2318316
+  ],
+  [
+   5760,
+   6662338,
+   2906736
+  ],
+  [
+   6120,
+   6832956,
+   2895951
+  ],
+  [
+   6480,
+   7088633,
+   2880524
+  ],
+  [
+   6840,
+   7324098,
+   2868873
+  ],
+  [
+   7200,
+   7676712,
+   2871732
+  ]
+ ],
+ "loadSec": 0.2,
+ "fps": {
+  "fps": 60.660600606726526,
+  "worst": 16.800000000000182
+ },
+ "state": {
+  "tut": 7,
+  "goals": [
+   "bina",
+   "satis",
+   "pazar",
+   "soz",
+   "kasa"
+  ],
+  "ach": [
+   "hasat",
+   "tezgah"
+  ],
+  "plots": 1,
+  "builds": [
+   "tarla"
+  ],
+  "deals": 1,
+  "failed": 0,
+  "income": 4121078.3000000124
+ },
+ "start": 2500000,
+ "end": 7676711.507966126,
+ "fold": {
+  "plots": {
+   "words": 33,
+   "action": true,
+   "firstAt": 195
+  },
+  "depo": {
+   "words": 66,
+   "action": true,
+   "firstAt": 439
+  },
+  "market": {
+   "words": 54,
+   "action": true,
+   "firstAt": 436
+  },
+  "sell": {
+   "words": 41,
+   "action": true,
+   "firstAt": 239
+  },
+  "auction": {
+   "words": 53,
+   "action": true,
+   "firstAt": 348
+  },
+  "company": {
+   "words": 61,
+   "action": true,
+   "firstAt": 319
+  },
+  "crew": {
+   "words": 38,
+   "action": true,
+   "firstAt": 506
+  },
+  "invest": {
+   "words": 31,
+   "action": true,
+   "firstAt": 483
+  },
+  "bank": {
+   "words": 65,
+   "action": true,
+   "firstAt": 403
+  },
+  "report": {
+   "words": 31,
+   "action": false,
+   "firstAt": null
+  },
+  "compete": {
+   "words": 41,
+   "action": true,
+   "firstAt": null
+  },
+  "news": {
+   "words": 39,
+   "action": true,
+   "firstAt": null
+  },
+  "club": {
+   "words": 53,
+   "action": false,
+   "firstAt": null
+  }
+ },
+ "saveOk": true
+}
