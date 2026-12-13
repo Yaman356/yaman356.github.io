@@ -881,11 +881,11 @@
     stake(d) { ui.stake = +d.v; },
     bowlGo(d) {
       const c = club(); if (!c.member) return;
-      if (d.v === 'p') { bowlStart(null, 0); return window.scrollTo(0, 0); }
+      if (d.v === 'p') { bowlStart(null, 0); return toTop(); }
       const st = ui.stake || STAKES[0];
       if (c.n >= CLUB_DAILY) return toast('Bugünkü maç hakkın bitti');
       if (s.money < st) return toast('Kasa bahse yetmiyor');
-      c.n++; exp('Kulüp', st); bowlStart(+d.v, st); window.scrollTo(0, 0);
+      c.n++; exp('Kulüp', st); bowlStart(+d.v, st); toTop();
     },
     bowlQuit(d) {
       const b = ui.bowl; if (!b) return;
@@ -896,8 +896,8 @@
     bowlBack() { ui.bowl = null; },
     focus(d) { ui.tab = 'plots'; ui.open = +d.plot; ui.focusPlot = +d.plot; },
     tab(d) { if (d.v === 'depo') d = { v: 'sell' };  // depo satış ekranıyla birleşti (10 Ara)
-      if (!tabOpen(d.v)) d = { v: 'plots' }; ui.tab = d.v; ui.last[navOf(d.v)[0]] = d.v; if (d.v === 'news') { s.unread = 0; ui.away = null; } window.scrollTo(0, 0); },
-    nav(d) { const g = NAV.find(n => n[0] === d.v); if (g) { const l = ui.last[g[0]]; A.tab({ v: l && tabOpen(l) ? l : g[2].find(tabOpen) || g[2][0] }); } if (ui.newNav === d.v) ui.newNav = null; },
+      if (!tabOpen(d.v)) d = { v: 'plots' }; ui.tab = d.v; ui.last[navOf(d.v)[0]] = d.v; if (d.v === 'news') { s.unread = 0; ui.away = null; } toTop(); },
+    nav(d) { const g = NAV.find(n => n[0] === d.v); if (g && !g[2].some(tabOpen)) return toast(g[1] + ' bölümü ' + lockTxt(g[0])); if (g) { const l = ui.last[g[0]]; A.tab({ v: l && tabOpen(l) ? l : g[2].find(tabOpen) || g[2][0] }); } if (ui.newNav === d.v) ui.newNav = null; },
     wopen(d) { ui.open = +d.plot; ui.sheetPlot = wide() ? null : +d.plot; },
     qclose() { ui.sheetPlot = null; },
     qdetail(d) { ui.sheetPlot = null; ui.open = +d.plot; ui.focusPlot = +d.plot; },
@@ -928,12 +928,14 @@
       toast(qtyTxt(p, q) + ' ' + P[p].n.toLocaleLowerCase('tr-TR') + ' pazara kondu: birimi ' + fmt1(unit));
     },
     cheapen(d) { const l = s.mine.find(x => x.id === +d.id); if (l && !l.auto) l.price = Math.round(l.price * 0.95 * 10) / 10; },
-    mprod(d) { ui.mp = d.v || null; window.scrollTo(0, 0); },
+    mprod(d) { ui.mp = d.v || null; toTop(); },
     confirmNo() { ui.confirm = null; },
     confirmOk() { const c = ui.confirm; ui.confirm = null; if (c && A[c.a]) A[c.a]({ ...c.d, ok: '1' }); },
     recipeSet(d) { C.recipe({ dataset: { plot: d.plot, i: d.i, ok: '1' }, value: d.v }); },
     awayOk() { ui.away = null; },
     tutOff() { s.tutOff = true; },
+    tutBack() { s.tutOff = false; ui.tab = 'plots'; },
+    menu() { ui.menu = !ui.menu; },
     lineGo(d) { const ln = plot(+d.plot).b.lines[+d.i]; if (!ln || !ln.r) return; ln.on = ln.on === false; ln.st = ln.on ? '' : 'Durduruldu'; toast(ln.on ? P[ln.r].n + ' üretimi başladı' : P[ln.r].n + ' üretimi durdu'); },
     wsFull(d) { const pl = plot(+d.plot); pl.b.wsFull = pl.b.wsFull === false; toast(pl.b.wsFull ? 'Depo dolunca mal toptancıya satılacak' : 'Depo dolunca üretim duracak; malı sen satarsın'); },
     allQ() { ui.allQ = !ui.allQ; },
@@ -1287,6 +1289,8 @@
 
   // ---------- Görünüm ----------
   let toastT = 0;
+  // Telefonda sayfa kaymaz; içerik #main kutusunda kayar. İkisini de başa al.
+  function toTop() { window.scrollTo(0, 0); if (main) main.scrollTop = 0; }
   function toast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 2200); }
   const btn = (label, action, data = {}, cls = '') => `<button type="button" class="btn ${cls}" data-a="${action}" ${Object.entries(data).map(([k, v]) => `data-${k}="${esc(v)}"`).join(' ')}>${label}</button>`;
   const clock = () => { const d = Math.floor(s.t / 1440) + 1, h = Math.floor(s.t / 60) % 24; return `Gün ${d} · ${curSeason().n} · ${String(h).padStart(2, '0')}:00`; };
@@ -2101,8 +2105,34 @@
     if (g === 'compete') return s.unread || 0;
     return 0;
   }
-  const navBar = () => { const cur = navOf(ui.tab)[0]; return navGroups().map(([g, l]) => { const n = navBadge(g); return `<button type="button" data-a="nav" data-v="${g}" class="${cur === g ? 'on' : ''}${ui.newNav === g ? ' newnav' : ''}" ${cur === g ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NAV_IC[g]}</svg><span>${l}</span>${n ? `<span class="badge" aria-label="${n} bildirim">${n > 9 ? '9+' : n}</span>` : ''}</button>`; }).join(''); };
+  const navBar = () => { const cur = navOf(ui.tab)[0], open = navGroups().map(g => g[0]); return NAV.map(([g, l]) => { const lk = !open.includes(g), n = lk ? 0 : navBadge(g); return `<button type="button" data-a="nav" data-v="${g}" class="${cur === g ? 'on' : ''}${ui.newNav === g ? ' newnav' : ''}${lk ? ' locked' : ''}" ${cur === g ? 'aria-current="page"' : ''}${lk ? ` aria-label="${l} (kilitli)"` : ''}><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NAV_IC[g]}</svg><span>${l}</span>${lk ? LOCK : ''}${n ? `<span class="badge" aria-label="${n} bildirim">${n > 9 ? '9+' : n}</span>` : ''}</button>`; }).join(''); };
   const subTabs = () => { const g = navOf(ui.tab), ks = g[2].filter(tabOpen); return ks.length < 2 ? null : `<nav class="subtabs" aria-label="${g[1]} bölümleri">${ks.map(k => `<button type="button" data-a="tab" data-v="${k}" class="${ui.tab === k ? 'on' : ''}" ${ui.tab === k ? 'aria-current="page"' : ''}>${SUB[k]}${k === 'news' && s.unread ? `<span class="badge">${s.unread > 9 ? '9+' : s.unread}</span>` : ''}</button>`).join('')}</nav>`; };
+  const LOCK = '<svg class="lock" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
+  // Kilitli bölüm ne zaman açılır: rehber adımı ya da finans eşiği
+  function lockTxt(g) {
+    if (g === 'finance' && !easy()) return '4. günde ya da net değerin ₺5 mn olunca açılır';
+    const at = Math.min(...NAV.find(n => n[0] === g)[2].map(k => k in TAB_AT ? TAB_AT[k] : TUT.length));
+    return easy() ? 'rehberin ' + Math.min(at + 1, TUT.length) + '. adımında açılır' : 'yakında açılır';
+  }
+  // Üç çizgi menü: bütün bölümler tek listede, hız, rehber, para birimi ve sıfırlama
+  const MENU_IC = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+  const menuBtn = () => `<button type="button" class="menubtn" data-a="menu" aria-label="Menü" aria-expanded="${!!ui.menu}" aria-controls="drawer">${MENU_IC}</button>`;
+  function menuSheet() {
+    const secs = NAV.map(([g, l, ks]) => {
+      const open = ks.filter(tabOpen);
+      const items = open.length ? open.map(k => `<button type="button" data-a="tab" data-v="${k}" data-mc="1" class="${ui.tab === k ? 'on' : ''}" ${ui.tab === k ? 'aria-current="page"' : ''}>${SUB[k]}</button>`).join('')
+        : `<span class="small muted">${LOCK} ${lockTxt(g)}</span>`;
+      return `<div class="mgrp${open.length ? '' : ' locked'}"><h4><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NAV_IC[g]}</svg>${l}</h4><div class="mitems">${items}</div></div>`;
+    }).join('');
+    const sp = [[0, 'Durdur'], [1, '1×'], [2, '2×'], [4, '4×']].map(([v, l]) => `<button type="button" data-a="speed" data-v="${v}" class="${s.speed === v ? 'on' : ''}" aria-pressed="${s.speed === v}">${l}</button>`).join('');
+    const tut = tutOn() ? btn('Rehberi kapat', 'tutOff', { mc: 1 }, 'ghost') : s.tut < TUT.length ? btn('Rehberi yeniden aç', 'tutBack', { mc: 1 }, 'ghost') : '';
+    return `<div class="scrim" data-a="menu"></div><aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menü">
+      <div class="dhead"><b>Menü</b><button type="button" class="dclose" data-a="menu" aria-label="Menüyü kapat">✕</button></div>
+      <div class="dbody"><nav aria-label="Bütün bölümler">${secs}</nav>
+      <div class="mgrp"><h4>Oyun hızı</h4><div class="seg pick" role="group" aria-label="Oyun hızı">${sp}</div></div>
+      <div class="mgrp"><h4>Ayarlar</h4><div class="row"><label for="mcur">Para birimi</label><select id="mcur" data-c="cur">${Object.keys(CUR).map(c => `<option value="${c}" ${s.cur === c ? 'selected' : ''}>${CUR[c].sym} ${c}</option>`).join('')}</select></div>
+      <div class="row wrap">${tut}${btn('Oyunu sıfırla', 'reset', { mc: 1 }, 'ghost')}</div></div></div></aside>`;
+  }
   // Geri alınamaz işlemler için onay: neyin kaybedileceğini söyler, düğme sonucu adlandırır
   const confirmAsk = (a, d, title, body, ok) => { ui.confirm = { a, d: { ...d }, title, body, ok, tab: ui.tab }; };
   const confirmSheet = () => { const c = ui.confirm; return `<div class="scrim" data-a="confirmNo"></div><div class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="cfT" aria-describedby="cfB"><h3 id="cfT">${esc(c.title)}</h3><p id="cfB">${c.body}</p><div class="row">${btn('Vazgeç', 'confirmNo', {}, 'ghost')}${btn(esc(c.ok), 'confirmOk', {}, 'danger')}</div></div>`; };
@@ -2430,7 +2460,7 @@
     const bids = s.auctions.filter(a => a.bidder === 'me').reduce((a, x) => a + x.bid, 0);
     paint(hud, [
       ['top', `<div class="logo">${WHEAT}<span class="brand">Tezgâh</span>${WHEAT}</div>`],
-      ['cash', `<div class="pills"><div class="pill cashpill"><svg class="pic" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><g fill="#c9922e" stroke="#7a5418" stroke-width="1"><ellipse cx="9" cy="17" rx="6" ry="2.4"/><ellipse cx="9" cy="14" rx="6" ry="2.4"/><ellipse cx="15" cy="11" rx="6" ry="2.4"/><ellipse cx="15" cy="8" rx="6" ry="2.4"/></g></svg><div class="cash ${s.money < 0 ? 'down' : ''}">${Math.abs(s.money) < (innerWidth < 400 ? 1e8 : 1e9) ? fmtFull(s.money) : innerWidth < 400 && Math.abs(s.money) < 1e9 ? (s.money < 0 ? '−' : '') + sym() + Math.round(Math.abs(disp(s.money)) / 1e6).toLocaleString('tr-TR') + ' mn' : fmt(s.money)}${(() => { if (s.nwDay == null) s.nwDay = netWorth(); const iv = s.invDay || 0, d = netWorth() - s.nwDay + iv / 2; return `<span class="today ${d < 0 ? 'down' : 'up'}" title="Bugün net değerdeki değişim; bina ve makine yatırımı zarar sayılmaz${iv ? ' (bugünkü yatırım ' + fmt(iv) + ')' : ''}">bugün ${d < 0 ? '▼' : '▲'} ${fmtFull(Math.abs(d))}</span>`; })()}${bids ? `<span class="today muted">teminatta ${fmt(bids)}</span>` : ''}${s.money < 0 ? `<span class="today down" title="Kasa eksideyken üretim bu sınıra kadar sürer; borca günlük faiz işler">ek hesap sınırı ${fmt(overdraft())}</span>` : ''}${taxEst() > 0 ? `<span class="today muted" title="Çeyrek sonunda ödenecek tahmini kurumlar vergisi">vergi payı ≈ ${fmt(taxEst())}</span>` : ''}</div></div><div class="pill daypill"><svg class="pic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg><span><b>${Math.floor(s.t / 1440) + 1}. Gün</b><small>${curSeason().n} · ${String(Math.floor(s.t / 60) % 24).padStart(2, '0')}:00</small></span></div>${spd2()}</div>`],
+      ['cash', `<div class="pills">${menuBtn()}<div class="pill cashpill"><svg class="pic" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><g fill="#c9922e" stroke="#7a5418" stroke-width="1"><ellipse cx="9" cy="17" rx="6" ry="2.4"/><ellipse cx="9" cy="14" rx="6" ry="2.4"/><ellipse cx="15" cy="11" rx="6" ry="2.4"/><ellipse cx="15" cy="8" rx="6" ry="2.4"/></g></svg><div class="cash ${s.money < 0 ? 'down' : ''}">${Math.abs(s.money) < (innerWidth < 400 ? 1e8 : 1e9) ? fmtFull(s.money) : innerWidth < 400 && Math.abs(s.money) < 1e9 ? (s.money < 0 ? '−' : '') + sym() + Math.round(Math.abs(disp(s.money)) / 1e6).toLocaleString('tr-TR') + ' mn' : fmt(s.money)}${(() => { if (s.nwDay == null) s.nwDay = netWorth(); const iv = s.invDay || 0, d = netWorth() - s.nwDay + iv / 2; return `<span class="today ${d < 0 ? 'down' : 'up'}" title="Bugün net değerdeki değişim; bina ve makine yatırımı zarar sayılmaz${iv ? ' (bugünkü yatırım ' + fmt(iv) + ')' : ''}">bugün ${d < 0 ? '▼' : '▲'} ${fmtFull(Math.abs(d))}</span>`; })()}${bids ? `<span class="today muted">teminatta ${fmt(bids)}</span>` : ''}${s.money < 0 ? `<span class="today down" title="Kasa eksideyken üretim bu sınıra kadar sürer; borca günlük faiz işler">ek hesap sınırı ${fmt(overdraft())}</span>` : ''}${taxEst() > 0 ? `<span class="today muted" title="Çeyrek sonunda ödenecek tahmini kurumlar vergisi">vergi payı ≈ ${fmt(taxEst())}</span>` : ''}</div></div><div class="pill daypill"><svg class="pic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg><span><b>${Math.floor(s.t / 1440) + 1}. Gün</b><small>${curSeason().n} · ${String(Math.floor(s.t / 60) % 24).padStart(2, '0')}:00</small></span></div>${spd2()}</div>`],
       ['rank', `<div class="rankrow"><div class="speed" role="group" aria-label="Oyun hızı">${[[0, '❚❚'], [1, '1×'], [2, '2×'], [4, '4×']].map(([v, l]) => `<button type="button" data-a="speed" data-v="${v}" class="${s.speed === v ? 'on' : ''}" aria-label="${v ? 'Hız ' + v + '×' : 'Durdur'}" aria-pressed="${s.speed === v}">${l}</button>`).join('')}</div>${rankBar()}</div>`],
     ]);
     const sub = subTabs();
@@ -2447,8 +2477,10 @@
     paint(nav, [['n', navBar()]]);
     const qpl = !ui.confirm && ui.tab === 'plots' && worldOk() && !wide() && plot(ui.sheetPlot);
     // Hızlı panelin kabı (section) arsa değişmedikçe aynı kalır: içerik her güncellendiğinde açılış animasyonu yeniden oynamasın
-    paint(sheet, ui.confirm ? [['c', confirmSheet()]] : qpl ? [['q' + qpl.id, quickPanel(qpl)]] : []);
+    if (ui.confirm) ui.menu = false;
+    paint(sheet, ui.confirm ? [['c', confirmSheet()]] : ui.menu ? [['m', menuSheet()]] : qpl ? [['q' + qpl.id, quickPanel(qpl)]] : []);
     for (const el of sheet.children) el.classList.toggle('qsheet', el.dataset.k[0] === 'q');
+    document.body.classList.toggle('menuopen', !!ui.menu);
     if (ui.confirm && !sheet.contains(document.activeElement)) { const b = sheet.querySelector('.btn'); if (b) b.focus(); }
     if (ui.tab === 'plots' && pixiMap() && !worldOk()) window.TezgahMap.update(main.querySelector('[data-pixi]'), mapModel(), focusFromMap);
     [...main.querySelectorAll('[data-prog]'), ...sheet.querySelectorAll('[data-prog]')].forEach(el => { const [id, i] = el.dataset.prog.split(':'); const pl = plot(+id), ln = pl && pl.b && pl.b.lines[+i]; el.style.width = ln && ln.busy ? Math.min(100, ln.prog / P[ln.r].t * 100) + '%' : '0%'; });
@@ -2463,7 +2495,7 @@
     root = document.getElementById('app');
     root.innerHTML = '<header id="hud"></header><main id="main"></main><nav id="nav" aria-label="Ana gezinme"></nav><div id="sheet"></div><div id="toast" role="status" hidden></div>';
     nav = document.getElementById('nav'); sheet = document.getElementById('sheet');
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && ui.confirm) { ui.confirm = null; render(); } });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && (ui.confirm || ui.menu)) { ui.confirm = null; ui.menu = false; render(); } });
     hud = document.getElementById('hud'); main = document.getElementById('main');
     if (load()) catchUp(Date.now() - (s.savedAt || Date.now())); else newGame();
     if (!plot(ui.dest)) ui.dest = s.plots[0].id;
@@ -2481,7 +2513,7 @@
     try { history.replaceState({ r: 1 }, ''); history.pushState({ t: ui.tab }, ''); } catch (e) { /* geçmiş yoksa geri tuşu varsayılan çalışır */ }
     window.addEventListener('popstate', e => {
       const st = e.state || {};
-      if (ui.confirm) { ui.confirm = null; history.pushState({ t: ui.tab }, ''); }
+      if (ui.confirm || ui.menu) { ui.confirm = null; ui.menu = false; history.pushState({ t: ui.tab }, ''); }
       else if (ui.bowl) { A.bowlQuit({}); history.pushState({ t: ui.tab }, ''); } // tam ekran maç: bahis varsa önce sorar
       else if (st.r) {
         if (ui.tab !== 'plots') { A.tab({ v: 'plots' }); history.pushState({ t: 'plots' }, ''); backArmed = false; }
@@ -2491,7 +2523,7 @@
       render();
     });
     const pushTab = before => { if (ui.tab !== before) try { history.pushState({ t: ui.tab }, ''); } catch (e) { /* */ } };
-    root.addEventListener('click', e => { const el = e.target.closest('[data-a]'); if (!el || !A[el.dataset.a]) return; const t0 = ui.tab; A[el.dataset.a](el.dataset); pushTab(t0); render(); focusCard(); });
+    root.addEventListener('click', e => { const el = e.target.closest('[data-a]'); if (!el || !A[el.dataset.a]) return; const t0 = ui.tab; if (el.dataset.mc) ui.menu = false; A[el.dataset.a](el.dataset); pushTab(t0); render(); focusCard(); });
     root.addEventListener('keydown', e => { const el = e.target.closest('g[data-a]'); if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); A[el.dataset.a](el.dataset); render(); focusCard(); } });
     root.addEventListener('input', e => {
       const el = e.target; if (el.dataset.c !== 'price') return;
