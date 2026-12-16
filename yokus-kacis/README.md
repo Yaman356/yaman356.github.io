@@ -7,6 +7,7 @@ Yokuşlardan kaçan araba oyunu. Oyuncu, koyu yeşil 90'lar sonu 3 kapılı bir 
 - Parmağını aşağı çekip tutarsan araba yavaşlar (klavyede ↓).
 - Ara sokakta park etmiş arabalar ve yola taşan eski binalar yüzünden daralan kısımlar var: çarpmak can götürür.
 - Küçük tümsekleri tekerlerinin arasından geçir, kasislerin boşluklarına tekerlerini denk getir (bonus puan). Kasisten yavaş (yaklaşık 31 km/sa altı, hız göstergesi yeşil) geçersen can gitmez. Büyük yokuşların etrafından dolaş.
+- Karşıdan araçlar gelir: kendi şeridinden (ekranda sol) gider, park etmiş arabaların etrafından dolaşır. Geldiği bölümde tümsek/kasis olmaz. Sağdan sıyırmadan geç (+20); çarparsan can gider.
 - Tekerin tümseğe çarparsa **1 can gider** ve telefon titrer. **5 can** bitince oyun biter.
 - Titreşim ve ses menüden açılıp kapatılabilir.
 
