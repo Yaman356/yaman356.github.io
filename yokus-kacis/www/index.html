@@ -118,7 +118,7 @@
   let px = 0, tx = 0, tilt = 0, invuln = 0, shake = 0, bounce = 0, hurt = 0, newBest = false;
   let nodes, parked, bumps, decor, buildings, juts, oncoming, trees, parts, floats, genD, bEnd;
   let playT = 0, brake = 0, speedStage = 0;
-  const KASIS_SAFE = 160; // bu hızın altında kasis can götürmez (~31 km/sa)
+  const KASIS_SAFE = 130; // bu hızın altında kasis can götürmez (~25 km/sa)
 
   function resetWorld() {
     nodes = [{ d: -2000, l: -RH, r: RH }, { d: 700, l: -RH, r: RH }];
@@ -129,10 +129,10 @@
   }
   function reset() {
     resetWorld();
-    speed = 230; playT = 0; brake = 0; speedStage = 0; score = 0; bonus = 0; lives = MAX_LIVES;
+    speed = 260; playT = 0; brake = 0; speedStage = 0; score = 0; bonus = 0; lives = MAX_LIVES;
     px = 0; tx = 0; tilt = 0; invuln = 0; shake = 0; bounce = 0; hurt = 0; newBest = false;
   }
-  const level = () => Math.min(1, dist / 26000);
+  const level = () => Math.min(1, dist / 15000);
   const rnd = (a, b) => a + Math.random() * (b - a);
 
   // --------- Yol kenarı profili ---------
@@ -175,7 +175,7 @@
       const passed = o.d < dist - 60;
       const step = (passed || o.d > o.stopD) ? o.v * dt : 0;   // oyuncu çok yavaşsa bölüm başında bekler
       o.d = passed ? o.d - o.v * dt : Math.max(o.stopD, o.d - step);
-      const dx = Math.max(-120 * dt, Math.min(120 * dt, oncomingTarget(o) - o.x));
+      const dx = Math.max(-170 * dt, Math.min(170 * dt, oncomingTarget(o) - o.x));
       o.x += dx;
       o.ang = Math.PI + Math.max(-0.2, Math.min(0.2, -dx / Math.max(dt, 0.001) / o.v * 0.9));
     }
@@ -188,20 +188,20 @@
     return pts;
   }
   function addMound(x, d) {
-    bumps.push({ type: 'mound', x, d, w: rnd(19, 23), l: rnd(34, 46), crack: makeCrack(), hit: false, under: false, done: false });
+    bumps.push({ type: 'mound', x, d, w: rnd(21, 25), l: rnd(36, 50), crack: makeCrack(), hit: false, under: false, done: false });
   }
   function placeBump(d) {
     const [fl, fr] = freeAt(d, 65);
     const free = fr - fl;
     if (free < 70) return;
     const r = Math.random();
-    if (r < 0.26 && free > 200) {                                   // büyük yokuş / tepe
+    if (r < 0.3 && free > 190) {                                   // büyük yokuş / tepe
       const w = rnd(88, 116), l = rnd(80, 120);
       const room = Math.max(0, free - w - 80);
       const x = Math.random() < 0.5 ? fl + w / 2 + Math.random() * room : fr - w / 2 - Math.random() * room;
       bumps.push({ type: 'hump', x, d, w, l, crack: makeCrack(), patch: Math.random() < 0.6, hit: false, done: false });
     } else if (r < 0.56 && free >= 100) {                           // kasis (teker boşluklu)
-      const G = 26, gx = rnd(fl + 40, fr - 40), segs = [];
+      const G = 22, gx = rnd(fl + 40, fr - 40), segs = [];
       const cuts = [fl, gx - CAR.wx - G / 2, gx - CAR.wx + G / 2, gx + CAR.wx - G / 2, gx + CAR.wx + G / 2, fr];
       for (let i = 0; i < cuts.length; i += 2) if (cuts[i + 1] - cuts[i] > 4) segs.push([cuts[i], cuts[i + 1]]);
       bumps.push({ type: 'kasis', x: gx, d, l: 18, segs, hit: false, done: false });
@@ -215,9 +215,9 @@
   function genChunk() {
     const d0 = genD, lvl = level();
     // karşıdan araç gelen bölüm: daralma yok, tümsek/kasis yok
-    const encounter = d0 > 650 && Math.random() < 0.42 + 0.2 * lvl;
+    const encounter = d0 > 500 && Math.random() < 0.45 + 0.2 * lvl;
     const convoy = encounter ? (Math.random() < 0.3 + 0.3 * lvl ? (Math.random() < 0.35 * lvl ? 3 : 2) : 1) : 0;
-    const narrow = !encounter && d0 > 1400 && Math.random() < 0.2 + 0.2 * lvl;
+    const narrow = !encounter && d0 > 900 && Math.random() < 0.3 + 0.25 * lvl;
     const Lc = encounter ? rnd(900, 1000) + (convoy - 1) * 240 : narrow ? 780 : rnd(520, 720);
     if (narrow) {
       let li = 0, ri = 0; const m = Math.random();
@@ -237,7 +237,7 @@
     // park etmiş arabalar
     for (const side of [-1, 1]) {
       let d = d0 + rnd(20, 110);
-      const prob = 0.42 + 0.35 * lvl;
+      const prob = 0.55 + 0.35 * lvl;
       while (d < d0 + Lc - 70) {
         const len = rnd(86, 98), dc = d + len / 2;
         const e = edgeSpan(dc - len / 2 - 15, dc + len / 2 + 15);
@@ -252,7 +252,7 @@
     }
     if (encounter) {
       // 1-3 araç arka arkaya (konvoy aynı hızda gider, beklerken de aralarında mesafe kalır)
-      const v = rnd(110, 170), gap = rnd(200, 250);
+      const v = rnd(140, 210) + 40 * lvl, gap = rnd(190, 240);
       for (let k = 0; k < convoy; k++) {
         const color = PARK_COLORS[Math.floor(Math.random() * PARK_COLORS.length)];
         const o = { d: d0 + Lc - 60 - (convoy - 1 - k) * gap, stopD: d0 + 70 + k * gap, v, color, taxi: color === '#f2c230' && Math.random() < 0.7,
@@ -265,7 +265,7 @@
     let bd = encounter ? Infinity : d0 + rnd(120, 170);
     while (bd < d0 + Lc - 60) {
       placeBump(bd);
-      bd += Math.max(190, speed * 0.62, rnd(250, 360) - 110 * lvl);
+      bd += Math.max(170, speed * 0.5, rnd(220, 320) - 120 * lvl);
     }
     // süs: rögar, yama, leke
     const nd = 2 + Math.floor(Math.random() * 3);
@@ -357,7 +357,7 @@
 
   function damage(kind, x, d) {
     if (invuln > 0) return false;
-    lives--; invuln = 1.5; shake = 0.35; bounce = 1; hurt = 0.5;
+    lives--; invuln = 1.1; shake = 0.35; bounce = 1; hurt = 0.5;
     if (kind === 'bump') { thud(); dust(x, d, 16, ['#6b6d70', '#2c2d30', '#9a9a95'], 220); }
     else { beep(900, 0.25, 'sawtooth', 0.12, -600); beep(160, 0.3, 'square', 0.12, -60); dust(x, d, 20, ['#ffd84a', '#ff8a1f', '#fff3b0'], 300); }
     if (lives <= 0) {
@@ -399,9 +399,9 @@
     const want = (drag && drag.brake) || ((keys.ArrowDown || keys.s) ? 1 : 0);
     brake += (want - brake) * Math.min(1, dt * 10);
     // zaman geçtikçe hızlanır: her saniye biraz, her 20 saniyede bir haber verir
-    const base = Math.min(700, 230 + playT * 6);
+    const base = Math.min(780, 260 + playT * 8);
     const stage = Math.floor(playT / 20);
-    if (stage > speedStage && base < 700) { speedStage = stage; floatText('Hız artıyor!', '#ffb347'); beep(520, 0.1, 'sawtooth', 0.05, 200); }
+    if (stage > speedStage && base < 780) { speedStage = stage; floatText('Hız artıyor!', '#ffb347'); beep(520, 0.1, 'sawtooth', 0.05, 200); }
     const target = base * (1 - 0.8 * brake);
     speed += Math.max(-520 * dt, Math.min(200 * dt, target - speed));
     dist += speed * dt;
