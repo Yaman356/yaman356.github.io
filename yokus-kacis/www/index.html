@@ -152,10 +152,10 @@
     for (let k = 0; k <= 6; k++) { const e = edgeAt(d0 + (d1 - d0) * k / 6); l = Math.max(l, e.l); r = Math.min(r, e.r); }
     return { l, r };
   }
-  function freeAt(d, pad) {
+  function freeAt(d, pad, ignoreSide) {
     const e = edgeSpan(d - pad, d + pad);
     let l = e.l, r = e.r;
-    for (const p of parked) if (Math.abs(p.d - d) < p.len / 2 + pad) {
+    for (const p of parked) if (p.side !== ignoreSide && Math.abs(p.d - d) < p.len / 2 + pad) {
       if (p.side < 0) l = Math.max(l, p.x + p.w / 2 + 3); else r = Math.min(r, p.x - p.w / 2 - 3);
     }
     return [l, r];
@@ -191,21 +191,32 @@
     bumps.push({ type: 'mound', x, d, w: rnd(21, 25), l: rnd(36, 50), crack: makeCrack(), hit: false, under: false, done: false });
   }
   function placeBump(d) {
-    const [fl, fr] = freeAt(d, 65);
-    const free = fr - fl;
-    if (free < 70) return;
-    const r = Math.random();
-    if (r < 0.3 && free > 190) {                                   // büyük yokuş / tepe
-      const w = rnd(88, 116), l = rnd(80, 120);
-      const room = Math.max(0, free - w - 80);
-      const x = Math.random() < 0.5 ? fl + w / 2 + Math.random() * room : fr - w / 2 - Math.random() * room;
+    let [fl, fr] = freeAt(d, 65);
+    let free = fr - fl;
+    const r = Math.random(), lvl = level();
+    // büyük yokuş: gerekirse o kenardaki park etmiş arabayı oradan kaldırır (yokuşun önüne park edilmez)
+    const left = Math.random() < 0.5, hs = left ? -1 : 1;
+    const [hl, hr] = r < 0.48 ? freeAt(d, 65, hs) : [0, 0];
+    if (r < 0.48 && hr - hl >= 128) {
+      fl = hl; fr = hr; free = fr - fl;
+      parked = parked.filter(p => !(p.side === hs && Math.abs(p.d - d) < p.len / 2 + 85));
+      const w = Math.min(rnd(76, 112), free - 62), l = rnd(80, 125);
+      const pass = free - w;                                        // arabanın geçeceği boşluk (>= 62)
+      const room = Math.max(0, pass - 62);
+      const shift = Math.random() * room;
+      const x = left ? fl + w / 2 + shift : fr - w / 2 - shift;
       bumps.push({ type: 'hump', x, d, w, l, crack: makeCrack(), patch: Math.random() < 0.6, hit: false, done: false });
-    } else if (r < 0.56 && free >= 100) {                           // kasis (teker boşluklu)
+      // bazen geçitte de küçük tümsek: tekerlerin arasından geçirmek zorunda kalırsın
+      const gl = left ? x + w / 2 : fl, gr = left ? fr : x - w / 2;
+      if (gr - gl >= 66 && Math.random() < 0.15 + 0.3 * lvl) addMound((gl + gr) / 2, d + rnd(-10, 10));
+    } else if (free < 70) {
+      return;
+    } else if (r < 0.66 && free >= 100) {                           // kasis (teker boşluklu)
       const G = 22, gx = rnd(fl + 40, fr - 40), segs = [];
       const cuts = [fl, gx - CAR.wx - G / 2, gx - CAR.wx + G / 2, gx + CAR.wx - G / 2, gx + CAR.wx + G / 2, fr];
       for (let i = 0; i < cuts.length; i += 2) if (cuts[i + 1] - cuts[i] > 4) segs.push([cuts[i], cuts[i + 1]]);
       bumps.push({ type: 'kasis', x: gx, d, l: 18, segs, hit: false, done: false });
-    } else if (r < 0.76 && free >= 150) {                           // iki tümsek
+    } else if (r < 0.82 && free >= 150) {                           // iki tümsek
       const c = rnd(fl + 30 + 41, fr - 30 - 41);
       addMound(c - 41, d); addMound(c + 41, d);
     } else {                                                        // tek tümsek
@@ -262,10 +273,10 @@
       }
     }
     // tümsek / kasis (karşıdan araç gelen bölümde yok)
-    let bd = encounter ? Infinity : d0 + rnd(120, 170);
+    let bd = encounter ? Infinity : d0 + rnd(100, 150);
     while (bd < d0 + Lc - 60) {
       placeBump(bd);
-      bd += Math.max(170, speed * 0.5, rnd(220, 320) - 120 * lvl);
+      bd += Math.max(160, speed * 0.46, rnd(190, 270) - 100 * lvl);
     }
     // süs: rögar, yama, leke
     const nd = 2 + Math.floor(Math.random() * 3);
