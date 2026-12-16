@@ -215,9 +215,10 @@
   function genChunk() {
     const d0 = genD, lvl = level();
     // karşıdan araç gelen bölüm: daralma yok, tümsek/kasis yok
-    const encounter = d0 > 1200 && Math.random() < 0.2 + 0.15 * lvl;
+    const encounter = d0 > 650 && Math.random() < 0.42 + 0.2 * lvl;
+    const convoy = encounter ? (Math.random() < 0.3 + 0.3 * lvl ? (Math.random() < 0.35 * lvl ? 3 : 2) : 1) : 0;
     const narrow = !encounter && d0 > 1400 && Math.random() < 0.2 + 0.2 * lvl;
-    const Lc = encounter ? rnd(900, 1000) : narrow ? 780 : rnd(520, 720);
+    const Lc = encounter ? rnd(900, 1000) + (convoy - 1) * 240 : narrow ? 780 : rnd(520, 720);
     if (narrow) {
       let li = 0, ri = 0; const m = Math.random();
       if (m < 0.4) li = rnd(45, 72); else if (m < 0.8) ri = rnd(45, 72); else { li = rnd(30, 44); ri = rnd(30, 44); }
@@ -250,11 +251,15 @@
       }
     }
     if (encounter) {
-      const color = PARK_COLORS[Math.floor(Math.random() * PARK_COLORS.length)];
-      const o = { d: d0 + Lc - 60, stopD: d0 + 70, v: rnd(110, 170), color, taxi: color === '#f2c230' && Math.random() < 0.7,
-                  active: false, hit: false, honked: false, ang: Math.PI, x: 0 };
-      o.x = oncomingTarget(o);
-      oncoming.push(o);
+      // 1-3 araç arka arkaya (konvoy aynı hızda gider, beklerken de aralarında mesafe kalır)
+      const v = rnd(110, 170), gap = rnd(200, 250);
+      for (let k = 0; k < convoy; k++) {
+        const color = PARK_COLORS[Math.floor(Math.random() * PARK_COLORS.length)];
+        const o = { d: d0 + Lc - 60 - (convoy - 1 - k) * gap, stopD: d0 + 70 + k * gap, v, color, taxi: color === '#f2c230' && Math.random() < 0.7,
+                    active: false, hit: false, honked: false, ang: Math.PI, x: 0 };
+        o.x = oncomingTarget(o);
+        oncoming.push(o);
+      }
     }
     // tümsek / kasis (karşıdan araç gelen bölümde yok)
     let bd = encounter ? Infinity : d0 + rnd(120, 170);
