@@ -1,0 +1,8 @@
+{
+  "appId": "com.archyntech.yokuskacisi",
+  "appName": "Yokuş Kaçışı",
+  "webDir": "www",
+  "backgroundColor": "#2f7d32",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never" }
+}

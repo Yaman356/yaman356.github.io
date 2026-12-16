@@ -1,0 +1,37 @@
+# Yokuş Kaçışı
+
+Yokuşlardan kaçan araba oyunu. Tek dosyalık HTML5 oyun (`www/index.html`), Android ve iOS için **Capacitor** ile paketlenir.
+
+## Oynanış
+- Sağ/sol yarıya dokun veya kaydır → şerit değiştir (klavyede ← →).
+- Yokuşa çarparsan **1 can gider** ve telefon titrer. **5 can** bitince oyun biter.
+- Altınlar +25 puan. Hız zamanla artar. Rekor cihazda saklanır.
+- Titreşim ve ses menüden açılıp kapatılabilir.
+
+Titreşim: Uygulamada `@capacitor/haptics` kullanılır (Android + iPhone). Tarayıcıda `navigator.vibrate` kullanılır
+(Android Chrome'da çalışır; iPhone Safari web'de titreşime izin vermez, App Store sürümünde çalışır).
+
+## Mağaza derlemesi
+
+```bash
+cd yokus-kacis
+npm install
+npx cap add android      # Android Studio gerekir
+npx cap add ios          # macOS + Xcode gerekir
+npx cap sync
+```
+
+### Google Play
+1. `npm run android` → Android Studio açılır.
+2. `android/app/src/main/AndroidManifest.xml` içinde activity'ye `android:screenOrientation="portrait"` ekle.
+2. İkon: `npx @capacitor/assets generate` (önce `assets/icon.png` 1024×1024 koy).
+3. Build ▸ Generate Signed Bundle ▸ **AAB** → Play Console'a yükle.
+4. Gizlilik politikası: oyun veri toplamaz (yalnızca rekor cihazda tutulur).
+
+### App Store
+1. `npm run ios` → Xcode açılır (macOS gerekir).
+2. Signing & Capabilities'te Team seç, Bundle ID: `com.archyntech.yokuskacisi`.
+3. Deployment Info ▸ yalnızca Portrait.
+4. Product ▸ Archive ▸ App Store Connect'e yükle.
+
+Paket kimliği ve ad `capacitor.config.json` içinde değiştirilebilir.
