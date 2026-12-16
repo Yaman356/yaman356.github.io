@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Yokuş Kaçışı</title>
-<meta name="claude:search" content="A top-down arcade driving game in a narrow back street lined with parked cars and rooftops. Steer freely with your finger to dodge asphalt humps and road works, or line them up so they pass between your wheels; rubber speed bumps have gaps for your tyres. Five lives, the phone vibrates on every hit, with rising speed and a high score.">
+<meta name="claude:search" content="A top-down arcade driving game in a narrow back street lined with parked cars and rooftops. Steer freely with your finger, pull down to brake, dodge asphalt humps and old buildings that jut into the road, or line them up so they pass between your wheels; rubber speed bumps have gaps for your tyres or can be crossed slowly. Five lives, the phone vibrates on every hit, with rising speed and a high score.">
 <style>
   html,body{margin:0;height:100%;background:#2b2b2e;overflow:hidden;touch-action:none;
     -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -87,9 +87,7 @@
     return c;
   }
   const asphaltC = noiseCanvas(256, '#3e4044', 26, 0.02);
-  const dirtC = noiseCanvas(128, '#7d6446', 40, 0.06);
   const asphalt = ctx.createPattern(asphaltC, 'repeat');
-  const dirt = ctx.createPattern(dirtC, 'repeat');
 
   // ================= Ekran =================
   let W = 0, H = 0, DPR = 1, S = 1, safeTop = 0, safeBot = 0, carSY = 0;
@@ -117,18 +115,20 @@
   let state = 'menu';
   let dist = 0, speed = 0, score = 0, bonus = 0, lives = MAX_LIVES;
   let px = 0, tx = 0, tilt = 0, invuln = 0, shake = 0, bounce = 0, hurt = 0, newBest = false;
-  let nodes, parked, bumps, decor, buildings, trees, parts, floats, genD, bEnd;
+  let nodes, parked, bumps, decor, buildings, juts, trees, parts, floats, genD, bEnd;
+  let playT = 0, brake = 0;
+  const KASIS_SAFE = 160; // bu hızın altında kasis can götürmez (~31 km/sa)
 
   function resetWorld() {
     nodes = [{ d: -2000, l: -RH, r: RH }, { d: 700, l: -RH, r: RH }];
-    parked = []; bumps = []; decor = []; trees = []; parts = []; floats = [];
+    parked = []; bumps = []; decor = []; juts = []; trees = []; parts = []; floats = [];
     buildings = { '-1': [], '1': [] }; bEnd = { '-1': -900, '1': -900 };
     genD = 700; dist = 0;
     ensureGen();
   }
   function reset() {
     resetWorld();
-    speed = 230; score = 0; bonus = 0; lives = MAX_LIVES;
+    speed = 230; playT = 0; brake = 0; score = 0; bonus = 0; lives = MAX_LIVES;
     px = 0; tx = 0; tilt = 0; invuln = 0; shake = 0; bounce = 0; hurt = 0; newBest = false;
   }
   const level = () => Math.min(1, dist / 26000);
@@ -198,8 +198,15 @@
     if (narrow) {
       let li = 0, ri = 0; const m = Math.random();
       if (m < 0.4) li = rnd(45, 72); else if (m < 0.8) ri = rnd(45, 72); else { li = rnd(30, 44); ri = rnd(30, 44); }
-      nodes.push({ d: d0 + 80, l: -RH, r: RH }, { d: d0 + 230, l: -RH + li, r: RH - ri },
-                 { d: d0 + Lc - 230, l: -RH + li, r: RH - ri }, { d: d0 + Lc - 80, l: -RH, r: RH });
+      // yola taşan eski binalar: köşesi pahlı, kaldırımı da kapatır
+      nodes.push({ d: d0 + 80, l: -RH, r: RH }, { d: d0 + 125, l: -RH + li, r: RH - ri },
+                 { d: d0 + Lc - 125, l: -RH + li, r: RH - ri }, { d: d0 + Lc - 80, l: -RH, r: RH });
+      for (const [side, ins] of [[-1, li], [1, ri]]) if (ins > 0) {
+        const flat = Math.random() < 0.5;
+        juts.push({ side, d0: d0 + 80, d1: d0 + Lc - 80, flat,
+          col: flat ? `hsl(${rnd(25, 45)},${rnd(8, 18)}%,${rnd(58, 72)}%)` : `hsl(${rnd(5, 18)},${rnd(45, 62)}%,${rnd(36, 46)}%)`,
+          tank: Math.random() < 0.8 });
+      }
     }
     nodes.push({ d: d0 + Lc, l: -RH, r: RH });
 
@@ -233,7 +240,10 @@
                    w: rnd(30, 80), l: rnd(24, 70), a: rnd(0, 6.28), shade: Math.random() });
     }
     // ağaçlar
-    for (const side of [-1, 1]) if (Math.random() < 0.55) trees.push({ side, d: d0 + rnd(0, Lc), r: rnd(20, 30), hue: rnd(95, 125) });
+    for (const side of [-1, 1]) if (Math.random() < 0.55) {
+      const td = d0 + rnd(0, Lc), e = edgeSpan(td - 40, td + 40);
+      if ((side < 0 ? e.l : -e.r) < -RH + 1) trees.push({ side, d: td, r: rnd(20, 30), hue: rnd(95, 125) });
+    }
     genD = d0 + Lc;
   }
   function genBuildings(upto) {
@@ -254,7 +264,7 @@
     const cut = dist - 700;
     while (nodes.length > 2 && nodes[1].d < cut) nodes.shift();
     parked = parked.filter(p => p.d > cut); bumps = bumps.filter(b => b.d > cut);
-    decor = decor.filter(o => o.d > cut); trees = trees.filter(t => t.d > cut);
+    decor = decor.filter(o => o.d > cut); juts = juts.filter(j => j.d1 > cut); trees = trees.filter(t => t.d > cut);
     for (const s of [-1, 1]) buildings[s] = buildings[s].filter(b => b.d + b.len > cut);
   }
 
@@ -278,12 +288,13 @@
       state = 'play'; last = performance.now(); return;
     }
     if (btnHit(buttons.pause, x, y)) { state = 'pause'; return; }
-    drag = { id: e.pointerId, x };
+    drag = { id: e.pointerId, x, y0: y };
     try { cv.setPointerCapture(e.pointerId); } catch (err) {}
   }, { passive: false });
   cv.addEventListener('pointermove', e => {
     if (!drag || e.pointerId !== drag.id || state !== 'play') return;
     tx += (e.clientX - drag.x) / S * 1.1; drag.x = e.clientX; clampT();
+    drag.brake = Math.max(0, Math.min(1, (e.clientY - drag.y0 - 18) / (90 * S)));
   });
   const endDrag = e => { if (drag && e.pointerId === drag.id) drag = null; };
   cv.addEventListener('pointerup', endDrag);
@@ -349,7 +360,12 @@
       return;
     }
     const lvl = level();
-    speed = Math.min(520, 230 + dist / 75);
+    playT += dt;
+    const want = (drag && drag.brake) || ((keys.ArrowDown || keys.s) ? 1 : 0);
+    brake += (want - brake) * Math.min(1, dt * 10);
+    const base = Math.min(520, 230 + playT * 4.2);
+    const target = base * (1 - 0.8 * brake);
+    speed += Math.max(-520 * dt, Math.min(200 * dt, target - speed));
     dist += speed * dt;
     score = dist / 10 + bonus;
     invuln = Math.max(0, invuln - dt);
@@ -390,7 +406,11 @@
           } else if (rectEllipse(w.x0, w.x1, w.d0, w.d1, b.x, b.d, b.w / 2 * 0.92, b.l / 2 * 0.9)) touch = w;
           if (touch) break;
         }
-        if (touch) { b.hit = true; damage('bump', touch.cx, touch.cd); }
+        if (touch && b.type === 'kasis' && speed < KASIS_SAFE) {
+          // yavaş geçiş: hasar yok, sadece hafif sarsıntı
+          if (!b.soft) { b.soft = true; bounce = 0.6; beep(120, 0.15, 'sine', 0.2, -40); floatText('Yavaş geçtin, sorun yok', '#cfe8ff'); }
+          b.hit = true;
+        } else if (touch) { b.hit = true; damage('bump', touch.cx, touch.cd); }
         if (b.type === 'mound' && Math.abs(b.d - dist) < CAR.l / 2 && Math.abs(b.x - px) + b.w / 2 < CAR.w / 2) b.under = true;
       }
       if (b.d + b.l / 2 < dist - CAR.wy - CAR.wl / 2) {
@@ -472,7 +492,10 @@
     ctx.beginPath(); ctx.ellipse(bw / 2 + 2.5 * S, -l * 0.17, 3 * S, 2 * S, 0, 0, 7); ctx.fill();
     // farlar / stoplar
     ctx.fillStyle = '#f7f3dc'; rr(-bw * 0.46, -l / 2 + 1.5 * S, bw * 0.22, 4.5 * S, 2 * S); ctx.fill(); rr(bw * 0.24, -l / 2 + 1.5 * S, bw * 0.22, 4.5 * S, 2 * S); ctx.fill();
-    ctx.fillStyle = '#c8141e'; rr(-bw * 0.46, l / 2 - 5 * S, bw * 0.2, 4 * S, 2 * S); ctx.fill(); rr(bw * 0.26, l / 2 - 5 * S, bw * 0.2, 4 * S, 2 * S); ctx.fill();
+    ctx.fillStyle = opt.brake ? '#ff3030' : '#c8141e';
+    if (opt.brake) { ctx.save(); ctx.shadowColor = '#ff2020'; ctx.shadowBlur = 14 * S * opt.brake; }
+    rr(-bw * 0.46, l / 2 - 5 * S, bw * 0.2, 4 * S, 2 * S); ctx.fill(); rr(bw * 0.26, l / 2 - 5 * S, bw * 0.2, 4 * S, 2 * S); ctx.fill();
+    if (opt.brake) ctx.restore();
     if (opt.stripes) { ctx.fillStyle = 'rgba(255,255,255,.88)'; ctx.fillRect(-5 * S, -l / 2 + 1 * S, 3 * S, l * 0.27); ctx.fillRect(2 * S, -l / 2 + 1 * S, 3 * S, l * 0.27); ctx.fillRect(-5 * S, l * 0.33, 3 * S, l * 0.16); ctx.fillRect(2 * S, l * 0.33, 3 * S, l * 0.16); }
     if (opt.taxi) {
       ctx.fillStyle = '#222'; rr(-bw * 0.2, l * 0.02, bw * 0.4, 8 * S, 2 * S); ctx.fill();
@@ -558,7 +581,7 @@
       ctx.restore();
       ctx.fillStyle = 'rgba(210,210,210,.9)';
       for (let x = X0 + 10 * S; x < X1 - 6 * S; x += 24 * S) { ctx.beginPath(); ctx.arc(x, Y, 1.3 * S, 0, 7); ctx.fill(); }
-      if (b.hit) { ctx.fillStyle = 'rgba(255,60,60,.25)'; rr(X0, Y - t / 2, w, t, t / 2.2); ctx.fill(); }
+      if (b.hit && !b.soft) { ctx.fillStyle = 'rgba(255,60,60,.25)'; rr(X0, Y - t / 2, w, t, t / 2.2); ctx.fill(); }
       ctx.restore();
     }
   }
@@ -645,30 +668,54 @@
       }
     }
 
-    // daralma: yol çalışması (toprak + bariyer)
-    for (const side of [-1, 1]) {
-      let any = false;
-      ctx.beginPath(); ctx.moveTo(sx(side * RH), sy(dTop));
-      for (let d = dTop; d >= dBot; d -= 8) {
-        const e = edgeAt(d), x = side < 0 ? e.l : e.r;
-        if (Math.abs(x) < RH - 0.5) any = true;
-        ctx.lineTo(sx(x), sy(d));
-      }
-      ctx.lineTo(sx(side * RH), sy(dBot)); ctx.closePath();
-      if (!any) continue;
+    // daralma: yola taşan binalar
+    for (const j of juts) {
+      if (j.d0 > dTop || j.d1 < dBot) continue;
+      const outer = j.side < 0 ? 0 : W, a = Math.max(j.d0, dBot - 20), b = Math.min(j.d1, dTop + 20);
+      const pts = [];
+      for (let d = b; d > a; d -= 5) pts.push(d);
+      pts.push(a);
+      const ex = d => { const e = edgeAt(d); return sx(j.side < 0 ? e.l : e.r); };
+      // binanın yola düşen gölgesi
+      ctx.fillStyle = 'rgba(0,0,0,.32)';
+      ctx.beginPath(); ctx.moveTo(outer, sy(b) + 10 * S);
+      for (const d of pts) ctx.lineTo(ex(d) - j.side * 9 * S, sy(d) + 10 * S);
+      ctx.lineTo(outer, sy(a) + 10 * S); ctx.closePath(); ctx.fill();
+      // çatı
+      ctx.beginPath(); ctx.moveTo(outer, sy(b));
+      for (const d of pts) ctx.lineTo(ex(d), sy(d));
+      ctx.lineTo(outer, sy(a)); ctx.closePath();
       ctx.save(); ctx.clip();
-      ctx.translate(0, yOff % 128); ctx.fillStyle = dirt; ctx.fillRect(0, -128, W, H + 256);
-      ctx.restore();
-      // bariyerler
-      const st = 22;
-      for (let d = Math.floor(dBot / st) * st; d < dTop; d += st) {
-        const e = edgeAt(d), x = side < 0 ? e.l : e.r;
-        if (Math.abs(x) > RH - 4) continue;
-        const X = sx(x - side * 5), Y = sy(d);
-        ctx.fillStyle = 'rgba(0,0,0,.35)'; rr(X - 4 * S + 2 * S, Y - 10 * S + 3 * S, 9 * S, 20 * S, 3 * S); ctx.fill();
-        ctx.fillStyle = (Math.round(d / st) % 2) ? '#e8412f' : '#f4f1ea'; rr(X - 4.5 * S, Y - 10 * S, 9 * S, 20 * S, 3 * S); ctx.fill();
-        ctx.fillStyle = 'rgba(255,255,255,.3)'; ctx.fillRect(X - 3 * S, Y - 9 * S, 2 * S, 18 * S);
+      ctx.fillStyle = j.col; ctx.fillRect(0, sy(b), W, sy(a) - sy(b));
+      const mid = ex((j.d0 + j.d1) / 2), x0 = Math.min(mid, outer), x1 = Math.max(mid, outer);
+      if (j.flat) {
+        // parapet ve çatı üstü
+        ctx.strokeStyle = 'rgba(0,0,0,.28)'; ctx.lineWidth = 6 * S; ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 1.5 * S; ctx.stroke();
+        ctx.fillStyle = 'rgba(0,0,0,.08)';
+        for (let d = Math.ceil(j.d0 / 40) * 40; d < j.d1; d += 40) ctx.fillRect(0, sy(d), W, 1);
+        if (j.tank) {
+          const cx = (x0 + x1) / 2 + j.side * 6 * S, cy = sy((j.d0 + j.d1) / 2 + 60);
+          ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.arc(cx + 3 * S, cy + 4 * S, 11 * S, 0, 7); ctx.fill();
+          ctx.fillStyle = '#ecebe5'; ctx.beginPath(); ctx.arc(cx, cy, 11 * S, 0, 7); ctx.fill();
+          ctx.strokeStyle = '#b4b1a8'; ctx.lineWidth = 1; ctx.stroke();
+          ctx.fillStyle = '#20345a'; ctx.fillRect(cx - 12 * S, cy + 30 * S, 24 * S, 34 * S);
+          ctx.fillStyle = '#cfd2d4'; ctx.fillRect(cx - 7 * S, cy - 60 * S, 14 * S, 10 * S);
+        }
+      } else {
+        // kiremit: mahya sokağa paralel, iki yüz farklı ton
+        const ridge = (x0 + x1) / 2;
+        ctx.fillStyle = 'rgba(255,255,255,.13)'; ctx.fillRect(j.side < 0 ? x0 : ridge, 0, Math.abs(ridge - (j.side < 0 ? x0 : x1)), H);
+        ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.fillRect(j.side < 0 ? ridge : x0, 0, Math.abs((j.side < 0 ? x1 + 40 * S : ridge) - (j.side < 0 ? ridge : x0)), H);
+        ctx.strokeStyle = 'rgba(60,20,10,.35)'; ctx.lineWidth = 1;
+        for (let d = Math.ceil(j.d0 / 6) * 6; d < j.d1; d += 6) { const y = sy(d); ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+        ctx.strokeStyle = 'rgba(70,25,10,.65)'; ctx.lineWidth = 2.5 * S; ctx.beginPath(); ctx.moveTo(ridge, 0); ctx.lineTo(ridge, H); ctx.stroke();
+        ctx.fillStyle = '#7a3b2a'; ctx.fillRect(ridge - 6 * S, sy((j.d0 + j.d1) / 2) - 6 * S, 12 * S, 12 * S);
       }
+      ctx.restore();
+      // saçak çizgisi (duvar üstü)
+      ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = 2 * S;
+      ctx.beginPath(); pts.forEach((d, i) => i ? ctx.lineTo(ex(d), sy(d)) : ctx.moveTo(ex(d), sy(d))); ctx.stroke();
     }
   }
 
@@ -721,7 +768,9 @@
     ctx.fillStyle = 'rgba(0,0,0,.35)'; rr(8 * S, top - 8 * S, MAX_LIVES * (hs + 6 * S) + 12 * S, hs + 16 * S, 12 * S); ctx.fill();
     for (let i = 0; i < MAX_LIVES; i++) heart(16 * S + hs / 2 + i * (hs + 6 * S), top + hs / 2, hs, i < lives);
     text(String(Math.floor(score)), W - 64 * S, top + hs / 2, 26 * S, '#fff', 'right');
-    text(Math.round(speed / 5.2) + ' km/sa', W - 64 * S, top + hs + 16 * S, 13 * S, '#cfe8ff', 'right', '700');
+    const slow = speed < KASIS_SAFE;
+    text(Math.round(speed / 5.2) + ' km/sa' + (slow ? ' ✓' : ''), W - 64 * S, top + hs + 16 * S, 13 * S, slow ? '#7dffb2' : '#cfe8ff', 'right', '700');
+    if (brake > 0.15) text('FREN', W / 2, top + hs + 34 * S, 18 * S, '#ff6b6b');
     const pb = { x: W - 52 * S, y: top - 6 * S, w: 40 * S, h: 40 * S };
     buttons.pause = { x: pb.x - 8, y: pb.y - 8, w: pb.w + 16, h: pb.h + 16 };
     ctx.fillStyle = 'rgba(0,0,0,.4)'; rr(pb.x, pb.y, pb.w, pb.h, 10 * S); ctx.fill();
@@ -744,7 +793,7 @@
     text('YOKUŞ', W / 2, cy, 60 * S, '#ffd23f');
     text('KAÇIŞI', W / 2, cy + 58 * S, 60 * S, '#fff');
     drawCar(W / 2, H * 0.43, Math.sin(t * 1.5) * 0.05, '#d7262f', { stripes: true });
-    const lines = ['Parmağını sürükle, direksiyonu çevir.', 'Tümseği tekerlerinin arasından geçir,', 'kasisin boşluklarına tekerlerini denk getir.', 'Park etmiş arabalara ve daralan yola dikkat!'];
+    const lines = ['Sağa-sola sürükle: direksiyon. Aşağı çekip tut: fren.', 'Tümseği tekerlerinin arasından geçir,', 'kasisi boşluklarından ya da yavaşça geç.', 'Park etmiş arabalara ve yola taşan binalara dikkat!'];
     lines.forEach((s, i) => text(s, W / 2, H * 0.43 + 70 * S + i * 21 * S, 14.5 * S, '#eef2f5', 'center', '600'));
     text(`5 hak • Rekor: ${best}`, W / 2, H * 0.43 + 70 * S + 4 * 21 * S + 6 * S, 15 * S, '#ffd23f', 'center', '700');
     button('play', '▶  BAŞLA', W / 2, H * 0.78 - 20 * S, 220 * S, 60 * S, '#22a447');
@@ -787,7 +836,7 @@
     if (state === 'play' || state === 'pause' || state === 'over') {
       drawGuides();
       const blink = invuln > 0 && Math.floor(invuln * 10) % 2 === 0;
-      drawCar(sx(px), carSY - Math.sin(bounce * Math.PI) * 4 * S, tilt, '#d7262f', { stripes: true, alpha: blink ? 0.4 : 1, scale: 1 + Math.sin(bounce * Math.PI) * 0.06 });
+      drawCar(sx(px), carSY - Math.sin(bounce * Math.PI) * 4 * S, tilt, '#d7262f', { stripes: true, brake: brake > 0.15 ? brake : 0, alpha: blink ? 0.4 : 1, scale: 1 + Math.sin(bounce * Math.PI) * 0.06 });
     }
     drawTrees(dBot, dTop);
     for (const p of parts) { ctx.globalAlpha = Math.max(0, Math.min(1, p.life / 0.5)); ctx.fillStyle = p.c; ctx.fillRect(p.x - p.s / 2 * S, p.y - p.s / 2 * S, p.s * S, p.s * S); }
