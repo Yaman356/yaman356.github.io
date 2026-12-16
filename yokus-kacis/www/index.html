@@ -24,7 +24,7 @@
 
   // ================= Sabitler =================
   const MAX_LIVES = 5;
-  const RH = 130;            // yolun yarı genişliği (dünya birimi)
+  const RH = 110;            // yolun yarı genişliği (dünya birimi): iki yana park edilince ~116 boşluk kalır
   const SW = 34;             // kaldırım genişliği
   // Oyuncu arabası: gövde 46 geniş, 84 uzun; tekerler 9x18, merkezleri ±20.5 / ±25
   const CAR = { w: 46, l: 84, ww: 9, wl: 18, wx: 20.5, wy: 25 };   // oyuncu: kısa hatchback
@@ -105,7 +105,7 @@
     W = window.innerWidth; H = window.innerHeight;
     cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    S = Math.min(W / 370, H / 660);
+    S = Math.min(W / 340, H / 640);
     readSafe();
     carSY = H - safeBot - 115 * S;
   }
@@ -117,7 +117,7 @@
   let dist = 0, speed = 0, score = 0, bonus = 0, lives = MAX_LIVES;
   let px = 0, tx = 0, tilt = 0, invuln = 0, shake = 0, bounce = 0, hurt = 0, newBest = false;
   let nodes, parked, bumps, decor, buildings, juts, oncoming, trees, parts, floats, genD, bEnd;
-  let playT = 0, brake = 0;
+  let playT = 0, brake = 0, speedStage = 0;
   const KASIS_SAFE = 160; // bu hızın altında kasis can götürmez (~31 km/sa)
 
   function resetWorld() {
@@ -129,7 +129,7 @@
   }
   function reset() {
     resetWorld();
-    speed = 230; playT = 0; brake = 0; score = 0; bonus = 0; lives = MAX_LIVES;
+    speed = 230; playT = 0; brake = 0; speedStage = 0; score = 0; bonus = 0; lives = MAX_LIVES;
     px = 0; tx = 0; tilt = 0; invuln = 0; shake = 0; bounce = 0; hurt = 0; newBest = false;
   }
   const level = () => Math.min(1, dist / 26000);
@@ -166,7 +166,7 @@
     const a = o.d - 46 - 110, b = o.d + 50;   // önü düşük d yönünde
     let l = edgeSpan(a, b).l;
     for (const p of parked) if (p.side < 0 && p.d + p.len / 2 > a && p.d - p.len / 2 < b) l = Math.max(l, p.x + p.w / 2);
-    return l + 24 + 8;
+    return l + 24 + 5;
   }
   function moveOncoming(dt) {
     for (const o of oncoming) {
@@ -221,7 +221,7 @@
     const Lc = encounter ? rnd(900, 1000) + (convoy - 1) * 240 : narrow ? 780 : rnd(520, 720);
     if (narrow) {
       let li = 0, ri = 0; const m = Math.random();
-      if (m < 0.4) li = rnd(45, 72); else if (m < 0.8) ri = rnd(45, 72); else { li = rnd(30, 44); ri = rnd(30, 44); }
+      if (m < 0.4) li = rnd(40, 62); else if (m < 0.8) ri = rnd(40, 62); else { li = rnd(26, 38); ri = rnd(26, 38); }
       // yola taşan eski binalar: köşesi pahlı, kaldırımı da kapatır
       nodes.push({ d: d0 + 80, l: -RH, r: RH }, { d: d0 + 125, l: -RH + li, r: RH - ri },
                  { d: d0 + Lc - 125, l: -RH + li, r: RH - ri }, { d: d0 + Lc - 80, l: -RH, r: RH });
@@ -265,7 +265,7 @@
     let bd = encounter ? Infinity : d0 + rnd(120, 170);
     while (bd < d0 + Lc - 60) {
       placeBump(bd);
-      bd += Math.max(190, rnd(250, 360) - 110 * lvl);
+      bd += Math.max(190, speed * 0.62, rnd(250, 360) - 110 * lvl);
     }
     // süs: rögar, yama, leke
     const nd = 2 + Math.floor(Math.random() * 3);
@@ -398,7 +398,10 @@
     playT += dt;
     const want = (drag && drag.brake) || ((keys.ArrowDown || keys.s) ? 1 : 0);
     brake += (want - brake) * Math.min(1, dt * 10);
-    const base = Math.min(520, 230 + playT * 4.2);
+    // zaman geçtikçe hızlanır: her saniye biraz, her 20 saniyede bir haber verir
+    const base = Math.min(700, 230 + playT * 6);
+    const stage = Math.floor(playT / 20);
+    if (stage > speedStage && base < 700) { speedStage = stage; floatText('Hız artıyor!', '#ffb347'); beep(520, 0.1, 'sawtooth', 0.05, 200); }
     const target = base * (1 - 0.8 * brake);
     speed += Math.max(-520 * dt, Math.min(200 * dt, target - speed));
     dist += speed * dt;

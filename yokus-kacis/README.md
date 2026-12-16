@@ -9,6 +9,8 @@ Yokuşlardan kaçan araba oyunu. Oyuncu, koyu yeşil 90'lar sonu 3 kapılı bir 
 - Küçük tümsekleri tekerlerinin arasından geçir, kasislerin boşluklarına tekerlerini denk getir (bonus puan). Kasisten yavaş (yaklaşık 31 km/sa altı, hız göstergesi yeşil) geçersen can gitmez. Büyük yokuşların etrafından dolaş.
 - Karşıdan sık sık araç gelir (bazen 2-3 araçlık konvoy): kendi şeridinden (ekranda sol) gider, park etmiş arabaların etrafından dolaşır. Geldiği bölümde tümsek/kasis olmaz. Sağdan sıyırmadan geç (+20); çarparsan can gider.
 - Tekerin tümseğe çarparsa **1 can gider** ve telefon titrer. **5 can** bitince oyun biter.
+- Sokak dar: iki yana park edilmişken karşıdan araç gelirse aradan zor sığarsın.
+- Zaman geçtikçe araba hızlanır (her 20 saniyede "Hız artıyor!" uyarısı).
 - Titreşim ve ses menüden açılıp kapatılabilir.
 
 Titreşim: Uygulamada `@capacitor/haptics` kullanılır (Android + iPhone). Tarayıcıda `navigator.vibrate` kullanılır
