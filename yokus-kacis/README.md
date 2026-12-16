@@ -3,9 +3,10 @@
 Yokuşlardan kaçan araba oyunu. Tek dosyalık HTML5 oyun (`www/index.html`), Android ve iOS için **Capacitor** ile paketlenir.
 
 ## Oynanış
-- Sağ/sol yarıya dokun veya kaydır → şerit değiştir (klavyede ← →).
-- Yokuşa çarparsan **1 can gider** ve telefon titrer. **5 can** bitince oyun biter.
-- Altınlar +25 puan. Hız zamanla artar. Rekor cihazda saklanır.
+- Parmağını sürükleyerek serbestçe direksiyon çevir (klavyede ← →).
+- Ara sokakta park etmiş arabalar ve yol çalışmasıyla daralan kısımlar var: çarpmak can götürür.
+- Küçük tümsekleri tekerlerinin arasından geçir, kasislerin boşluklarına tekerlerini denk getir (bonus puan). Büyük yokuşların etrafından dolaş.
+- Tekerin tümseğe çarparsa **1 can gider** ve telefon titrer. **5 can** bitince oyun biter.
 - Titreşim ve ses menüden açılıp kapatılabilir.
 
 Titreşim: Uygulamada `@capacitor/haptics` kullanılır (Android + iPhone). Tarayıcıda `navigator.vibrate` kullanılır
