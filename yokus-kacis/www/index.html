@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Yokuş Kaçışı</title>
-<meta name="claude:search" content="A top-down arcade driving game in a narrow back street lined with parked cars and rooftops. Steer freely with your finger, pull down to brake, dodge asphalt humps and old buildings that jut into the road, or line them up so they pass between your wheels; rubber speed bumps have gaps for your tyres or can be crossed slowly. Five lives, the phone vibrates on every hit, with rising speed and a high score.">
+<meta name="claude:search" content="A top-down arcade driving game: steer a dark green late-90s hatchback through a narrow back street lined with parked cars and rooftops. Steer freely with your finger, pull down to brake, dodge asphalt humps and old buildings that jut into the road, or line them up so they pass between your wheels; rubber speed bumps have gaps for your tyres or can be crossed slowly. Five lives, the phone vibrates on every hit, with rising speed and a high score.">
 <style>
   html,body{margin:0;height:100%;background:#2b2b2e;overflow:hidden;touch-action:none;
     -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -26,9 +26,10 @@
   const MAX_LIVES = 5;
   const RH = 130;            // yolun yarı genişliği (dünya birimi)
   const SW = 34;             // kaldırım genişliği
-  // Araba ölçüleri: gövde 46 geniş, 92 uzun; tekerler 9x18, merkezleri ±20.5 / ±27
-  const CAR = { w: 46, l: 92, ww: 9, wl: 18, wx: 20.5, wy: 27 };
-  const PARK_COLORS = ['#e9e9e6', '#1f2a44', '#8a8f98', '#9b1c26', '#2d5a45', '#f2c230', '#3a3a3c', '#4f6f9f', '#d9d4c7', '#6b4a3a'];
+  // Oyuncu arabası: gövde 46 geniş, 84 uzun; tekerler 9x18, merkezleri ±20.5 / ±25
+  const CAR = { w: 46, l: 84, ww: 9, wl: 18, wx: 20.5, wy: 25 };   // oyuncu: kısa hatchback
+  const PLAYER_COLOR = '#1d4a33';                                // koyu yeşil metalik
+  const PARK_COLORS = ['#e9e9e6', '#1f2a44', '#8a8f98', '#9b1c26', '#f2c230', '#3a3a3c', '#4f6f9f', '#d9d4c7', '#6b4a3a'];
 
   // ================= Kayıt =================
   const store = {
@@ -435,14 +436,14 @@
 
   // Kuşbakışı araba
   function drawCar(X, Y, ang, color, opt) {
-    const w = CAR.w * S, l = CAR.l * S, sc = opt.scale || 1;
+    const w = CAR.w * S, l = 92 * S, sc = opt.scale || 1;
     ctx.save(); ctx.translate(X, Y); ctx.rotate(ang); ctx.scale(sc, sc);
     if (opt.alpha != null) ctx.globalAlpha = opt.alpha;
     // gölge
     ctx.fillStyle = 'rgba(0,0,0,.38)'; rr(-w / 2 + 3 * S, -l / 2 + 6 * S, w + 4 * S, l, 12 * S); ctx.fill();
     // tekerler (gövdeden biraz taşar)
     for (const s of [-1, 1]) for (const f of [-1, 1]) {
-      const cx = s * CAR.wx * S, cy = f * CAR.wy * S;
+      const cx = s * CAR.wx * S, cy = f * 27 * S;
       ctx.fillStyle = '#141414'; rr(cx - CAR.ww / 2 * S, cy - CAR.wl / 2 * S, CAR.ww * S, CAR.wl * S, 2.5 * S); ctx.fill();
       ctx.fillStyle = '#3a3a3a'; ctx.fillRect(cx - CAR.ww / 2 * S + 1.5 * S, cy - CAR.wl / 2 * S + 3 * S, CAR.ww * S - 3 * S, 1.2 * S);
       ctx.fillRect(cx - CAR.ww / 2 * S + 1.5 * S, cy + CAR.wl / 2 * S - 4.2 * S, CAR.ww * S - 3 * S, 1.2 * S);
@@ -507,6 +508,81 @@
       hl.addColorStop(0, 'rgba(255,250,210,.10)'); hl.addColorStop(1, 'rgba(255,250,210,0)');
       ctx.fillStyle = hl; ctx.fillRect(-60 * S, -l / 2 - 100 * S, 120 * S, 100 * S);
     }
+    ctx.restore();
+  }
+
+
+  // 90'ların sonu küçük 3 kapılı hatchback (oyuncu): yuvarlak hatlar, kısa kaput, dik bagaj kapağı
+  function drawHatch(X, Y, ang, opt) {
+    const color = PLAYER_COLOR, w = CAR.w * S, l = CAR.l * S, sc = opt.scale || 1, bw = w - 4 * S;
+    ctx.save(); ctx.translate(X, Y); ctx.rotate(ang); ctx.scale(sc, sc);
+    if (opt.alpha != null) ctx.globalAlpha = opt.alpha;
+    ctx.fillStyle = 'rgba(0,0,0,.4)'; rr(-w / 2 + 3 * S, -l / 2 + 6 * S, w + 4 * S, l, 16 * S); ctx.fill();
+    for (const s of [-1, 1]) for (const f of [-1, 1]) {
+      const cx = s * CAR.wx * S, cy = f * CAR.wy * S;
+      ctx.fillStyle = '#121212'; rr(cx - CAR.ww / 2 * S, cy - CAR.wl / 2 * S, CAR.ww * S, CAR.wl * S, 3 * S); ctx.fill();
+      ctx.fillStyle = '#3a3a3a'; ctx.fillRect(cx - CAR.ww / 2 * S + 1.5 * S, cy - 1 * S, CAR.ww * S - 3 * S, 1.4 * S);
+    }
+    // gövde: yuvarlak burun, hafif daralan arka
+    const g = ctx.createLinearGradient(-bw / 2, 0, bw / 2, 0);
+    g.addColorStop(0, shadeColor(color, -0.5)); g.addColorStop(0.16, color); g.addColorStop(0.42, shadeColor(color, 0.28));
+    g.addColorStop(0.5, shadeColor(color, 0.38)); g.addColorStop(0.58, shadeColor(color, 0.28)); g.addColorStop(0.84, color); g.addColorStop(1, shadeColor(color, -0.5));
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.moveTo(0, -l / 2 - 2 * S);
+    ctx.bezierCurveTo(bw * 0.38, -l / 2 - 2 * S, bw / 2, -l / 2 + 4 * S, bw / 2, -l / 2 + 18 * S);
+    ctx.lineTo(bw / 2, l / 2 - 12 * S);
+    ctx.bezierCurveTo(bw / 2, l / 2 - 2 * S, bw * 0.36, l / 2, 0, l / 2);
+    ctx.bezierCurveTo(-bw * 0.36, l / 2, -bw / 2, l / 2 - 2 * S, -bw / 2, l / 2 - 12 * S);
+    ctx.lineTo(-bw / 2, -l / 2 + 18 * S);
+    ctx.bezierCurveTo(-bw / 2, -l / 2 + 4 * S, -bw * 0.38, -l / 2 - 2 * S, 0, -l / 2 - 2 * S);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.lineWidth = 1; ctx.stroke();
+    // kısa, kubbeli kaput: ışık yansıması
+    const hg = ctx.createRadialGradient(-bw * 0.12, -l * 0.4, 0, 0, -l * 0.36, bw * 0.5);
+    hg.addColorStop(0, 'rgba(255,255,255,.22)'); hg.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = hg; ctx.beginPath(); ctx.ellipse(0, -l * 0.37, bw * 0.42, l * 0.12, 0, 0, 7); ctx.fill();
+    // ön cam (geniş, eğimli)
+    const gl = ctx.createLinearGradient(0, -l * 0.27, 0, -l * 0.06);
+    gl.addColorStop(0, '#6f8597'); gl.addColorStop(1, '#141d25');
+    ctx.fillStyle = gl;
+    ctx.beginPath(); ctx.moveTo(-bw * 0.4, -l * 0.25);
+    ctx.quadraticCurveTo(0, -l * 0.3, bw * 0.4, -l * 0.25);
+    ctx.lineTo(bw * 0.37, -l * 0.06); ctx.quadraticCurveTo(0, -l * 0.08, -bw * 0.37, -l * 0.06); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.25)';
+    ctx.beginPath(); ctx.moveTo(-bw * 0.28, -l * 0.255); ctx.lineTo(-bw * 0.1, -l * 0.265); ctx.lineTo(-bw * 0.22, -l * 0.08); ctx.lineTo(-bw * 0.32, -l * 0.075); ctx.closePath(); ctx.fill();
+    // uzun tavan: bagaja kadar iner
+    const rg = ctx.createLinearGradient(-bw * 0.36, 0, bw * 0.36, 0);
+    rg.addColorStop(0, shadeColor(color, -0.15)); rg.addColorStop(0.5, shadeColor(color, 0.3)); rg.addColorStop(1, shadeColor(color, -0.15));
+    ctx.fillStyle = rg; rr(-bw * 0.37, -l * 0.07, bw * 0.74, l * 0.42, 7 * S); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.14)'; rr(-bw * 0.28, -l * 0.05, bw * 0.14, l * 0.36, 3 * S); ctx.fill();
+    // yan camlar (3 kapı: uzun ön cam + küçük arka)
+    ctx.fillStyle = '#1a242d';
+    for (const s of [-1, 1]) {
+      ctx.fillRect(s > 0 ? bw * 0.37 : -bw * 0.46, -l * 0.2, bw * 0.09, l * 0.3);
+      ctx.fillRect(s > 0 ? bw * 0.37 : -bw * 0.46, l * 0.12, bw * 0.09, l * 0.13);
+    }
+    // dik arka cam + bagaj kapağı
+    const gr = ctx.createLinearGradient(0, l * 0.34, 0, l * 0.42);
+    gr.addColorStop(0, '#141d25'); gr.addColorStop(1, '#55697a');
+    ctx.fillStyle = gr; rr(-bw * 0.36, l * 0.35, bw * 0.72, l * 0.07, 3 * S); ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(-bw * 0.34, l * 0.435, bw * 0.68, 1 * S);
+    // aynalar
+    ctx.fillStyle = shadeColor(color, -0.3);
+    ctx.beginPath(); ctx.ellipse(-bw / 2 - 2.5 * S, -l * 0.19, 3.2 * S, 2.2 * S, 0, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(bw / 2 + 2.5 * S, -l * 0.19, 3.2 * S, 2.2 * S, 0, 0, 7); ctx.fill();
+    // damla biçimli farlar ve ızgara
+    ctx.fillStyle = '#f5f2dd';
+    for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(s * bw * 0.32, -l / 2 + 4 * S, bw * 0.13, 3 * S, s * 0.35, 0, 7); ctx.fill(); }
+    ctx.fillStyle = 'rgba(0,0,0,.45)'; rr(-bw * 0.12, -l / 2 + 1.5 * S, bw * 0.24, 3 * S, 1.5 * S); ctx.fill();
+    // dikey stoplar
+    ctx.fillStyle = opt.brake ? '#ff3030' : '#b3121c';
+    if (opt.brake) { ctx.save(); ctx.shadowColor = '#ff2020'; ctx.shadowBlur = 14 * S * opt.brake; }
+    for (const s of [-1, 1]) { rr(s > 0 ? bw / 2 - 5 * S : -bw / 2 + 1 * S, l / 2 - 13 * S, 4 * S, 10 * S, 2 * S); ctx.fill(); }
+    if (opt.brake) ctx.restore();
+    // plaka
+    ctx.fillStyle = '#f1f1ee'; ctx.fillRect(-bw * 0.2, l / 2 - 3.5 * S, bw * 0.4, 3 * S);
+    ctx.fillStyle = '#1b3fa0'; ctx.fillRect(-bw * 0.2, l / 2 - 3.5 * S, 2.5 * S, 3 * S);
     ctx.restore();
   }
 
@@ -792,7 +868,7 @@
     const cy = H * 0.17 + safeTop;
     text('YOKUŞ', W / 2, cy, 60 * S, '#ffd23f');
     text('KAÇIŞI', W / 2, cy + 58 * S, 60 * S, '#fff');
-    drawCar(W / 2, H * 0.43, Math.sin(t * 1.5) * 0.05, '#d7262f', { stripes: true });
+    drawHatch(W / 2, H * 0.43, Math.sin(t * 1.5) * 0.05, { scale: 1.15 });
     const lines = ['Sağa-sola sürükle: direksiyon. Aşağı çekip tut: fren.', 'Tümseği tekerlerinin arasından geçir,', 'kasisi boşluklarından ya da yavaşça geç.', 'Park etmiş arabalara ve yola taşan binalara dikkat!'];
     lines.forEach((s, i) => text(s, W / 2, H * 0.43 + 70 * S + i * 21 * S, 14.5 * S, '#eef2f5', 'center', '600'));
     text(`5 hak • Rekor: ${best}`, W / 2, H * 0.43 + 70 * S + 4 * 21 * S + 6 * S, 15 * S, '#ffd23f', 'center', '700');
@@ -836,7 +912,7 @@
     if (state === 'play' || state === 'pause' || state === 'over') {
       drawGuides();
       const blink = invuln > 0 && Math.floor(invuln * 10) % 2 === 0;
-      drawCar(sx(px), carSY - Math.sin(bounce * Math.PI) * 4 * S, tilt, '#d7262f', { stripes: true, brake: brake > 0.15 ? brake : 0, alpha: blink ? 0.4 : 1, scale: 1 + Math.sin(bounce * Math.PI) * 0.06 });
+      drawHatch(sx(px), carSY - Math.sin(bounce * Math.PI) * 4 * S, tilt, { brake: brake > 0.15 ? brake : 0, alpha: blink ? 0.4 : 1, scale: 1 + Math.sin(bounce * Math.PI) * 0.06 });
     }
     drawTrees(dBot, dTop);
     for (const p of parts) { ctx.globalAlpha = Math.max(0, Math.min(1, p.life / 0.5)); ctx.fillStyle = p.c; ctx.fillRect(p.x - p.s / 2 * S, p.y - p.s / 2 * S, p.s * S, p.s * S); }

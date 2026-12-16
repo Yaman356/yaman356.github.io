@@ -1,6 +1,6 @@
 # Yokuş Kaçışı
 
-Yokuşlardan kaçan araba oyunu. Tek dosyalık HTML5 oyun (`www/index.html`), Android ve iOS için **Capacitor** ile paketlenir.
+Yokuşlardan kaçan araba oyunu. Oyuncu, koyu yeşil 90'lar sonu 3 kapılı bir hatchback kullanır. Tek dosyalık HTML5 oyun (`www/index.html`), Android ve iOS için **Capacitor** ile paketlenir.
 
 ## Oynanış
 - Parmağını sağa-sola sürükleyerek serbestçe direksiyon çevir (klavyede ← →).
